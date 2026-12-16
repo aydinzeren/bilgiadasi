@@ -18,6 +18,7 @@ button:disabled{opacity:.45}
 .card{background:var(--card);border-radius:24px;padding:16px;margin:12px 0}
 .pic{font-size:64px;margin:6px;overflow-wrap:anywhere}
 .ok{background:var(--ok);color:#fff}.no{background:var(--no);color:#fff}.sel{background:var(--sun);color:#173a5e}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.g5 button{padding:4px}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .row{display:flex;justify-content:space-between;padding:8px;border-radius:12px}
 .fly{position:fixed;bottom:-60px;font-size:44px;pointer-events:none;animation:up 2s ease-in forwards}
@@ -66,7 +67,7 @@ hb:{ad:'Hayat Bilgisi',ik:'🏫',tema:'Ben ve Okulum',q:[
 ['t','Sınıfımızı temiz tutmak hepimizin görevidir.','🧹',1],
 ['t','Merdivenlerde koşmak güvenlidir.','🪜',0],
 ['c','Çöpümüzü nereye atarız?','🍌',['Çöp kutusuna','Sıranın altına','Yere']],
-['m','Kişiyi işiyle eşleştir.','🏫',[['👩‍🏫 Öğretmen','Ders anlatır'],['🧑‍🍳 Aşçı','Yemek yapar'],['🚌 Şoför','Servis sürer']]],
+['m','Kişiyi yaptığı işle eşleştir.','🏫',[['👩‍🏫 Öğretmen','Ders anlatır'],['🧑‍🍳 Aşçı','Yemek yapar'],['🚌 Şoför','Servis sürer']]],
 ['o','Okul gününü sırala.','⏰',['Uyanırım','Okula giderim','Eve dönerim']],
 ['c','Teneffüste arkadaşın düştü. Ne yaparsın?','🤕',['Öğretmene haber veririm','Gülerim','Giderim']],
 ['t','Herkesin güçlü olduğu farklı yönler vardır.','🌈',1],
@@ -94,7 +95,7 @@ Cümlenin sonuna hangisi gelir? “Kitabımı okudum___”|📕|.|?|,
 Soru cümlesinin sonuna hangisi gelir?|❓|?|.|!
 “İyi” kelimesinin zıt anlamlısı hangisidir?|🔄|kötü|güzel|hoş
 “Büyük” kelimesinin zıt anlamlısı hangisidir?|🐘|küçük|uzun|ağır
-“Mektep” ile eş anlamlı kelime hangisidir?|🏫|okul|ev|sınıf
+“Hızlı” kelimesinin eş anlamlısı hangisidir?|⚡|çabuk|yavaş|ağır
 “Hediye” ile eş anlamlı kelime hangisidir?|🎀|armağan|oyuncak|kutu
 Özel isimler büyük harfle başlar.|🔠|D
 Hangisi doğru yazılmıştır?|📝|Ankara’ya|ankaraya|ankara’ya
@@ -115,7 +116,7 @@ Musluğu açık bırakmak israftır.|🚰|D
 Ülkemizin başkenti neresidir?|🇹🇷|Ankara|İstanbul|İzmir
 29 Ekim’de hangi bayramı kutlarız?|🎉|Cumhuriyet Bayramı|Çocuk Bayramı|Zafer Bayramı
 23 Nisan kimlere armağan edilmiştir?|🎈|Çocuklara|Sporculara|Öğretmenlere
-Yaprak döken ağaçları en çok hangi mevsimde görürüz?|🍂|Sonbahar|İlkbahar|Yaz
+Ağaçlar yapraklarını en çok hangi mevsimde döker?|🍂|Sonbahar|İlkbahar|Yaz
 Plastik şişe geri dönüştürülebilir.|♻️|D
 Hangisi bir canlıdır?|🌱|Çiçek|Taş|Sandalye
 Tanımadığımız kişilerle adresimizi paylaşmalıyız.|📱|Y
@@ -129,7 +130,7 @@ Sağlıklı atıştırmalık hangisidir?|🥕|Meyve|Cips|Şekerleme`,en:`“Book
 “Teacher” öğrenci demektir.|👩‍🏫|Y
 “Library” ne demek?|📚|Kütüphane|Kantin|Bahçe
 Which one is “eraser”?|❓|🧽 silgi|📏 cetvel|✂️ makas
-“Thank you” sözüne ne denir?|🤝|You're welcome.|Good night.|My name is Efe.
+“Thank you” diyene ne cevap verilir?|🤝|You're welcome.|Good night.|My name is Efe.
 Ayrılırken ne dersin?|👋|See you!|Hello!|Good morning!
 “Good afternoon” ne demek?|🌤️|Tünaydın|İyi geceler|Günaydın
 “Sorry” özür dilerim demektir.|🙇|D
@@ -140,36 +141,50 @@ Ayrılırken ne dersin?|👋|See you!|Hello!|Good morning!
 “Play” oynamak demektir.|⚽|D`};
 for(const k in EK)D[k].q.push(...EK[k].split('\n').map(s=>{const p=s.split('|');return p.length==3?['t',p[0],p[1],p[2]=='D'?1:0]:['c',p[0],p[1],p.slice(2)]}));
 const MT=['Sayılar','Eldeli toplama','Onluk bozarak çıkarma','Problemler','Örüntüler','Çarpma ve bölme','Para ve saat'];
-function matQ(l,t){
- const r=(a,b)=>a+Math.random()*(b-a+1)|0,one=a=>a[r(0,a.length-1)];
+function matQ(e,t){
+ const s=e/10,r=(a,b)=>a+Math.random()*(b-a+1)|0,one=a=>a[r(0,a.length-1)];
  const num=(q,pic,c,son='')=>['c',q,pic,[...new Set([c,...mix([c+1,c+10,c-1,c+2,c-10].filter(x=>x>=0)).slice(0,2)])].map(x=>x+son)];
- if(t==0){const max=[20,50,99][l],k=r(0,3),n=r(11,max);
+ if(t==0){const max=20+(s*79|0),n=r(11,max),k=r(0,4);
   if(k==0)return num(`${n} sayısında kaç onluk vardır?`,'🧮',n/10|0);
   if(k==1)return num(`${n} sayısında kaç birlik vardır?`,'🔟',n%10);
   if(k==2)return num(`${n} sayısından sonra hangi sayı gelir?`,'➡️',n+1);
-  const a=mix([...Array(max).keys()]).slice(0,l+3);return['o','Küçükten büyüğe sırala.','📶 '+a.join(' , '),[...a].sort((x,y)=>x-y)]}
- if(t==1||t==2){let a,b;const add=t==1;
-  do{a=r(12,[49,69,89][l]);b=l?r(11,49):r(3,9)}while(add?(a%10+b%10<10||a+b>99):(a<=b||a%10>=b%10));
+  if(k==3)return num(`${n} sayısından önce hangi sayı gelir?`,'⬅️',n-1);
+  const a=mix([...Array(max).keys()]).slice(0,3+(s*3|0));return['o','Küçükten büyüğe sırala.','📶 '+a.join(' , '),[...a].sort((x,y)=>x-y)]}
+ if(t==1||t==2){const add=t==1;let a,b,n=0;
+  do{if(s<.35){a=r(12,39);b=r(3,9)}else if(s<.7){a=r(15,79);b=r(11,39)}else{a=r(30,89);b=r(15,59)}n++}
+  while(n<400&&(add?(a%10+b%10<10||a+b>99):(a<=b||a%10>=b%10)));
   const c=add?a+b:a-b,i=add?'+':'−';
-  if(l==2&&r(0,1))return num(`${a} ${i} ▢ = ${c}  Kutuya hangi sayı gelir?`,'📦',b);
+  if(s>.7&&r(0,1))return num(`${a} ${i} ▢ = ${c}  Kutuya hangi sayı gelir?`,'📦',b);
   return num(`${a} ${i} ${b} = ?`,add?'➕':'➖',c)}
- if(t==3){const [ad,es]=one([['Elif','kalem'],['Can','bilye'],['Zeynep','çıkartma'],['Mert','kitap'],['Ada','balon']]),a=r(15,[30,50,60][l]),b=r(4,14),c=r(2,9);
-  const k=r(0,2);
-  if(l==2)return num(`${ad} ${a} ${es} aldı. ${b} tane daha aldı, sonra ${c} tanesini arkadaşına verdi. Kaç ${es} kaldı?`,'🤔',a+b-c);
-  if(k==0)return num(`${ad} adlı çocuğun ${a} ${es} vardı. ${b} tane daha aldı. Toplam kaç oldu?`,'🛍️',a+b);
-  if(k==1)return num(`${ad} ${a} ${es} topladı. ${b} tanesini verdi. Geriye kaç kaldı?`,'🎁',a-b);
-  return num(`Bir kutuda ${a}, diğerinde ${b} fazla ${es} var. İkinci kutuda kaç ${es} var?`,'📦📦',a+b)}
- if(t==4){if(l==0&&r(0,1)){const e=mix(['🔴','🔵','🟡','🟢','⭐','🔺']).slice(0,3),d=one([[0,1],[0,0,1],[0,1,2]]),seq=[...Array(8)].map((_,i)=>e[d[i%d.length]]);return['c','Sırada hangisi var?',seq.slice(0,7).join('')+'❓',[seq[7],...e.filter(x=>x!=seq[7])]]}
-  const d=one([[2,5,10],[3,4,5],[3,4,6]][l]),down=l&&r(0,1),a=down?r(50,90):r(0,30),v=[0,1,2,3,4].map(i=>a+(down?-i:i)*d),h=l==2?r(1,3):4;
+ if(t==3){const [ad,es]=one([['Elif','kalem'],['Can','bilye'],['Zeynep','çıkartma'],['Mert','kitap'],['Ada','balon']]),a=r(15,20+(s*50|0)),b=r(4,14),c=r(2,9);
+  const k=s<.35?r(0,1):s<.7?r(0,2):r(2,3);
+  if(k==0)return num(`${ad} ${a} ${es} aldı. Sonra ${b} ${es} daha aldı. Toplam kaç ${es} oldu?`,'🛍️',a+b);
+  if(k==1)return num(`${ad} ${a} ${es} topladı. ${b} tanesini arkadaşına verdi. Geriye kaç ${es} kaldı?`,'🎁',a-b);
+  if(k==2)return num(`Bir kutuda ${a} ${es} var. Diğerinde ${b} ${es} daha fazla var. Diğer kutuda kaç ${es} var?`,'📦📦',a+b);
+  return num(`${ad} ${a} ${es} aldı. ${b} tane daha aldı, sonra ${c} tanesini arkadaşına verdi. Kaç ${es} kaldı?`,'🤔',a+b-c)}
+ if(t==4){if(s<.3&&r(0,1)){const e=mix(['🔴','🔵','🟡','🟢','⭐','🔺']).slice(0,3),d=one([[0,1],[0,0,1],[0,1,2]]),seq=[...Array(8)].map((_,i)=>e[d[i%d.length]]);return['c','Sırada hangisi var?',seq.slice(0,7).join('')+'❓',[seq[7],...e.filter(x=>x!=seq[7])]]}
+  const d=one(s<.5?[2,5,10]:s<.8?[3,4,6]:[7,8,9,12]),down=s>.3&&r(0,1),a=down?r(60,99):r(0,30),v=[0,1,2,3,4].map(i=>a+(down?-i:i)*d),h=s<.5?4:r(1,4);
   return num(`Örüntüde ❓ yerine ne gelmeli? ${v.map((x,i)=>i==h?'❓':x).join(', ')}`,'🐾',v[h])}
- if(t==5){const a=r(2,[4,5,5][l]),b=r(2,[4,5,9][l]),e=one(['🍓','🐟','🌼','🍪']);
-  if(l==0)return num(`Her grupta ${b} tane var. Toplam kaç tane?`,Array(a).fill(e.repeat(b)).join(' | '),a*b);
-  if(l==2&&r(0,1))return num(`${a*b} kurabiye ${a} çocuğa eşit paylaştırılıyor. Her birine kaç kurabiye düşer?`,'🍪',b);
+ if(t==5){const m=s<.5?5:10,a=r(2,m),b=r(2,m),f=one(['🍓','🐟','🌼','🍪']);
+  if(s<.25)return num(`Her grupta ${b} tane var. Toplam kaç tane?`,Array(Math.min(a,4)).fill(f.repeat(b)).join(' | '),Math.min(a,4)*b);
+  if(s>.6&&r(0,1))return num(`${a*b} kurabiye ${a} çocuğa eşit paylaştırılıyor. Her çocuğa kaç kurabiye düşer?`,'🍪',b);
+  if(s>.8&&r(0,1))return num(`${a} × ▢ = ${a*b}  Kutuya hangi sayı gelir?`,'📦',b);
   return num(`${a} × ${b} = ?`,'✖️',a*b)}
- if(r(0,1)){const h=r(1,12),half=l&&r(0,1),cl=String.fromCodePoint((half?0x1F55C:0x1F550)+h-1),f=x=>`${x}${half?'.30':'.00'}`;return['c','Saat kaçı gösteriyor?',cl,[f(h),f(h%12+1),f((h+4)%12+1)]]}
+ if(r(0,1)){const h=r(1,12),half=s>.35&&r(0,1),cl=String.fromCodePoint((half?0x1F55C:0x1F550)+h-1),f=x=>`${x}${half?'.30':'.00'}`;return['c','Saat kaçı gösteriyor?',cl,[f(h),f(h%12+1),f((h+4)%12+1)]]}
+ if(s>.7){const x=r(12,45),y=r(11,40);return r(0,1)?num(`${x} liralık defter ve ${y} liralık kalem alırsan kaç lira ödersin?`,'🛒',x+y,' TL'):num(`100 liran var. ${x} liralık oyuncak aldın. Kaç lira para üstü alırsın?`,'💵',100-x,' TL')}
+ if(s>.4){const f=r(12,45);return num(`50 liran var. ${f} liralık oyuncak aldın. Kaç lira para üstü alırsın?`,'💵',50-f,' TL')}
  const a=one([5,10,20]),b=one([1,5,10]),n=r(2,3);
- if(l==2){const f=r(12,45);return num(`50 liran var. ${f} liralık oyuncak aldın. Kaç lira para üstü alırsın?`,'💵',50-f,' TL')}
  return num(`${n} tane ${a} lira ve 1 tane ${b} lira kaç lira eder?`,'💰',n*a+b,' TL')}
+const TH={tr:['Değerlerimizle Varız','Atatürk ve Çocuk','Doğada Neler Oluyor?','Okuma Serüvenimiz','Yeteneklerimizi Tanıyoruz','Mucit Çocuk','Kültür Hazinemiz','Haklarımızı Biliyoruz'],hb:['Ben ve Okulum','Sağlığım ve Güvenliğim','Ailem ve Toplum','Yaşadığım Yer ve Ülkem','Doğa ve Çevre','Bilim, Teknoloji ve Sanat'],en:['School Life','Classroom Life','Personal Life','Family Life','Homes & Houses & Neighbourhoods','Life in the City & the World']};
+D.mat.T=MT.map(n=>({n,q:[]}));
+for(const k of ['tr','hb','en']){D[k].T=TH[k].map(n=>({n,q:[]}))}
+D.tr.T[0].q=D.tr.q;D.en.T[0].q=D.en.q;
+{const b=D.hb.q.slice(0,12),e=D.hb.q.slice(12),T=D.hb.T;
+ T[0].q=b;T[1].q=[...e.slice(0,6),e[17],['t','Hasta olunca doktora gitmek gerekir.','🩺',1],['c','Hapşırırken ağzımızı neyle kapatmalıyız?','🤧',['Mendille','Hiçbir şeyle','Kalemle']]];
+ T[2].q=e.slice(6,9);T[3].q=e.slice(9,12);T[4].q=e.slice(12,15);T[5].q=e.slice(15,17)}
+const isOpen=(k,x)=>k=='mat'||x.q.length>=8;
+const TOT=Object.keys(D).reduce((a,k)=>a+D[k].T.filter(x=>isOpen(k,x)).length*10,0);
+const diff=x=>({t:0,c:1,o:2,m:3}[x[0]]*100+x[1].length);
 function beep(ok){if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(ok?[523,659,784]:[300,220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.11)})}catch(e){}}
 function say(t,en){if(db.mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
 function party(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='fly';e.textContent=mix(['🎈','⭐','🌟','🎉'])[0];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
@@ -192,20 +207,21 @@ function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=boa
 function home(){
  app.innerHTML=bar()+`<h2>Merhaba ${me}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.values(D).map(d=>`<button class="mod"><div class="pic">${d.ik}</div>${d.ad}</button>`).join('')}</div>`;
  wire();on('.mod',(b,i)=>path(Object.keys(D)[i]))}
-function path(k){
- const d=D[k.slice(0,3)==='mat'?'mat':k],t=+k.slice(4);
- app.innerHTML=bar()+`<h2>${d.ik} ${d.ad}</h2>${d===D.mat?`<nav>${MT.map((n,i)=>`<button class="mt ${i==t?'sel':''}">${n}</button>`).join('')}</nav>`:`<p>${d.tema}</p>`}`+[0,1,2].map(l=>`<button class="big lv" ${l&&!U().done[k+(l-1)]?'disabled':''}>${U().done[k+l]?'✅':l&&!U().done[k+(l-1)]?'🔒':'🌴'} ${l+1}. seviye</button>`).join('');
- wire();on('.mt',(b,i)=>path(i?'mat-'+i:'mat'));on('.lv',(b,l)=>start(k,l))}
-function start(k,l){
+function path(k,t=0){
+ const d=D[k];
+ app.innerHTML=bar()+`<h2>${d.ik} ${d.ad}</h2><nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${isOpen(k,x)?'':'disabled'}>${isOpen(k,x)?'':'🚧 '}${x.n}</button>`).join('')}</nav><div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!U().done[`${k}-${t}_${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${U().done[`${k}-${t}_${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div>`;
+ wire();on('.mt',(b,i)=>path(k,i));on('.lv',(b,l)=>start(k,t,l))}
+function start(k,t,l){
  let q;
- if(k.startsWith('mat')){const m=new Map;while(m.size<10){const x=matQ(l,+k.slice(4));m.set(x[1]+x[2],x)}q=[...m.values()]}
- else{const old=D[k].q.filter(x=>U().wrong.includes(x[1]+x[2])),part=D[k].q.filter((_,i)=>i%3==l);q=mix([...new Set([...old,...mix(part)])].slice(0,10))}
- S={k,l,q:q.map(x=>({x,first:true})),i:0,pts:0,right:0};ask()}
+ if(k=='mat'){q=[];for(let i=0;i<8;i++){let x,n=0;do{x=matQ(l+i/8,t)}while(q.some(y=>y[1]+y[2]==x[1]+x[2])&&++n<30);q.push(x)}}
+ else{const P=[...D[k].T[t].q].sort((a,b)=>diff(a)-diff(b)),s0=P.length>8?Math.round(l*(P.length-8)/9):0;q=P.slice(s0,s0+8);
+  q=[...q,...P.filter(x=>U().wrong.includes(x[1]+x[2])&&!q.includes(x)).slice(0,2)]}
+ S={k,t,l,q:q.map(x=>({x,first:true})),i:0,pts:0,right:0};ask()}
 function ask(){
  if(S.i>=S.q.length)return finish();
  const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
  app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${S.i}" max="${S.q.length}" style="width:100%"></progress><div class="card"><div class="pic">${pic}</div><p>${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
- $('#x').onclick=()=>path(S.k);$('#r').onclick=()=>say(text,en&&!/[çğışöü]|demek|dersin/i.test(text));
+ $('#x').onclick=()=>path(S.k,S.t);$('#r').onclick=()=>say(text,en&&!/[çğışöü]|demek|dersin/i.test(text));
  const z=$('#z');
  if(t=='c'||t=='t'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
   z.innerHTML=opts.map(o=>`<button class="big op">${o}</button>`).join('');
@@ -223,11 +239,11 @@ function result(ok,good){
  app.querySelectorAll('#z button').forEach(b=>b.disabled=true);
  beep(ok);
  if(ok){party();S.pts+=it.first?10:5;if(it.first){S.right++;U().wrong=U().wrong.filter(w=>w!=key)}}
- else{S.q.push({x:it.x,first:false});if(!S.k.startsWith('mat')&&!U().wrong.includes(key))U().wrong.push(key)}
+ else{S.q.push({x:it.x,first:false});if(S.k!='mat'&&!U().wrong.includes(key))U().wrong.push(key)}
  $('#f').innerHTML=`<div class="card"><h2>${ok?mix(['Harikasın! 🎉','Süpersin! 🚀','Yıldız gibi parladın! 🌟'])[0]:'Az kaldı, bir daha deneyelim! 💪'}</h2>${ok?'':`<p>Doğrusu: <b>${good}</b></p>`}<button class="big" id="n">Devam</button></div>`;
  $('#n').onclick=()=>{S.i++;ask()};$('#n').scrollIntoView({block:'nearest'})}
 function finish(){
- const u=U(),key=S.k+S.l,total=S.q.filter(x=>x.first).length,rate=S.right/total,pass=rate>=.8;let gem=0;
+ const u=U(),key=`${S.k}-${S.t}_${S.l}`,total=S.q.filter(x=>x.first).length,rate=S.right/total,pass=rate>=.8;let gem=0;
  u.best[key]=Math.max(u.best[key]||0,S.pts);
  if(pass){
   if(!u.done[key]){u.done[key]=1;gem=5}
@@ -235,10 +251,10 @@ function finish(){
   u.gem+=gem;party()}
  save();
  app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${S.right}/${total} doğru</p><p>+${gem} elmas</p><button class="big" id="ok">Devam</button>`;
- $('#ok').onclick=()=>path(S.k)}
+ $('#ok').onclick=()=>path(S.k,S.t)}
 function profile(){
  const u=U(),n=Object.keys(u.done).length;
- app.innerHTML=bar()+`<div class="pic">${u.av}</div><h2>${me}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><p>Rozetler: ${n?'🥉':'Henüz yok'}${n>=4?'🥈':''}${n>=12?'🥇':''}</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k)).length}/${k=='mat'?21:3}</span></div>`).join('')}</div><h3>Avatar mağazası (20 💎)</h3><nav>${[...AV,...SHOP].map(a=>`<button class="av ${u.av==a?'sel':''}">${a}${SHOP.includes(a)&&!u.own.includes(a)?' 🔒':''}</button>`).join('')}</nav><button class="big" id="out">Oyuncu değiştir</button>`;
+ app.innerHTML=bar()+`<div class="pic">${u.av}</div><h2>${me}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><p>Rozetler: ${n?'🥉':'Henüz yok'}${n>=4?'🥈':''}${n>=12?'🥇':''}</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}/${D[k].T.filter(x=>isOpen(k,x)).length*10}</span></div>`).join('')}</div><h3>Avatar mağazası (20 💎)</h3><nav>${[...AV,...SHOP].map(a=>`<button class="av ${u.av==a?'sel':''}">${a}${SHOP.includes(a)&&!u.own.includes(a)?' 🔒':''}</button>`).join('')}</nav><button class="big" id="out">Oyuncu değiştir</button>`;
  wire();
  on('.av',(b,i)=>{const a=[...AV,...SHOP][i];if(SHOP.includes(a)&&!u.own.includes(a)){if(u.gem<20)return;u.gem-=20;u.own.push(a)}u.av=a;save();profile()});
  $('#out').onclick=login}
@@ -250,7 +266,7 @@ function teacher(){
  $('#back').onclick=leave;
  $('#in').onclick=async()=>{let ok=false;try{ok=await sha($('#pw').value)==PH}catch(e){}if(!ok)return $('#msg').textContent='Şifre yanlış.';await pull();panel()}}
 function panel(){
- app.innerHTML=`<h2>Öğrenci ilerlemesi</h2>${Object.entries(db.users).map(([n,u])=>`<div class="card">${u.av} ${n}<br>${score(u)} puan · ${Object.keys(u.done).length}/30 seviye · ${u.wrong.length} tekrar sorusu<br><button class="del">🗑 Profili sil</button></div>`).join('')}<button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
+ app.innerHTML=`<h2>Öğrenci ilerlemesi</h2>${Object.entries(db.users).map(([n,u])=>`<div class="card">${u.av} ${n}<br>${score(u)} puan · ${Object.keys(u.done).length}/${TOT} seviye · ${u.wrong.length} tekrar sorusu<br><button class="del">🗑 Profili sil</button></div>`).join('')}<button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
  $('#back').onclick=leave;
  on('.del',(b,i)=>{if(b.dataset.s!='1'){b.dataset.s='1';return b.textContent='Emin misin? Tekrar dokun'}const n=Object.keys(db.users)[i];delete db.users[n];if(n==me)me=null;if(CFG.url)fetch(api(n),{method:'DELETE'}).catch(()=>{});save();panel()});
  let sure=false;
