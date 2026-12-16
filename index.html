@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilgi Adası</title>
+<style>
+:root{color-scheme:light;--bg:#d9f3ff;--card:#fff;--ink:#173a5e;--main:#0a7d8c;--sun:#ffc933;--ok:#1f9d55;--no:#d9534f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2438;--card:#1b3854;--ink:#eef7ff;--main:#13808f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:16px}
+button,input{font:inherit;min-height:56px;border-radius:18px;border:3px solid var(--main);padding:8px 16px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;box-shadow:0 4px 0 var(--main)}
+button:disabled{opacity:.45}
+.big{background:var(--main);color:#fff;width:100%;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{background:var(--card);border-radius:24px;padding:16px;margin:12px 0}
+.pic{font-size:64px;margin:6px;overflow-wrap:anywhere}
+.ok{background:var(--ok);color:#fff}.no{background:var(--no);color:#fff}.sel{background:var(--sun);color:#173a5e}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;padding:8px;border-radius:12px}
+.fly{position:fixed;bottom:-60px;font-size:44px;pointer-events:none;animation:up 2s ease-in forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.fly{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let db={users:{},pass:'',mute:false};
+try{db=JSON.parse(localStorage.getItem('bilgiAdasi'))||db}catch(e){}
+[['Aybüke','🐱'],['Akif','🦊'],['İkra','🐼'],['Misafir','🐨']].forEach(([n,v])=>{if(!db.users[n])db.users[n]={av:v,gem:0,best:{},done:{},wrong:[],own:[]}});
+const CFG={url:'https://bilgi-adasi-1a3c5-default-rtdb.firebaseio.com'}; /* ← Firebase Realtime Database adresinizi tırnakların içine yapıştırın. Örnek: 'https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app' */
+let net=false;
+const save=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}if(me)push(me)};
+const api=n=>CFG.url.replace(/\/$/,'')+'/users'+(n?'/'+encodeURIComponent(n):'')+'.json';
+const push=n=>{if(CFG.url&&db.users[n])fetch(api(n),{method:'PUT',body:JSON.stringify(db.users[n])}).then(r=>{net=r.ok}).catch(()=>{net=false})};
+async function pull(){if(!CFG.url)return;try{const r=await fetch(api());if(!r.ok)throw 0;const R=(await r.json())||{};net=true;
+ for(const n in R)if(n!=me){const u=R[n];u.best=u.best||{};u.done=u.done||{};u.wrong=u.wrong||[];u.own=u.own||[];db.users[n]=u}
+ if(!Object.keys(R).length)Object.keys(db.users).forEach(push);else{for(const n in db.users)if(n!=me&&!(n in R))delete db.users[n];if(me&&!(me in R))push(me)}
+ try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}}catch(e){net=false}}
+const st=()=>CFG.url?(net?'🌐 Ortak sıralama açık':'📴 İnternet bağlantısı yok'):'📱 Yalnızca bu cihaz';
+let me,S;
+/* SORU HAVUZU: c=seçmeli (ilk şık doğru), t=doğru/yanlış (1/0), o=sırala, m=eşleştir */
+const D={
+tr:{ad:'Türkçe',ik:'📖',tema:'Değerlerimizle Varız',q:[
+['c','Arkadaşın kalemini unuttu. Ne yaparsın?','✏️',['Kalemimi paylaşırım','Gülerim','Görmezden gelirim']],
+['c','Yardım isterken hangi sözü kullanırız?','🙋',['Lütfen','Çabuk','Bana ne']],
+['c','Hediye alınca ne deriz?','🎁',['Teşekkür ederim','Güle güle','Geçmiş olsun']],
+['t','Sıra beklemek saygılı bir davranıştır.','🚶🚶🚶',1],
+['t','Başkasının eşyasını izinsiz almak doğrudur.','🎒',0],
+['c','Hasta olan arkadaşımıza ne deriz?','🤒',['Geçmiş olsun','Afiyet olsun','İyi yolculuklar']],
+['o','Cümleyi sırala.','🤝',['Arkadaşıma','yardım','ettim.']],
+['m','Durumu doğru sözle eşleştir.','💬',[['🌅 Sabah','Günaydın'],['🍲 Yemek','Afiyet olsun'],['🌙 Uyku','İyi geceler']]],
+['c','Yerde bulduğun parayı ne yaparsın?','🪙',['Öğretmenime veririm','Cebime koyarım','Saklarım']],
+['c','“Dürüst” ne demektir?','⭐',['Doğruyu söyleyen','Çok koşan','Çok uyuyan']],
+['o','Cümleyi sırala.','🙏',['Büyüklerimize','saygı','gösteririz.']],
+['c','Boşluğu tamamla: Yanlışlıkla çarpınca “___ dilerim” deriz.','😯',['özür','başarılar','iyilik']]]},
+mat:{ad:'Matematik',ik:'🔢',tema:'Sayılar ve Nicelikler 1'},
+hb:{ad:'Hayat Bilgisi',ik:'🏫',tema:'Ben ve Okulum',q:[
+['c','Kitap okumak için okulda nereye gideriz?','📚',['Kütüphane','Kantin','Bahçe']],
+['c','Derste söz almak için ne yaparız?','🏫',['Parmak kaldırırız','Bağırırız','Ayağa fırlarız']],
+['t','Sınıfımızı temiz tutmak hepimizin görevidir.','🧹',1],
+['t','Merdivenlerde koşmak güvenlidir.','🪜',0],
+['c','Çöpümüzü nereye atarız?','🍌',['Çöp kutusuna','Sıranın altına','Yere']],
+['m','Kişiyi işiyle eşleştir.','🏫',[['👩‍🏫 Öğretmen','Ders anlatır'],['🧑‍🍳 Aşçı','Yemek yapar'],['🚌 Şoför','Servis sürer']]],
+['o','Okul gününü sırala.','⏰',['Uyanırım','Okula giderim','Eve dönerim']],
+['c','Teneffüste arkadaşın düştü. Ne yaparsın?','🤕',['Öğretmene haber veririm','Gülerim','Giderim']],
+['t','Herkesin güçlü olduğu farklı yönler vardır.','🌈',1],
+['c','Aşağıdakilerden hangisi okul kuralıdır?','📋',['Sırayla konuşmak','Duvarı boyamak','Kapıyı çarpmak']],
+['c','Yeni arkadaşınla nasıl tanışırsın?','👋',['Adımı söyler, adını sorarım','Arkamı dönerim','Eşyasını alırım']],
+['t','Ders zili çalınca sınıfa gideriz.','🔔',1]]},
+en:{ad:'İngilizce',ik:'🇬🇧',tema:'School Life',q:[
+['c','“Hello” ne demek?','👋',['Merhaba','Güle güle','Teşekkürler']],
+['c','“Goodbye” ne demek?','🚪',['Hoşça kal','Günaydın','Lütfen']],
+['c','Sabah öğretmenine ne dersin?','🌅',['Good morning','Good night','Goodbye']],
+['c','Adını nasıl söylersin?','🙂',['My name is Ece.','How are you?','Thank you.']],
+['m','Eşleştir.','🏫',[['🏫 school','okul'],['👩‍🏫 teacher','öğretmen'],['🧒 student','öğrenci']]],
+['o','Cümleyi sırala.','❓',['What','is','your','name?']],
+['t','“Thank you” teşekkür ederim demektir.','🎁',1],
+['t','“Good night” günaydın demektir.','🌙',0],
+['c','“How are you?” sorusuna ne dersin?','😊',['I am fine.','I am Ali.','Goodbye.']],
+['o','Cümleyi sırala.','🙋',['I','am','a','student.']],
+['c','“Friend” ne demek?','🧑‍🤝‍🧑',['Arkadaş','Kardeş','Öğretmen']],
+['c','“Please” ne demek?','🙏',['Lütfen','Hayır','Evet']]]}};
+const EK={tr:`Arkadaşın üzgünse ne yaparsın?|😢|Yanında olurum|Gülerim|Uzaklaşırım
+“Cömert” kime denir?|🎁|Paylaşmayı sevene|Çok uyuyana|Hızlı koşana
+Verdiğimiz sözü tutmalıyız.|🤞|D
+Yalan söylemek güven kazandırır.|🙊|Y
+Cümlenin sonuna hangisi gelir? “Kitabımı okudum___”|📕|.|?|,
+Soru cümlesinin sonuna hangisi gelir?|❓|?|.|!
+“İyi” kelimesinin zıt anlamlısı hangisidir?|🔄|kötü|güzel|hoş
+“Büyük” kelimesinin zıt anlamlısı hangisidir?|🐘|küçük|uzun|ağır
+“Mektep” ile eş anlamlı kelime hangisidir?|🏫|okul|ev|sınıf
+“Hediye” ile eş anlamlı kelime hangisidir?|🎀|armağan|oyuncak|kutu
+Özel isimler büyük harfle başlar.|🔠|D
+Hangisi doğru yazılmıştır?|📝|Ankara’ya|ankaraya|ankara’ya
+“Kelebek” kaç hecelidir?|🦋|3|2|4
+Hangisi alfabetik sırada önce gelir?|🔤|armut|muz|kiraz
+Sofraya oturunca büyükleri beklemek nezakettir.|🍽️|D
+“Yardımsever” ne demektir?|🤲|Yardım etmeyi seven|Oyun sevmeyen|Geç kalan
+Hangisi bir duygudur?|💖|sevinç|masa|kalem
+Komşuya selam vermek güzel bir davranıştır.|🏘️|D`,hb:`Dişlerimizi günde en az kaç kez fırçalamalıyız?|🪥|2|0|10
+Yemekten önce ne yapmalıyız?|🧼|Ellerimizi yıkamalıyız|Koşmalıyız|Uyumalıyız
+Kırmızı ışıkta karşıya geçilir.|🚦|Y
+Karşıya nereden geçmeliyiz?|🚸|Yaya geçidinden|Araçların arasından|Virajdan
+Acil durumda hangi numara aranır?|🚑|112|123|100
+Prize çatal sokmak tehlikelidir.|🔌|D
+Evde hangisi senin görevin olabilir?|🏠|Oyuncaklarımı toplamak|Ocağı yakmak|Araba sürmek
+Paramızın bir kısmını biriktirmeye ne denir?|🐷|Tasarruf|İsraf|Alışveriş
+Musluğu açık bırakmak israftır.|🚰|D
+Ülkemizin başkenti neresidir?|🇹🇷|Ankara|İstanbul|İzmir
+29 Ekim’de hangi bayramı kutlarız?|🎉|Cumhuriyet Bayramı|Çocuk Bayramı|Zafer Bayramı
+23 Nisan kimlere armağan edilmiştir?|🎈|Çocuklara|Sporculara|Öğretmenlere
+Yaprak döken ağaçları en çok hangi mevsimde görürüz?|🍂|Sonbahar|İlkbahar|Yaz
+Plastik şişe geri dönüştürülebilir.|♻️|D
+Hangisi bir canlıdır?|🌱|Çiçek|Taş|Sandalye
+Tanımadığımız kişilerle adresimizi paylaşmalıyız.|📱|Y
+Bilgisayar başında ne yapmalıyız?|💻|Ara vermeliyiz|Sabaha kadar oturmalıyız|Çok yaklaşmalıyız
+Sağlıklı atıştırmalık hangisidir?|🥕|Meyve|Cips|Şekerleme`,en:`“Book” ne demek?|📘|Kitap|Kalem|Çanta
+“Pencil” ne demek?|✏️|Kurşun kalem|Silgi|Cetvel
+“Bag” ne demek?|🎒|Çanta|Masa|Kapı
+“Ruler” ne demek?|📏|Cetvel|Makas|Defter
+“Desk” ne demek?|🪑|Sıra, çalışma masası|Tahta|Pencere
+“School” okul demektir.|🏫|D
+“Teacher” öğrenci demektir.|👩‍🏫|Y
+“Library” ne demek?|📚|Kütüphane|Kantin|Bahçe
+Which one is “eraser”?|❓|🧽 silgi|📏 cetvel|✂️ makas
+“Thank you” sözüne ne denir?|🤝|You're welcome.|Good night.|My name is Efe.
+Ayrılırken ne dersin?|👋|See you!|Hello!|Good morning!
+“Good afternoon” ne demek?|🌤️|Tünaydın|İyi geceler|Günaydın
+“Sorry” özür dilerim demektir.|🙇|D
+“Yes” hayır demektir.|✅|Y
+“Classroom” ne demek?|🚪|Sınıf|Koridor|Tuvalet
+“Nice to meet you” ne demek?|😄|Tanıştığıma memnun oldum|Görüşürüz|Nasılsın
+“Board” ne demek?|🖊️|Tahta|Defter|Sandalye
+“Play” oynamak demektir.|⚽|D`};
+for(const k in EK)D[k].q.push(...EK[k].split('\n').map(s=>{const p=s.split('|');return p.length==3?['t',p[0],p[1],p[2]=='D'?1:0]:['c',p[0],p[1],p.slice(2)]}));
+const MT=['Sayılar','Eldeli toplama','Onluk bozarak çıkarma','Problemler','Örüntüler','Çarpma ve bölme','Para ve saat'];
+function matQ(l,t){
+ const r=(a,b)=>a+Math.random()*(b-a+1)|0,one=a=>a[r(0,a.length-1)];
+ const num=(q,pic,c,son='')=>['c',q,pic,[...new Set([c,...mix([c+1,c+10,c-1,c+2,c-10].filter(x=>x>=0)).slice(0,2)])].map(x=>x+son)];
+ if(t==0){const max=[20,50,99][l],k=r(0,3),n=r(11,max);
+  if(k==0)return num(`${n} sayısında kaç onluk vardır?`,'🧮',n/10|0);
+  if(k==1)return num(`${n} sayısında kaç birlik vardır?`,'🔟',n%10);
+  if(k==2)return num(`${n} sayısından sonra hangi sayı gelir?`,'➡️',n+1);
+  const a=mix([...Array(max).keys()]).slice(0,l+3);return['o','Küçükten büyüğe sırala.','📶 '+a.join(' , '),[...a].sort((x,y)=>x-y)]}
+ if(t==1||t==2){let a,b;const add=t==1;
+  do{a=r(12,[49,69,89][l]);b=l?r(11,49):r(3,9)}while(add?(a%10+b%10<10||a+b>99):(a<=b||a%10>=b%10));
+  const c=add?a+b:a-b,i=add?'+':'−';
+  if(l==2&&r(0,1))return num(`${a} ${i} ▢ = ${c}  Kutuya hangi sayı gelir?`,'📦',b);
+  return num(`${a} ${i} ${b} = ?`,add?'➕':'➖',c)}
+ if(t==3){const [ad,es]=one([['Elif','kalem'],['Can','bilye'],['Zeynep','çıkartma'],['Mert','kitap'],['Ada','balon']]),a=r(15,[30,50,60][l]),b=r(4,14),c=r(2,9);
+  const k=r(0,2);
+  if(l==2)return num(`${ad} ${a} ${es} aldı. ${b} tane daha aldı, sonra ${c} tanesini arkadaşına verdi. Kaç ${es} kaldı?`,'🤔',a+b-c);
+  if(k==0)return num(`${ad} adlı çocuğun ${a} ${es} vardı. ${b} tane daha aldı. Toplam kaç oldu?`,'🛍️',a+b);
+  if(k==1)return num(`${ad} ${a} ${es} topladı. ${b} tanesini verdi. Geriye kaç kaldı?`,'🎁',a-b);
+  return num(`Bir kutuda ${a}, diğerinde ${b} fazla ${es} var. İkinci kutuda kaç ${es} var?`,'📦📦',a+b)}
+ if(t==4){if(l==0&&r(0,1)){const e=mix(['🔴','🔵','🟡','🟢','⭐','🔺']).slice(0,3),d=one([[0,1],[0,0,1],[0,1,2]]),seq=[...Array(8)].map((_,i)=>e[d[i%d.length]]);return['c','Sırada hangisi var?',seq.slice(0,7).join('')+'❓',[seq[7],...e.filter(x=>x!=seq[7])]]}
+  const d=one([[2,5,10],[3,4,5],[3,4,6]][l]),down=l&&r(0,1),a=down?r(50,90):r(0,30),v=[0,1,2,3,4].map(i=>a+(down?-i:i)*d),h=l==2?r(1,3):4;
+  return num(`Örüntüde ❓ yerine ne gelmeli? ${v.map((x,i)=>i==h?'❓':x).join(', ')}`,'🐾',v[h])}
+ if(t==5){const a=r(2,[4,5,5][l]),b=r(2,[4,5,9][l]),e=one(['🍓','🐟','🌼','🍪']);
+  if(l==0)return num(`Her grupta ${b} tane var. Toplam kaç tane?`,Array(a).fill(e.repeat(b)).join(' | '),a*b);
+  if(l==2&&r(0,1))return num(`${a*b} kurabiye ${a} çocuğa eşit paylaştırılıyor. Her birine kaç kurabiye düşer?`,'🍪',b);
+  return num(`${a} × ${b} = ?`,'✖️',a*b)}
+ if(r(0,1)){const h=r(1,12),half=l&&r(0,1),cl=String.fromCodePoint((half?0x1F55C:0x1F550)+h-1),f=x=>`${x}${half?'.30':'.00'}`;return['c','Saat kaçı gösteriyor?',cl,[f(h),f(h%12+1),f((h+4)%12+1)]]}
+ const a=one([5,10,20]),b=one([1,5,10]),n=r(2,3);
+ if(l==2){const f=r(12,45);return num(`50 liran var. ${f} liralık oyuncak aldın. Kaç lira para üstü alırsın?`,'💵',50-f,' TL')}
+ return num(`${n} tane ${a} lira ve 1 tane ${b} lira kaç lira eder?`,'💰',n*a+b,' TL')}
+function beep(ok){if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(ok?[523,659,784]:[300,220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.11)})}catch(e){}}
+function say(t,en){if(db.mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
+function party(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='fly';e.textContent=mix(['🎈','⭐','🌟','🎉'])[0];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
+function on(sel,fn){app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i))}
+const U=()=>db.users[me];
+const score=u=>Object.values(u.best).reduce((a,b)=>a+b,0);
+const AV=['🐱','🐶','🦊','🐼','🐨','🦁'],SHOP=['🦄','🐲','🦖','🚀'];
+function login(){
+ let av=AV[0];
+ app.innerHTML=`<div class="pic">🏝️🦜</div><h1>Bilgi Adası</h1><div class="card"><p>Takma ad yaz (gerçek adını yazma)</p><input id="n" maxlength="15" style="width:100%"><div>${AV.map(a=>`<button class="av">${a}</button> `).join('')}</div><button class="big" id="go">Başla</button><p id="msg"></p></div><p>Kayıtlıysan adına dokun</p><nav id="ol"></nav><p id="stt">${st()}</p>`;
+ app.querySelector('.av').classList.add('sel');
+ on('.av',(b,i)=>{av=AV[i];app.querySelectorAll('.av').forEach(x=>x.classList.toggle('sel',x==b))});
+ const ol=()=>{$('#stt').textContent=st();$('#ol').innerHTML=Object.keys(db.users).map(n=>`<button class="old">${db.users[n].av} ${n}</button>`).join(' ');on('.old',(b,i)=>{me=Object.keys(db.users)[i];home()})};ol();pull().then(()=>{if($('#ol'))ol()});
+ $('#go').onclick=()=>{const n=$('#n').value.trim();
+  if(!/^[\p{L}\d ]{3,15}$/u.test(n))return $('#msg').textContent='3-15 harf veya rakam yaz.';
+  if(Object.keys(db.users).some(k=>k.toLocaleLowerCase('tr')==n.toLocaleLowerCase('tr')))return $('#msg').textContent='Bu ad alınmış. Başka bir ad dene.';
+  db.users[n]={av,gem:0,best:{},done:{},wrong:[],own:[]};me=n;save();home()}}
+const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
+function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=board;$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';save()}}
+function home(){
+ app.innerHTML=bar()+`<h2>Merhaba ${me}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.values(D).map(d=>`<button class="mod"><div class="pic">${d.ik}</div>${d.ad}</button>`).join('')}</div>`;
+ wire();on('.mod',(b,i)=>path(Object.keys(D)[i]))}
+function path(k){
+ const d=D[k.slice(0,3)==='mat'?'mat':k],t=+k.slice(4);
+ app.innerHTML=bar()+`<h2>${d.ik} ${d.ad}</h2>${d===D.mat?`<nav>${MT.map((n,i)=>`<button class="mt ${i==t?'sel':''}">${n}</button>`).join('')}</nav>`:`<p>${d.tema}</p>`}`+[0,1,2].map(l=>`<button class="big lv" ${l&&!U().done[k+(l-1)]?'disabled':''}>${U().done[k+l]?'✅':l&&!U().done[k+(l-1)]?'🔒':'🌴'} ${l+1}. seviye</button>`).join('');
+ wire();on('.mt',(b,i)=>path(i?'mat-'+i:'mat'));on('.lv',(b,l)=>start(k,l))}
+function start(k,l){
+ let q;
+ if(k.startsWith('mat')){const m=new Map;while(m.size<10){const x=matQ(l,+k.slice(4));m.set(x[1]+x[2],x)}q=[...m.values()]}
+ else{const old=D[k].q.filter(x=>U().wrong.includes(x[1]+x[2])),part=D[k].q.filter((_,i)=>i%3==l);q=mix([...new Set([...old,...mix(part)])].slice(0,10))}
+ S={k,l,q:q.map(x=>({x,first:true})),i:0,pts:0,right:0};ask()}
+function ask(){
+ if(S.i>=S.q.length)return finish();
+ const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
+ app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${S.i}" max="${S.q.length}" style="width:100%"></progress><div class="card"><div class="pic">${pic}</div><p>${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
+ $('#x').onclick=()=>path(S.k);$('#r').onclick=()=>say(text,en&&!/[çğışöü]|demek|dersin/i.test(text));
+ const z=$('#z');
+ if(t=='c'||t=='t'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
+  z.innerHTML=opts.map(o=>`<button class="big op">${o}</button>`).join('');
+  on('.op',(b,i)=>{const ok=opts[i]===good;b.className='big '+(ok?'ok':'no');result(ok,good)})}
+ if(t=='o'){let w=mix(a),got=[];if(w.join()==a.join())w.reverse();
+  z.innerHTML=`<div class="card" id="line">…</div><nav>${w.map(x=>`<button class="w">${x}</button>`).join('')}</nav>`;
+  on('.w',(b,i)=>{got.push(w[i]);b.disabled=true;$('#line').textContent=got.join(' ');if(got.length==a.length)result(got.join()==a.join(),a.join(' '))})}
+ if(t=='m'){const L=mix(a),R=mix(a);let pick,n=0,miss=false;
+  z.innerHTML=`<div class="grid">${L.map((p,i)=>`<button class="l">${p[0]}</button><button class="r">${R[i][1]}</button>`).join('')}</div>`;
+  on('.l',(b,i)=>{app.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick={b,p:L[i]}});
+  on('.r',(b,i)=>{if(!pick)return;if(pick.p[1]==R[i][1]){b.disabled=pick.b.disabled=true;b.className=pick.b.className='ok';pick=null;if(++n==a.length)result(!miss,a.map(p=>p.join(' = ')).join(', '))}else{miss=true;beep(false)}})}
+}
+function result(ok,good){
+ const it=S.q[S.i],key=it.x[1]+it.x[2];
+ app.querySelectorAll('#z button').forEach(b=>b.disabled=true);
+ beep(ok);
+ if(ok){party();S.pts+=it.first?10:5;if(it.first){S.right++;U().wrong=U().wrong.filter(w=>w!=key)}}
+ else{S.q.push({x:it.x,first:false});if(!S.k.startsWith('mat')&&!U().wrong.includes(key))U().wrong.push(key)}
+ $('#f').innerHTML=`<div class="card"><h2>${ok?mix(['Harikasın! 🎉','Süpersin! 🚀','Yıldız gibi parladın! 🌟'])[0]:'Az kaldı, bir daha deneyelim! 💪'}</h2>${ok?'':`<p>Doğrusu: <b>${good}</b></p>`}<button class="big" id="n">Devam</button></div>`;
+ $('#n').onclick=()=>{S.i++;ask()};$('#n').scrollIntoView({block:'nearest'})}
+function finish(){
+ const u=U(),key=S.k+S.l,total=S.q.filter(x=>x.first).length,rate=S.right/total,pass=rate>=.8;let gem=0;
+ u.best[key]=Math.max(u.best[key]||0,S.pts);
+ if(pass){
+  if(!u.done[key]){u.done[key]=1;gem=5}
+  if(rate==1&&u.done[key]!=2){u.done[key]=2;gem+=5}
+  u.gem+=gem;party()}
+ save();
+ app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${S.right}/${total} doğru</p><p>+${gem} elmas</p><button class="big" id="ok">Devam</button>`;
+ $('#ok').onclick=()=>path(S.k)}
+function profile(){
+ const u=U(),n=Object.keys(u.done).length;
+ app.innerHTML=bar()+`<div class="pic">${u.av}</div><h2>${me}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><p>Rozetler: ${n?'🥉':'Henüz yok'}${n>=4?'🥈':''}${n>=12?'🥇':''}</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k)).length}/${k=='mat'?21:3}</span></div>`).join('')}</div><h3>Avatar mağazası (20 💎)</h3><nav>${[...AV,...SHOP].map(a=>`<button class="av ${u.av==a?'sel':''}">${a}${SHOP.includes(a)&&!u.own.includes(a)?' 🔒':''}</button>`).join('')}</nav><button class="big" id="out">Oyuncu değiştir</button>`;
+ wire();
+ on('.av',(b,i)=>{const a=[...AV,...SHOP][i];if(SHOP.includes(a)&&!u.own.includes(a)){if(u.gem<20)return;u.gem-=20;u.own.push(a)}u.av=a;save();profile()});
+ $('#out').onclick=login}
+const PH='baa466510e992cf9dc583fd02edce5a254c06c1c99280da4e84240732bffde12';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function leave(){history.replaceState(null,'',location.pathname);me?profile():login()}
+function teacher(){
+ app.innerHTML=`<h2>Öğretmen girişi</h2><input id="pw" type="password" placeholder="Şifre" style="width:100%"><p id="msg"></p><button class="big" id="in">Gir</button><button class="big" id="back">Geri</button>`;
+ $('#back').onclick=leave;
+ $('#in').onclick=async()=>{let ok=false;try{ok=await sha($('#pw').value)==PH}catch(e){}if(!ok)return $('#msg').textContent='Şifre yanlış.';await pull();panel()}}
+function panel(){
+ app.innerHTML=`<h2>Öğrenci ilerlemesi</h2>${Object.entries(db.users).map(([n,u])=>`<div class="card">${u.av} ${n}<br>${score(u)} puan · ${Object.keys(u.done).length}/30 seviye · ${u.wrong.length} tekrar sorusu<br><button class="del">🗑 Profili sil</button></div>`).join('')}<button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
+ $('#back').onclick=leave;
+ on('.del',(b,i)=>{if(b.dataset.s!='1'){b.dataset.s='1';return b.textContent='Emin misin? Tekrar dokun'}const n=Object.keys(db.users)[i];delete db.users[n];if(n==me)me=null;if(CFG.url)fetch(api(n),{method:'DELETE'}).catch(()=>{});save();panel()});
+ let sure=false;
+ $('#rs').onclick=e=>{if(!sure){sure=true;return e.target.textContent='Emin misin? Tekrar dokun'}Object.values(db.users).forEach(u=>u.best={});save();Object.keys(db.users).forEach(push);panel()}}
+function board(){drawBoard();pull().then(()=>{if($('#lb'))drawBoard()})}
+function drawBoard(){
+ const list=Object.entries(db.users).sort(([,a],[,b])=>score(b)-score(a)||b.gem-a.gem);
+ app.innerHTML=bar()+`<h2>🏆 Sıralama</h2><p>${st()}</p><div class="card" id="lb">${list.map(([n,u],i)=>`<div class="row ${n==me?'sel':''}"><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${u.av} ${n}</span><span>⭐${score(u)} 💎${u.gem}</span></div>`).join('')}</div>`;
+ wire()}
+setInterval(()=>{if(CFG.url&&$('#lb'))pull().then(()=>{if($('#lb'))drawBoard()})},6000);
+addEventListener('hashchange',()=>{if(location.hash=='#ogretmen')teacher()});
+location.hash=='#ogretmen'?teacher():login();
+</script>
+</body>
+</html>
