@@ -20,6 +20,7 @@ button:disabled{opacity:.45}
 .ok{background:var(--ok);color:#fff}.no{background:var(--no);color:#fff}.sel{background:var(--sun);color:#173a5e}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.g5 button{padding:4px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}input{margin:6px 0}.pic svg{max-width:100%;height:auto;vertical-align:middle}
+.pas{background:var(--bg);border-radius:14px;padding:10px;text-align:left;font-size:19px;margin:6px}table.tb{margin:auto;border-collapse:collapse}.tb td{border:2px solid currentColor;padding:4px 10px;font-size:18px}.gi,.gc{margin:4px}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .row{display:flex;justify-content:space-between;padding:8px;border-radius:12px}
 .fly{position:fixed;bottom:-60px;font-size:44px;pointer-events:none;animation:up 2s ease-in forwards}
@@ -42,7 +43,7 @@ const save=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(
 const api=n=>CFG.url.replace(/\/$/,'')+'/users'+(n?'/'+encodeURIComponent(n):'')+'.json';
 const push=n=>{if(CFG.url&&db.users[n])fetch(api(n),{method:'PUT',body:JSON.stringify(db.users[n])}).then(r=>{net=r.ok}).catch(()=>{net=false})};
 async function pull(){if(!CFG.url)return;try{const r=await fetch(api());if(!r.ok)throw 0;const R=(await r.json())||{};net=true;
- for(const n in R)if(n!=me){const u=R[n],np=!u.pass;db.users[n]=ensureU(u);if(np)push(n)}
+ for(const n in R)if(n!=me){const u=R[n],np=!u.pass||u.mv!==2;db.users[n]=ensureU(u);if(np)push(n)}
  if(!Object.keys(R).length)Object.keys(db.users).forEach(push);else{for(const n in db.users)if(n!=me&&!(n in R))delete db.users[n];if(me&&!(me in R))push(me)}
  try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}}catch(e){net=false}}
 const st=()=>CFG.url?(net?'🌐 Ortak sıralama açık':'📴 İnternet bağlantısı yok'):'📱 Yalnızca bu cihaz';
@@ -147,88 +148,144 @@ function ensureU(u){
  u.av=u.av||'🐱';u.gem=u.gem||0;u.best=u.best||{};u.done=u.done||{};u.wrong=u.wrong||[];u.wrongQueue=u.wrongQueue||{};u.seen=u.seen||[];u.own=u.own||[];u.gb=u.gb||{};u.createdAt=u.createdAt||'';
  if(!u.pass)u.pass='123';
  for(const m of ['done','best','gb'])for(const k in u[m]){const x=/^(\w+)-(\d+)_(\d+)$/.exec(k);if(x){u[m][`${x[1]}-t${x[2]}-l${x[3]}`]=u[m][k];delete u[m][k]}}
+ if(u.mv!==2){const MP={0:0,6:1,1:2,2:2,3:2,4:2,5:2};
+  for(const m of ['done','best','gb'])for(const k of Object.keys(u[m])){const x=/^mat-t(\d)-l(\d)$/.exec(k);if(!x)continue;const v=u[m][k];delete u[m][k];
+   if(m=='done'){const nk=`mat-t${MP[x[1]]}-l${x[2]}`;u.done[nk]=Math.max(u.done[nk]||0,v)}else u[m]['mv1_'+k]=v}
+  for(const k of Object.keys(u.wrongQueue))if(k.startsWith('mat-t'))delete u.wrongQueue[k];
+  u.mv=2}
+ for(const k of Object.keys(u.wrongQueue))if(!Array.isArray(u.wrongQueue[k]))u.wrongQueue[k]=Object.values(u.wrongQueue[k]||{});
+ u.seen=u.seen.slice(-600);
  return u}
-const MT=['Sayılar','Eldeli toplama','Onluk bozarak çıkarma','Problemler','Örüntüler','Çarpma ve bölme','Para ve saat'];
-const HINT=['Önce onluk sayısına, sonra birlik sayısına bak.','Önce birlikleri topla. 10 olursa bir onluk say.','Birlikler çıkmıyorsa bir onluğu bozup 10 birlik yap.','Soruyu oku, ne sorulduğunu bul, sonra işlemi seç.','Sayıların her adımda ne kadar arttığına ya da azaldığına bak.','Çarpma, aynı sayıyı tekrar tekrar toplamaktır.','Kısa ibre saati, uzun ibre dakikayı gösterir.'];
+const MT=['Sayılar ve Nicelikler (1)','Sayılar ve Nicelikler (2)','İşlemlerden Cebirsel Düşünmeye','Nesnelerin Geometrisi (1)','Nesnelerin Geometrisi (2)','Eşlik ve Benzerlik','Veriye Dayalı Araştırma'];
 const NM=[['Elif',"Elif'te"],['Can',"Can'da"],['Zeynep',"Zeynep'te"],['Mert',"Mert'te"],['Ada',"Ada'da"]],ES=['kalem','bilye','çıkartma','kitap','balon','boncuk'];
-const WD={2:'İkişer',3:'Üçer',4:'Dörder',5:'Beşer',6:'Altışar',7:'Yedişer',8:'Sekizer',9:'Dokuzar',10:'Onar',12:'On ikişer'};
+const u_=(e,a,b)=>a+Math.round((b-a)*e/10);
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" width="${Math.min(300,w*2)}" role="img" aria-label="${l}">${b}</svg>`;
 const blocks=n=>{const t=n/10|0,o=n%10;let g='';for(let i=0;i<t;i++)g+=`<rect x="${i*14}" y="2" width="11" height="44" rx="2" fill="#2d8fdd"/>`;for(let j=0;j<o;j++)g+=`<rect x="${t*14+6+(j%5)*11}" y="${j<5?2:14}" width="9" height="9" rx="2" fill="#ffb02e"/>`;return svg(Math.max(t*14+6+(o?55:0),20),48,g,`${t} onluk ${o} birlik`)};
 const clock=(h,m)=>{const P=(a,l)=>[50+l*Math.sin(a*Math.PI/180),50-l*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));let g='<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>';for(let i=0;i<12;i++){const [a,b]=P(i*30,38),[c,d]=P(i*30,44);g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="currentColor" stroke-width="2"/>`}
  const hh=P(((h%12)+m/60)*30,24),mm=P(m*6,36);g+=`<line x1="50" y1="50" x2="${hh[0]}" y2="${hh[1]}" stroke="#d9534f" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="${mm[0]}" y2="${mm[1]}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;return svg(100,100,g,`Saat ${h}.${String(m).padStart(2,'0')}`)};
 const nline=(a,st,hid)=>{let g='<line x1="5" y1="30" x2="195" y2="30" stroke="currentColor" stroke-width="2"/>';for(let i=0;i<5;i++){const x=20+i*40;g+=`<line x1="${x}" y1="24" x2="${x}" y2="36" stroke="currentColor" stroke-width="2"/><text x="${x}" y="54" text-anchor="middle" font-size="14" fill="currentColor">${i==hid?'?':a+i*st}</text>`}return svg(200,60,g,'Sayı doğrusu')};
-const num=(q,pic,c,son='')=>['c',q,pic,[...new Set([c,...mix([c+1,c+10,c-1,c+2,c-10].filter(x=>x>=0&&x!=c)).slice(0,2)])].map(x=>x+son)];
-const fq=(q,pic,c)=>['f',q,pic,c];
-const cmp=(txt,a,b)=>{const op=a>b?'>':a<b?'<':'=';return['c',`${txt}   Boşluğa hangi işaret gelir?`,'⚖️',[op,...['<','>','='].filter(x=>x!=op)]]};
-function arith(add,s,kd){
- const hi=s<.35?3:s<.7?6:8,sym=add?'+':'−';let a,b;
- if(add){const u1=R(1,9),u2=R(10-u1,9),t1=R(1,Math.min(hi,7));a=t1*10+u1;b=s<.35?u2:R(1,8-t1)*10+u2}
- else{const ua=R(0,8),ub=R(ua+1,9),ta=R(2,hi+1);a=ta*10+ua;b=s<.35?ub:R(1,ta-1)*10+ub}
- const c=add?a+b:a-b,ic=add?'➕':'➖';
- switch(kd){
-  case 0:return fq(`${a} ${sym} ${b} = ▢`,ic,c);
-  case 1:return num(`${a} ${sym} ${b} = ?`,ic,c);
-  case 2:return fq(`${a} ${sym} ▢ = ${c}`,'📦',b);
-  case 3:{const w=R(0,1)?c:c+(R(0,1)?10:1);return['t',`${a} ${sym} ${b} = ${w}`,'🤔',w==c?1:0]}
-  case 4:{const d=Math.max(0,c+R(-2,2));return cmp(`${a} ${sym} ${b} ○ ${d}`,c,d)}
-  default:{const q=num(add?`Bloklar ${a} ve ${b} sayılarını gösteriyor. Toplam kaç?`:`${a} sayısından ${b} çıkarılırsa kaç kalır?`,add?blocks(a)+' ➕ '+blocks(b):blocks(a),c);q[0]='v';return q}}}
-function genQ(e,t,i,l){
- const s=e/10,kd=(i+l)%8;
- if(t==1||t==2)return arith(t==1,s,kd%6);
- if(t==0){const max=20+(s*79|0),n=R(11,max);
-  switch(kd){
-   case 0:return num(`${n} sayısında kaç onluk vardır?`,'🧮',n/10|0);
-   case 1:return num(`${n} sayısında kaç birlik vardır?`,'🔟',n%10);
-   case 2:return fq(`${n} sayısından sonra hangi sayı gelir?`,'➡️',n+1);
-   case 3:return fq(`${n} sayısından önce hangi sayı gelir?`,'⬅️',n-1);
-   case 4:{const a=mix([...Array(max).keys()].slice(1)).slice(0,3+(s*2|0)),up=s<.5;return['o',up?'Küçükten büyüğe sırala.':'Büyükten küçüğe sırala.','📶 '+a.join(' , '),[...a].sort((x,y)=>up?x-y:y-x)]}
-   case 5:{const a=R(10,max),b=R(10,max);return cmp(`${a} ○ ${b}`,a,b)}
-   case 6:{const q=num('Bloklarla gösterilen sayı kaç?',blocks(n),n);q[0]='v';return q}
-   default:{const st=s<.4?1:s<.7?2:5,a0=R(0,s<.4?20:10)*st,h=R(0,4),q=num('Sayı doğrusunda ? yerine hangi sayı gelmeli?',nline(a0,st,h),a0+h*st);q[0]='v';return q}}}
- const k6=(i+l)%6;
- if(t==3){const j=R(0,4),n1=NM[j],n2=NM[(j+R(1,4))%5],es=one(ES),a=R(15,20+(s*60|0)),b=R(4,14),c=R(2,9),f=i%4;
-  const mk=(q,p,v,ops,tf)=>{if(f==1)return fq(q,p,v);if(f==2&&ops)return['c',`${q} Hangi işlemi yazmalısın?`,p,ops];if(f==3&&tf){const ok=R(0,1);return['t',tf(ok?v:v+R(1,3)),p,ok]}return num(q,p,v)};
-  switch(k6){
-   case 0:return mk(`${n1[0]} ${a} ${es} aldı. Sonra ${b} ${es} daha aldı. Toplam kaç ${es} oldu?`,'🛍️',a+b,[`${a} + ${b}`,`${a} − ${b}`,`${a} + ${a}`],w=>`${n1[0]} ${a} ${es} aldı. Sonra ${b} ${es} daha aldı. Toplam ${w} ${es} oldu.`);
-   case 1:return mk(`${n1[0]} ${a} ${es} topladı. ${b} tanesini arkadaşına verdi. Geriye kaç ${es} kaldı?`,'🎁',a-b,[`${a} − ${b}`,`${a} + ${b}`,`${a} − ${b+1}`],w=>`${n1[0]} ${a} ${es} topladı. ${b} tanesini arkadaşına verdi. Geriye ${w} ${es} kaldı.`);
-   case 2:return mk(`${n1[1]} ${a+b} ${es}, ${n2[1]} ${a} ${es} var. ${n1[1]} kaç ${es} fazla var?`,'⚖️',b,[`${a+b} − ${a}`,`${a+b} + ${a}`,`${a} − ${b}`],null);
-   case 3:return mk(`Sınıfta ${a} kız, ${b} erkek öğrenci var. Sınıfta toplam kaç öğrenci var?`,'🏫',a+b,[`${a} + ${b}`,`${a} − ${b}`,`${a} + ${a}`],w=>`Sınıfta ${a} kız, ${b} erkek öğrenci var. Sınıfta toplam ${w} öğrenci var.`);
-   case 4:return mk(`Bir otobüste ${a} yolcu vardı. Durakta ${b} yolcu indi. Otobüste kaç yolcu kaldı?`,'🚌',a-b,[`${a} − ${b}`,`${a} + ${b}`,`${b} + ${b}`],null);
-   default:return mk(`${n1[0]} ${a} ${es} aldı. ${b} ${es} daha aldı, sonra ${c} tanesini arkadaşına verdi. Kaç ${es} kaldı?`,'🤔',a+b-c,[`${a} + ${b} − ${c}`,`${a} − ${b} + ${c}`,`${a} + ${b} + ${c}`],null)}}
- if(t==4){const d=one(s<.5?[2,5,10]:s<.8?[3,4,6]:[7,8,9,12]),down=s>.3&&R(0,1)==1,a0=down?R(60,99):R(0,30),v=[0,1,2,3,4].map(k=>a0+(down?-k:k)*d),h=R(1,4);
-  switch(k6){
-   case 0:{const e=mix(['🔴','🔵','🟡','🟢','⭐','🔺']).slice(0,3),dd=one([[0,1],[0,0,1],[0,1,2]]),sq=[...Array(8)].map((_,k)=>e[dd[k%dd.length]]);return['c','Sırada hangisi var?',sq.slice(0,7).join('')+'❓',[sq[7],...e.filter(x=>x!=sq[7])]]}
-   case 1:return fq(`Örüntüde ▢ yerine hangi sayı gelmeli? ${v.map((x,k)=>k==4?'▢':x).join(', ')}`,'🐾',v[4]);
-   case 2:return num(`Örüntüde ❓ yerine ne gelmeli? ${v.map((x,k)=>k==h?'❓':x).join(', ')}`,'🐾',v[h]);
-   case 3:{const C=[['kırmızı','#d9534f'],['mavi','#2d8fdd'],['sarı','#ffc933'],['yeşil','#1f9d55']],cs=mix(C).slice(0,3),dd=one([[0,1],[0,1,2]]),sq=[...Array(7)].map((_,k)=>cs[dd[k%dd.length]]),nx=cs[dd[7%dd.length]];
-    let g=sq.map((c,k)=>`<circle cx="${14+k*24}" cy="14" r="10" fill="${c[1]}"/>`).join('')+`<circle cx="${14+7*24}" cy="14" r="10" fill="none" stroke="currentColor" stroke-dasharray="3"/>`;
-    return['v','Sıradaki daire hangi renk olmalı?',svg(208,28,g,'Daire örüntüsü'),[nx[0],...cs.filter(x=>x!=nx).map(x=>x[0])]]}
-   case 4:{const dir=down?'azalıyor':'artıyor',d2=one(Object.keys(WD).filter(k=>k!=d));return['c',`Örüntünün kuralı nedir? ${v.slice(0,4).join(', ')}`,'🐾',[`${WD[d]} ${dir}`,`${WD[d]} ${down?'artıyor':'azalıyor'}`,`${WD[d2]} ${dir}`]]}
-   default:{const tf=R(0,1);return['t',`${v.join(', ')} örüntüsü ${WD[d]} ${(tf?down:!down)?'azalıyor':'artıyor'}.`,'🐾',tf]}}}
- if(t==5){const m=s<.5?5:10,a=R(2,m),b=R(2,m),f=one(['🍓','🐟','🌼','🍪']);
-  switch(k6){
-   case 0:{const g=Math.min(a,3),bb=Math.min(b,5),q=num(`Her grupta ${bb} tane var. Toplam kaç tane?`,Array(g).fill(f.repeat(bb)).join(' | '),g*bb);q[0]='v';return q}
-   case 1:return fq(`${a} × ${b} = ▢`,'✖️',a*b);
-   case 2:return fq(`${a} × ▢ = ${a*b}`,'📦',b);
-   case 3:return num(`${a*b} kurabiye ${a} çocuğa eşit paylaştırılıyor. Her çocuğa kaç kurabiye düşer?`,'🍪',b);
-   case 4:return['c',`${Array(a).fill(b).join(' + ')} toplamının çarpma işlemiyle yazılışı hangisidir?`,'➕',[`${a} × ${b}`,`${a} + ${b}`,`${a} − ${b}`]];
-   default:{const tf=R(0,1);return['t',`${a} × ${b} = ${tf?a*b:a*b+R(1,5)}`,'🤔',tf]}}}
- switch(k6){
-  case 0:{const h=R(1,12),m=s<.35?0:s<.7?R(0,1)*30:one([0,15,30,45]),f=x=>`${x}.${String(m).padStart(2,'0')}`;return['v','Saat kaçı gösteriyor?',clock(h,m),[f(h),f(h%12+1),f((h+4)%12+1)]]}
-  case 1:{const n=R(2,3+(s*3|0)),a=one([5,10,20]),b=one([1,5,10]);return fq(`${n} tane ${a} liralık ve 1 tane ${b} liralık para kaç lira eder?`,'💰',n*a+b)}
-  case 2:{const base=s<.5?50:100,p=R(12,base==50?45:85);return fq(`${base} liran var. ${p} liralık oyuncak aldın. Kaç lira para üstü alırsın?`,'💵',base-p)}
-  case 3:{const n1=R(2,6),p1=one([5,10]),n2=R(2,6),p2=one([5,10,20]),A=n1*p1,B=n2*p2,o1=`${n1} tane ${p1} liralık`,o2=`${n2} tane ${p2} liralık`,good=A>B?o1:A<B?o2:'Eşittir';return['c',`${o1} para mı, ${o2} para mı daha fazladır?`,'⚖️',[...new Set([good,o1,o2,'Eşittir'])]]}
-  case 4:{const h=R(1,9),d=R(1,3),x=((h+d-1)%12)+1;return['c',`Saat ${h}.00 ise ${d} saat sonra saat kaç olur?`,'⏰',[`${x}.00`,`${(x%12)+1}.00`,`${((x+10)%12)+1}.00`]]}
-  default:{const tf=R(0,1);return['t',tf?'Kısa ibre saati, uzun ibre dakikayı gösterir.':'Kısa ibre dakikayı, uzun ibre saati gösterir.','🕒',tf]}}}
-function matQ(e,t,i,l){const q=genQ(e,t,i,l);q[4]=HINT[t];return q}
+const ruler=L=>{let g='<rect x="1" y="2" width="133" height="26" rx="3" fill="none" stroke="currentColor"/>';for(let i=0;i<=12;i++)g+=`<line x1="${5+i*10}" y1="2" x2="${5+i*10}" y2="${i%5?12:18}" stroke="currentColor"/><text x="${5+i*10}" y="40" font-size="8" text-anchor="middle" fill="currentColor">${i}</text>`;g+=`<rect x="5" y="46" width="${L*10}" height="8" rx="2" fill="#2d8fdd"/>`;return svg(135,60,g,`${L} cm uzunluğunda çubuk`)};
+const bal=(a,b)=>{const y1=a>b?30:a<b?14:22,y2=44-y1;return svg(200,70,`<line x1="100" y1="22" x2="100" y2="64" stroke="currentColor" stroke-width="3"/><line x1="20" y1="${y1}" x2="180" y2="${y2}" stroke="currentColor" stroke-width="4"/><rect x="2" y="${y1}" width="46" height="22" rx="4" fill="#ffb02e"/><rect x="152" y="${y2}" width="46" height="22" rx="4" fill="#2d8fdd"/><text x="25" y="${y1+15}" text-anchor="middle" font-size="12" fill="#173a5e">${a} kg</text><text x="175" y="${y2+15}" text-anchor="middle" font-size="12" fill="#fff">${b} kg</text>`,'Terazi')};
+const money=a=>svg(a.length*44+4,30,a.map((v,i)=>`<rect x="${2+i*44}" y="2" width="40" height="26" rx="4" fill="${{5:'#d9b99b',10:'#f08a5d',20:'#7bc47f',50:'#f2d06b'}[v]}"/><text x="${22+i*44}" y="20" text-anchor="middle" font-size="12" fill="#173a5e">${v} TL</text>`).join(''),'Paralar');
+const tally=n=>{let g='';for(let k=0;k<n;k++){const gp=k/5|0,i=k%5;g+=i<4?`<line x1="${2+gp*34+i*7}" y1="2" x2="${2+gp*34+i*7}" y2="26" stroke="currentColor" stroke-width="2"/>`:`<line x1="${gp*34}" y1="22" x2="${gp*34+30}" y2="8" stroke="#d9534f" stroke-width="2"/>`}return svg(Math.max(34*Math.ceil(n/5),10),28,g,`${n} çetele`)};
+const bars=(names,vals,max)=>{const m=max||Math.max(...vals),w=44,C5=['#2d8fdd','#ffb02e','#1f9d55','#d9534f','#9b59b6'];let g='<line x1="20" y1="10" x2="20" y2="110" stroke="currentColor"/><line x1="20" y1="110" x2="'+(24+names.length*w)+'" y2="110" stroke="currentColor"/>';for(let t=0;t<=m;t+=m>8?2:1)g+=`<line x1="17" y1="${110-t*100/m}" x2="22" y2="${110-t*100/m}" stroke="currentColor"/><text x="14" y="${113-t*100/m}" font-size="8" text-anchor="end" fill="currentColor">${t}</text>`;vals.forEach((v,i)=>{g+=`<rect x="${28+i*w}" y="${110-v*100/m}" width="30" height="${v*100/m}" fill="${C5[i]}"/><text x="${43+i*w}" y="124" font-size="9" text-anchor="middle" fill="currentColor">${names[i]}</text>`});return svg(30+names.length*w,130,g,'Sütun grafiği')};
+const grid=(n,marks)=>{let g='';for(let i=0;i<=n;i++)g+=`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${n*24}" stroke="currentColor" opacity=".4"/><line x1="0" y1="${i*24}" x2="${n*24}" y2="${i*24}" stroke="currentColor" opacity=".4"/>`;for(const [x,y,t,c] of marks)g+=`<circle cx="${x*24+12}" cy="${y*24+12}" r="10" fill="${c||'#ffc933'}"/><text x="${x*24+12}" y="${y*24+16}" font-size="11" text-anchor="middle" fill="#173a5e">${t}</text>`;return svg(n*24+2,n*24+2,g,'Kareli zemin')};
+const cells=n=>{const a=[];for(let x=0;x<n;x++)for(let y=0;y<n;y++)a.push([x,y]);return a};
+const SH={Üçgen:c=>`<polygon points="30,8 54,52 6,52" fill="${c}"/>`,Kare:c=>`<rect x="10" y="10" width="40" height="40" fill="${c}"/>`,Dikdörtgen:c=>`<rect x="4" y="14" width="52" height="32" fill="${c}"/>`,Daire:c=>`<circle cx="30" cy="30" r="22" fill="${c}"/>`};
+const COL=['#2d8fdd','#ffb02e','#1f9d55','#d9534f','#9b59b6'];
+const shp=(n,c)=>svg(60,60,SH[n](c),n);
+const B4=[[[0,0],[1,0],[2,0],[2,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0]]];
+const B5=[[[0,0],[1,0],[0,1],[1,1],[0,2]],[[0,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[1,0],[2,0],[1,1],[1,2]],[[0,0],[1,0],[1,1],[1,2],[2,2]],[[0,0],[0,1],[0,2],[1,2],[2,2]]];
+const nz=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>[x-mx,y-my])};
+const rot=c=>nz(c.map(([x,y])=>[-y,x])),flp=c=>nz(c.map(([x,y])=>[-x,y])),rotn=(c,n)=>{for(let i=0;i<n;i++)c=rot(c);return c};
+const key=c=>JSON.stringify([...c].sort((a,b)=>a[0]-b[0]||a[1]-b[1]));
+const canon=c=>{let best='',v=c;for(let r=0;r<2;r++){for(let k=0;k<4;k++){const s=key(v);if(!best||s<best)best=s;v=rot(v)}v=flp(c)}return best};
+const pBox=its=>{let g='';its.forEach((it,i)=>{const w=Math.max(...it.c.map(p=>p[0]))+1,h=Math.max(...it.c.map(p=>p[1]))+1;g+=`<g transform="translate(${i*100+(100-w*it.u)/2},${4+(76-h*it.u)/2})">${it.c.map(([x,y])=>`<rect x="${x*it.u}" y="${y*it.u}" width="${it.u-1}" height="${it.u-1}" fill="${it.col||'#2d8fdd'}"/>`).join('')}</g><text x="${i*100+50}" y="96" font-size="12" text-anchor="middle" fill="currentColor">${it.lb||''}</text>`});const W=its.length*100;return `<svg viewBox="0 0 ${W} 104" width="${Math.min(340,Math.round(W*.85))}" role="img" aria-label="Şekiller">${g}</svg>`};
+const P5=e=>{const bs=e<5?B4:[...B4,...B5],t=one(bs);return{t,oth:one(bs.filter(b=>canon(b)!=canon(t))),cg:()=>R(0,1)?flp(rotn(t,R(0,3))):rotn(t,R(1,3)),sc:rotn(t,R(0,3))}};
+const lab=(items,ai)=>{const ix=mix(items.map((_,i)=>i));return{out:ix.map((i,k)=>({...items[i],lb:'ABCD'[k]})),ans:'ABCD'[ix.indexOf(ai)]}};
+const C=(q,p,c,o)=>['c',q,p,[c,...o]],V=(q,p,c,o)=>['v',q,p,[c,...o]],F=(q,p,a)=>['f',q,p,a],T=(q,p,b)=>['t',q,p,b?1:0],O=(q,p,a)=>['o',q,p,a],M=(q,p,a)=>['m',q,p,a],G=(q,p,cats,items)=>['g',q,p,{cats,items}];
+const NU=(q,p,c,son='',st=1)=>['c',q,p,[c,...mix([...new Set([c+st,c-st,c+2*st,c-2*st,c+3*st,c+10])].filter(x=>x>=0&&x!=c)).slice(0,2)].map(x=>x+son)];
+const NV=(...a)=>{const q=NU(...a);q[0]='v';return q},ND=(...a)=>{const q=NU(...a);q[0]='d';return q};
+const cmp=(txt,a,b)=>{const op=a>b?'>':a<b?'<':'=';return C(`${txt}   Boşluğa hangi işaret gelir?`,'⚖️',op,['<','>','='].filter(x=>x!=op))};
+const addP=e=>{const hi=e<3.5?3:e<7?6:8,u1=R(1,9),u2=R(10-u1,9),t1=R(1,Math.min(hi,7));return[t1*10+u1,e<3.5?u2:R(1,8-t1)*10+u2]};
+const subP=e=>{const hi=e<3.5?3:e<7?6:8,ua=R(0,8),ub=R(ua+1,9),ta=R(2,hi+1);return[ta*10+ua,e<3.5?ub:R(1,ta-1)*10+ub]};
+const PL=[['Okul','okulun'],['Park','parkın'],['Market','marketin'],['Kütüphane','kütüphanenin'],['Hastane','hastanenin']];
+const AN=[['🐱','Kedinin'],['🐶','Köpeğin'],['🐰','Tavşanın'],['🐸','Kurbağanın'],['🐼','Pandanın'],['🦊','Tilkinin']];
+const FR=[['Elma','🍎'],['Muz','🍌'],['Çilek','🍓'],['Kiraz','🍒'],['Armut','🍐']];
+const dat=(e,k)=>{const f=mix(FR).slice(0,k),mx=u_(e,6,12),v=mix([...Array(mx-1).keys()].map(x=>x+2)).slice(0,k);return{n:f.map(x=>x[0]),em:f.map(x=>x[1]),v}};
+const MQ=[];
+MQ[0]=[
+{s:'blok',t:'v',h:'Mavi çubuklar onluk, turuncu kareler birliktir.',f:e=>{const n=R(11,u_(e,25,99));return NV('Bloklarla gösterilen sayı kaçtır?',blocks(n),n)}},
+{s:'basamak',t:'c',h:'Onlar basamağındaki rakam kaç onluk olduğunu gösterir.',f:e=>{const d=R(1,u_(e,3,9)),b=R(1,9),n=d*10+b;return C(`${n} sayısındaki ${d} rakamının basamak değeri kaçtır?`,'🔢',String(d*10),[String(d),String(n)])}},
+{s:'yuvarla',t:'f',h:'Birler basamağı 5’ten küçükse aşağı, büyükse yukarı yuvarla.',f:e=>{let n=R(11,u_(e,40,98));if(n%10==5)n++;return F(`${n} sayısına en yakın onluk kaçtır?`,'🎯',Math.round(n/10)*10)}},
+{s:'tek-cift',t:'g',h:'Birler basamağı 0, 2, 4, 6, 8 olan sayılar çifttir.',f:e=>{const b=R(10,u_(e,20,90));return G('Sayıları tek ya da çift olarak sınıflandır.','🔢',['Tek','Çift'],[b,b+3,b+6,b+9].map(x=>[String(x),x%2?0:1]))}},
+{s:'ritmik',t:'f',h:'Sayılar her adımda aynı miktar değişir.',f:e=>{const d=one(e<4?[2,5,10]:[2,3,4,5,10]),back=e>3&&R(0,1)==1,m=Math.floor((99-3*d)/d),st=back?R(3,m)*d:R(0,m)*d,sq=[0,1,2].map(i=>back?st-i*d:st+i*d);return F(`Ritmik sayma: ${sq.join(', ')}, ▢`,'🐸',back?st-3*d:st+3*d)}},
+{s:'karsilastir',t:'c',h:'Önce onluklara bak. Onluklar aynıysa birliklere bak.',f:e=>{const mx=u_(e,20,99),a=R(10,mx);let b=R(10,mx);if(R(0,5)==0)b=a;return cmp(`${a} ○ ${b}`,a,b)}},
+{s:'sirala',t:'o',h:'Önce onluk basamağına, sonra birlik basamağına bak.',f:e=>{const a=mix([...Array(u_(e,20,99)).keys()].slice(5)).slice(0,3+(e>5?1:0)),up=R(0,1)==1;return O(up?'Küçükten büyüğe sırala.':'Büyükten küçüğe sırala.','📶 '+a.join(' , '),[...a].sort((x,y)=>up?x-y:y-x))}},
+{s:'dogru',t:'v',h:'Sayı doğrusunda her çizgi aynı miktar artar.',f:e=>{const st=e<4?1:e<7?2:5,a0=R(0,e<4?20:10)*st,h=R(0,4);return NV('Sayı doğrusunda ? yerine hangi sayı gelmelidir?',nline(a0,st,h),a0+h*st)}},
+{s:'bilmece',t:'f',h:'Onluk sayısını 10 ile çarp, birlikleri ekle.',f:e=>{const d=R(1,u_(e,4,9)),b=R(0,9);return F(`Ben ${d} onluk ve ${b} birlikten oluşuyorum. Ben kaçım?`,'🕵️',d*10+b)}},
+{s:'onceki',t:'t',h:'Bir önceki sayı 1 eksik, bir sonraki sayı 1 fazladır.',f:e=>{const n=R(11,u_(e,30,98)),ok=R(0,1)==1,w=ok?n-1:one([n+1,n-2]);return T(`${n} sayısından önce ${w} gelir.`,'⬅️',ok)}},
+{s:'esles',t:'m',h:'Onluk sayısı ile birlik sayısını eşleştir.',f:e=>M('Sayıyı onluk ve birlik gösterimiyle eşleştir.','🔗',[R(11,39),R(40,69),R(70,99)].map(n=>[String(n),`${n/10|0} onluk ${n%10} birlik`]))}];
+MQ[1]=[
+{s:'cetvel',t:'v',h:'Çubuğun bittiği yerdeki sayıya bak.',f:e=>{const L=R(2,u_(e,8,12));return NV('Çubuğun uzunluğu kaç santimetredir?',ruler(L),L,' cm')}},
+{s:'terazi',t:'v',h:'Daha ağır olan kefe aşağı iner.',f:e=>{const a=R(1,9),b=R(0,3)==0?a:R(1,9),ans=a>b?'Sol kefe':a<b?'Sağ kefe':'İkisi eşit';return V('Hangi kefe daha ağırdır?',bal(a,b),ans,['Sol kefe','Sağ kefe','İkisi eşit'].filter(x=>x!=ans))}},
+{s:'sivi',t:'c',h:'Litre sayısı fazla olan daha çok sıvı alır.',f:e=>{const a=R(2,u_(e,6,15)),b=R(0,3)==0?a:R(2,u_(e,6,15)),A=['Birinci şişe','İkinci şişe','İkisinde de aynı miktar'],ans=a>b?A[0]:a<b?A[1]:A[2];return C(`Birinci şişede ${a} L, ikinci şişede ${b} L su var. Hangi şişede daha çok su vardır?`,'🧴',ans,A.filter(x=>x!=ans))}},
+{s:'saat',t:'v',h:'Kısa ibre saati, uzun ibre dakikayı gösterir.',f:e=>{const h=R(1,12),m=e<3?0:e<6?R(0,1)*30:one([0,15,30,45]),f=x=>`${x}.${String(m).padStart(2,'0')}`;return V('Saat kaçı gösteriyor?',clock(h,m),f(h),[f(h%12+1),f((h+4)%12+1)])}},
+{s:'sure',t:'c',h:'Başlama saatine geçen süreyi ekle.',f:e=>{const h=R(1,9),d=R(1,u_(e,3,6)),x=((h+d-1)%12)+1;return C(`Saat ${h}.00 iken başlayan etkinlik ${d} saat sürüyor. Etkinlik saat kaçta biter?`,'⏰',`${x}.00`,[`${x%12+1}.00`,`${(x+10)%12+1}.00`])}},
+{s:'takvim',t:'c',h:'Günler sırayla gelir: Pazartesi, Salı, Çarşamba…',f:e=>{const D7=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],i=R(0,6),k=R(1,u_(e,2,5)),a=D7[(i+k)%7];return C(`${D7[i]} gününden ${k} gün sonra hangi gün gelir?`,'📅',a,mix(D7.filter(x=>x!=a)).slice(0,2))}},
+{s:'para',t:'v',h:'Paraların değerlerini topla.',f:e=>{const n=R(2,u_(e,3,5)),a=[...Array(n)].map(()=>one([5,10,20,50]));return NV('Paraların toplamı kaç liradır?',money(a),a.reduce((x,y)=>x+y,0),' TL',5)}},
+{s:'para-ustu',t:'f',h:'Verdiğin paradan ürünün fiyatını çıkar.',f:e=>{const b=one([10,20,50]),p=R(3,b-2);return F(`Bir defter ${p} lira. Satıcıya ${b} lira verirsen kaç lira para üstü alırsın?`,'💵',b-p)}},
+{s:'olcu',t:'g',h:'Boy ve yükseklik uzunluğu, kaç kilo olduğu ağırlığı gösterir.',f:e=>G('Ölçülecek özelliğe göre sınıflandır.','📏',['Uzunluk','Ağırlık'],[...mix(['Masanın boyu','Yolun uzunluğu','Kalemin boyu','Kapının yüksekliği']).slice(0,2).map(x=>[x,0]),...mix(['Elmanın ağırlığı','Çantanın ağırlığı','Karpuzun ağırlığı','Kedinin ağırlığı']).slice(0,2).map(x=>[x,1])])},
+{s:'arac',t:'m',h:'Her araç bir özelliği ölçer.',f:e=>M('Aracı ne işe yaradığıyla eşleştir.','🧰',mix([['Cetvel','Uzunluğu ölçer'],['Terazi','Ağırlığı ölçer'],['Saat','Zamanı gösterir'],['Takvim','Günleri gösterir'],['Ölçü kabı','Sıvıyı ölçer']]).slice(0,3))},
+{s:'zaman',t:'o',h:'Gün en kısa, yıl en uzun süredir.',f:e=>{const a=['Gün','Hafta','Ay','Yıl'];a.splice(R(0,3),1);return O('Zaman birimlerini kısadan uzuna sırala.','⏳',a)}}];
+MQ[2]=[
+{s:'eldeli',t:'f',h:'Önce birlikleri topla. 10 olursa bir onluk say.',f:e=>{const[a,b]=addP(e);return F(`${a} + ${b} = ▢`,'➕',a+b)}},
+{s:'onluk-boz',t:'f',h:'Birlikler çıkmıyorsa bir onluğu bozup 10 birlik yap.',f:e=>{const[a,b]=subP(e);return F(`${a} − ${b} = ▢`,'➖',a-b)}},
+{s:'islem-esles',t:'m',h:'Her işlemi tek tek çöz.',f:e=>M('İşlemi sonucuyla eşleştir.','🔗',[0,1,2].map(j=>{const a=R(10,29)+30*j,b=R(2,9);return[`${a} + ${b}`,String(a+b)]}))},
+{s:'carpma',t:'v',h:'Çarpma, aynı sayıyı tekrar tekrar toplamaktır.',f:e=>{const g=R(2,4),b=R(2,5),f=one(['🍓','🐟','🌼','🍪']);return NV(`Her grupta ${b} tane var. Toplam kaç tane?`,Array(g).fill(f.repeat(b)).join(' | '),g*b)}},
+{s:'bolme',t:'c',h:'Eşit paylaştırmak bölmedir.',f:e=>{const a=R(2,u_(e,4,9)),b=R(2,u_(e,5,9));return NU(`${a*b} kurabiye ${a} çocuğa eşit paylaştırılıyor. Her çocuğa kaç kurabiye düşer?`,'🍪',b)}},
+{s:'esitlik',t:'c',h:'Terazinin iki tarafı eşit olmalıdır.',f:e=>{const b=R(10,u_(e,30,50)),c=R(5,20),a=R(3,Math.min(b+c-2,40));return NU(`Eşitliği sağlayan sayıyı bul: ${a} + ▢ = ${b} + ${c}`,'⚖️',b+c-a)}},
+{s:'oruntu',t:'f',h:'Sayıların her adımda ne kadar değiştiğine bak.',f:e=>{const d=one(e<5?[2,5,10]:[3,4,6,7,8]),down=e>3&&R(0,1)==1,a=down?R(50,90):R(0,30),v=[0,1,2,3].map(k=>a+(down?-k:k)*d);return F(`Örüntüde ▢ yerine hangi sayı gelmelidir? ${v.join(', ')}, ▢`,'🐾',a+(down?-4:4)*d)}},
+{s:'sekil-oruntu',t:'v',h:'Renklerin tekrar eden grubunu bul.',f:e=>{const C4=[['kırmızı','#d9534f'],['mavi','#2d8fdd'],['sarı','#ffc933'],['yeşil','#1f9d55']],cs=mix(C4).slice(0,3),dd=one([[0,1],[0,1,2]]),sq=[...Array(7)].map((_,k)=>cs[dd[k%dd.length]]),nx=cs[dd[7%dd.length]],g=sq.map((c,k)=>`<circle cx="${14+k*24}" cy="14" r="10" fill="${c[1]}"/>`).join('')+`<circle cx="${14+7*24}" cy="14" r="10" fill="none" stroke="currentColor" stroke-dasharray="3"/>`;return V('Sıradaki daire hangi renk olmalıdır?',svg(208,28,g,'Daire örüntüsü'),nx[0],cs.filter(x=>x!=nx).map(x=>x[0]))}},
+{s:'problem',t:'d',h:'Önce toplama, sonra çıkarma yap.',f:e=>{const n1=one(NM)[0],es=one(ES),a=R(15,u_(e,30,60)),b=R(4,14),c=R(2,9);return ND(`Geriye kaç ${es} kaldı?`,`${n1} ${a} ${es} aldı. Sonra ${b} ${es} daha aldı. Arkadaşına ${c} ${es} verdi.`,a+b-c)}},
+{s:'hata',t:'t',h:'Birliklerin toplamı 10’u geçince bir onluk eldeye eklenir.',f:e=>{const[a,b]=addP(e),ok=R(0,1)==1;return T(`Efe ${a} + ${b} işleminin sonucunu ${ok?a+b:a+b-10} buldu. Bu sonuç doğru mu?`,'🔍',ok)}},
+{s:'tahmin',t:'c',h:'Birler basamağına bakarak en yakın onluğu bul.',f:e=>{const a=R(11,u_(e,40,60));let b=R(11,30);if((a+b)%10==5)b++;const s=a+b,r=Math.round(s/10)*10;return NU(`${a} + ${b} işleminin sonucu hangi onluğa daha yakındır?`,'🎯',r,'',10)}}];
+MQ[3]=[
+{s:'sekil-adi',t:'v',h:'Kenarlarını ve köşelerini say.',f:e=>{const n=one(Object.keys(SH));return V('Bu şeklin adı nedir?',shp(n,one(COL)),n,mix(Object.keys(SH).filter(x=>x!=n)).slice(0,2))}},
+{s:'kenar-kose',t:'f',h:'Düz çizgilerle çevrili şekillerde kenar sayısı köşe sayısına eşittir.',f:e=>{const n=one(['Üçgen','Kare','Dikdörtgen']),k=R(0,1);return F(`Bu şeklin kaç ${k?'köşesi':'kenarı'} vardır?`,shp(n,one(COL)),n=='Üçgen'?3:4)}},
+{s:'cisim-ad',t:'c',h:'Eşyanın biçimine bak.',f:e=>{const L=[['🎲','Zar','Küp'],['⚽','Top','Küre'],['🥫','Konserve kutusu','Silindir'],['🍦','Dondurma külahı','Koni'],['📦','Koli','Dikdörtgen prizma']],x=one(L);return C(`${x[1]} hangi geometrik cisme benzer?`,x[0],x[2],mix(L.map(y=>y[2]).filter(y=>y!=x[2])).slice(0,2))}},
+{s:'cisim-yuz',t:'f',h:'Cismi hayal et ve düz yüzeyleri say.',f:e=>{const L=[['Küpün kaç yüzü vardır?',6],['Dikdörtgen prizmanın kaç yüzü vardır?',6],['Küpün kaç köşesi vardır?',8],['Dikdörtgen prizmanın kaç köşesi vardır?',8],['Üçgen prizmanın kaç yüzü vardır?',5],['Küpün kaç ayrıtı vardır?',12]],x=one(L.slice(0,u_(e,3,6)));return F(x[0],'🧊',x[1])}},
+{s:'2b-3b',t:'g',h:'Düz kâğıda çizilenler 2B, tutabildiklerimiz 3B’dir.',f:e=>G('Şekilleri 2B ya da 3B olarak sınıflandır.','🧩',['2B şekil','3B cisim'],[...mix(['Üçgen','Kare','Daire','Dikdörtgen']).slice(0,2).map(x=>[x,0]),...mix(['Küp','Küre','Silindir','Koni']).slice(0,2).map(x=>[x,1])])},
+{s:'farkli',t:'c',h:'Üç tanesinin ortak özelliğini bul.',f:e=>{const[g,o]=one([[['Kare','Üçgen','Dikdörtgen'],'Küp'],[['Küp','Küre','Silindir'],'Daire'],[['Koni','Küre','Silindir'],'Kare'],[['Üçgen','Daire','Kare'],'Küre']]);return C('Hangisi diğerlerinden farklı bir gruptadır?','🧐',o,g)}},
+{s:'bilmece',t:'c',h:'İpuçlarını tek tek şekillerle karşılaştır.',f:e=>{const x=one([['4 eşit kenarım ve 4 köşem var. Ben kimim?','Kare'],['3 kenarım ve 3 köşem var. Ben kimim?','Üçgen'],['Hiç köşem yok, yuvarlağım. Ben kimim?','Daire']]);return C(x[0],'🕵️',x[1],mix(['Kare','Üçgen','Daire','Dikdörtgen'].filter(y=>y!=x[1])).slice(0,2))}},
+{s:'say',t:'v',h:'Şekilleri tek tek say.',f:e=>{const n=R(5,u_(e,6,8)),nm=['Üçgen','Kare','Daire'],a=[...Array(n)].map(()=>one(nm)),k=one(a);let g='';a.forEach((x,i)=>g+=`<g transform="translate(${i*34},2) scale(.5)">${SH[x](COL[nm.indexOf(x)])}</g>`);return NV(`Kaç tane ${k.toLowerCase()} vardır?`,svg(n*34,34,g,'Şekiller'),a.filter(x=>x==k).length)}},
+{s:'esles',t:'m',h:'Günlük nesneyi benzediği cisimle eşleştir.',f:e=>M('Nesneyi benzediği cisimle eşleştir.','🔗',mix([['Zar','Küp'],['Top','Küre'],['Konserve','Silindir'],['Külah','Koni'],['Koli','Dikdörtgen prizma']]).slice(0,3))},
+{s:'dy',t:'t',h:'Şeklin kenar, köşe ve yüz sayısını düşün.',f:e=>{const x=one([['Karenin 4 kenarı vardır.',1],['Üçgenin 4 köşesi vardır.',0],['Küre yuvarlanabilir.',1],['Dairenin köşesi yoktur.',1],['Küpün 6 yüzü vardır.',1],['Silindirin 3 köşesi vardır.',0]]);return T(x[0],'🤔',x[1])}},
+{s:'kenar-sirala',t:'o',h:'Kenar sayısı az olandan çok olana doğru git.',f:e=>{const a=['Üçgen','Kare','Beşgen','Altıgen'];a.splice(R(0,3),1);return O('Şekilleri kenar sayısına göre azdan çoğa sırala.','🔺',a)}}];
+MQ[4]=[
+{s:'konum-sahne',t:'v',h:'Sağ, sağ elinin olduğu taraftır.',f:e=>{const k=e<5?3:4,a=mix(AN).slice(0,k),i=R(0,k-2),right=R(0,1)==1,ans=right?a[i+1][0]:a[i][0],ref=right?a[i]:a[i+1];return V(`${ref[1]} ${right?'sağında':'solunda'} hangi hayvan var?`,a.map(x=>x[0]).join(' '),ans,a.map(x=>x[0]).filter(x=>x!=ans).slice(0,2))}},
+{s:'konum-iliski',t:'c',h:'Birinin sağındaki, diğerinin solundadır.',f:e=>{const[A,B]=mix(PL).slice(0,2),r=one([['sağında','solunda'],['solunda','sağında'],['önünde','arkasında'],['arkasında','önünde']]);return C(`${A[0]} ${B[1]} ${r[0]}. ${B[0]} ${A[1]} neresindedir?`,'🏘️',r[1],['sağında','solunda','önünde','arkasında'].filter(x=>x!=r[1]).slice(0,2))}},
+{s:'yon',t:'c',h:'Kuzey–güney, doğu–batı birbirinin karşısındadır.',f:e=>{const x=one([['Kuzeyin','güney'],['Güneyin','kuzey'],['Doğunun','batı'],['Batının','doğu']]);return C(`${x[0]} tam karşısındaki yön hangisidir?`,'🧭',x[1],mix(['kuzey','güney','doğu','batı'].filter(y=>y!=x[1])).slice(0,2))}},
+{s:'rota',t:'v',h:'Sağa gidince sütun, aşağı inince satır sayısı artar.',f:e=>{const sx=R(0,4),sy=R(0,4);let tx=R(0,4),ty=R(0,4);if(tx==sx&&ty==sy)tx=(tx+2)%5;const dx=tx-sx,dy=ty-sy,L=['A','B','C'],ai=R(0,2),oth=mix(cells(5).filter(c=>!(c[0]==sx&&c[1]==sy)&&!(c[0]==tx&&c[1]==ty))).slice(0,2),mk=[[sx,sy,'★','#fff']];let k=0;L.forEach((l,i)=>{if(i==ai)mk.push([tx,ty,l]);else{const c=oth[k++];mk.push([c[0],c[1],l,'#9be7ff'])}});const p=[];if(dx)p.push(`${Math.abs(dx)} kare ${dx>0?'sağa':'sola'}`);if(dy)p.push(`${Math.abs(dy)} kare ${dy>0?'aşağı':'yukarı'}`);return V(`★ noktasından ${p.join(', ')} gidersen hangi harfe ulaşırsın?`,grid(5,mk),L[ai],L.filter(x=>x!=L[ai]))}},
+{s:'rota-say',t:'f',h:'Yatay ve dikey kareleri say, hepsini topla.',f:e=>{const sx=R(0,4),sy=R(0,4);let tx=R(0,4),ty=R(0,4);if(tx==sx&&ty==sy)tx=(tx+2)%5;return F('★ noktasından H noktasına en az kaç kare ilerlenir? (Yalnızca yatay ve dikey gidebilirsin.)',grid(5,[[sx,sy,'★','#fff'],[tx,ty,'H','#ffb02e']]),Math.abs(tx-sx)+Math.abs(ty-sy))}},
+{s:'kup-say',t:'f',h:'Her sütundaki kareleri say ve hepsini topla.',f:e=>{const n=R(3,u_(e,3,5)),h=[...Array(n)].map(()=>R(1,u_(e,3,5)));let g='';h.forEach((c,i)=>{for(let j=0;j<c;j++)g+=`<rect x="${i*22}" y="${(4-j)*22}" width="20" height="20" fill="#ffb02e" stroke="#173a5e"/>`});return F('Şekilde kaç küp kullanılmıştır? (Bütün küpler görünüyor.)',svg(n*22,110,g,'Küp yığını'),h.reduce((a,b)=>a+b,0))}},
+{s:'birlestir',t:'c',h:'Parçaları zihninde yan yana getir.',f:e=>{const x=one([['İki eş kareyi yan yana getirirsek hangi şekil oluşur?','Dikdörtgen'],['Dört eş kareyi iki satır, iki sütun hâlinde yerleştirirsek hangi şekil oluşur?','Kare'],['Bir kareyi köşegeninden ikiye kesersek hangi şeklin iki tanesini elde ederiz?','Üçgen']]);return C(x[0],'🧩',x[1],mix(['Kare','Üçgen','Daire','Dikdörtgen'].filter(y=>y!=x[1])).slice(0,2))}},
+{s:'simetri',t:'f',h:'Simetri doğrusunun iki yanı birbirinin aynasıdır.',f:e=>{const k=R(2,u_(e,3,6)),pk=mix(cells(3)).slice(0,k);let g='';for(let x=0;x<6;x++)for(let y=0;y<3;y++)g+=`<rect x="${x*22}" y="${y*22}" width="22" height="22" fill="none" stroke="currentColor" opacity=".4"/>`;pk.forEach(([x,y])=>g+=`<rect x="${x*22}" y="${y*22}" width="22" height="22" fill="#2d8fdd"/>`);g+='<line x1="66" y1="0" x2="66" y2="66" stroke="#d9534f" stroke-width="3" stroke-dasharray="4"/>';return F('Kırmızı çizgi simetri doğrusudur. Karşı tarafta kaç kare boyanmalıdır?',svg(132,66,g,'Simetri'),k)}},
+{s:'simetri-dy',t:'t',h:'Katlayınca iki yarım tam örtüşüyorsa şekil simetriktir.',f:e=>{const x=one([['Kelebeğin kanatları birbirinin simetriğidir.',1],['Kalp şeklinin ortasından bir simetri doğrusu çizilebilir.',1],['Her şeklin bir simetri doğrusu vardır.',0],['Karenin hiç simetri doğrusu yoktur.',0]]);return T(x[0],'🦋',x[1])}},
+{s:'konum-yon',t:'g',h:'Kuzey, güney, doğu, batı yön ifadesidir.',f:e=>G('İfadeleri sınıflandır.','🧭',['Konum','Yön'],[...mix(['Sağında','Altında','Önünde','Yanında']).slice(0,2).map(x=>[x,0]),...mix(['Kuzey','Güney','Doğu','Batı']).slice(0,2).map(x=>[x,1])])},
+{s:'harita',t:'o',h:'Önce nerede olduğunu bul, sonra yolu seç.',f:e=>O('Haritayla yol bulmak için adımları sırala.','🗺️',['Başlangıç noktasını bul','Gidilecek yolu takip et','Hedefe ulaş'])}];
+MQ[5]=[
+{s:'es-sec',t:'v',h:'Eş şekiller üst üste konunca tam örtüşür.',f:e=>{const p=P5(e),{out,ans}=lab([{c:p.cg(),u:12},{c:p.sc,u:24},{c:p.oth,u:12}],0);return V('Hangisi verilen şekille eştir?',pBox([{c:p.t,u:12,lb:'Verilen'},...out]),ans,['A','B','C'].filter(x=>x!=ans))}},
+{s:'benzer-sec',t:'v',h:'Benzer şekiller aynı biçimdedir ama boyutları farklıdır.',f:e=>{const p=P5(e),{out,ans}=lab([{c:p.cg(),u:12},{c:p.sc,u:24},{c:p.oth,u:12}],1);return V('Hangisi verilen şekle benzerdir ama eş değildir?',pBox([{c:p.t,u:12,lb:'Verilen'},...out]),ans,['A','B','C'].filter(x=>x!=ans))}},
+{s:'es-say',t:'f',h:'Şekilleri döndürerek ya da çevirerek karşılaştır.',f:e=>{const p=P5(e),k=R(1,3),its=[];for(let i=0;i<4;i++)its.push(i<k?{c:p.cg(),u:12}:R(0,1)?{c:p.sc,u:24}:{c:p.oth,u:12});return F('Soldaki şekille eş olan kaç şekil vardır?',pBox([{c:p.t,u:12,lb:'Verilen'},...mix(its).map((x,i)=>({...x,lb:String(i+1)}))]),k)}},
+{s:'farkli',t:'v',h:'Üç şekil eş, biri farklıdır.',f:e=>{const p=P5(e),{out,ans}=lab([{c:p.cg(),u:12},{c:p.cg(),u:12},{c:p.cg(),u:12},{c:p.oth,u:12}],3);return V('Hangisi diğerlerinden farklıdır?',pBox(out),ans,['A','B','C','D'].filter(x=>x!=ans).slice(0,2))}},
+{s:'es-mi',t:'t',h:'Birini döndürüp ya da çevirip diğerinin üstüne koyabiliyorsan eştir.',f:e=>{const p=P5(e),ok=R(0,1)==1,b=ok?{c:p.cg(),u:12}:R(0,1)?{c:p.sc,u:24}:{c:p.oth,u:12};return T('Yan yana verilen iki şekil eştir.',pBox([{c:p.t,u:12,lb:'1'},{...b,lb:'2'}]),ok)}},
+{s:'bol',t:'c',h:'Eşit parçalar aynı büyüklüktedir.',f:e=>{const x=one([['Bir dikdörtgen kâğıdı tam ortasından keserek kaç eş parça elde ederiz?',2],['Bir kareyi iki köşegeninden keserek kaç eş üçgen elde ederiz?',4],['Bir kâğıdı ortadan iki kez katlayıp açarsak kaç eş bölüm oluşur?',4]]);return NU(x[0],'✂️',x[1])}},
+{s:'tanim',t:'c',h:'Eş şekiller aynı biçimde ve aynı boydadır.',f:e=>{const x=one([['Eş şekiller için hangisi doğrudur?','Üst üste konulduğunda tam olarak örtüşürler.',['Her zaman farklı renktedirler.','Birinin kenarları diğerinden daha uzundur.']],['Benzer ama eş olmayan şekiller için hangisi doğrudur?','Aynı biçimdedirler ama boyutları farklıdır.',['Birbirinin tam olarak aynısıdır.','Hiçbir özellikleri ortak değildir.']]]);return C(x[0],'🧐',x[1],x[2])}},
+{s:'dondur',t:'v',h:'Saat yönünde çeyrek tur, şekli bir kez sağa yatırmaktır.',f:e=>{const bs=[...B4.slice(0,3),B4[4],...(e<5?[]:B5)],t=one(bs),a=rot(t);let w=[flp(t),rotn(t,2)].filter(x=>key(x)!=key(a));const q=one(bs.filter(b=>canon(b)!=canon(t)));while(w.length<2)w.push(q);const{out,ans}=lab([{c:a,u:12},{c:w[0],u:12},{c:w[1],u:12}],0);return V('Şekil saat yönünde çeyrek tur döndürülünce hangisi elde edilir?',pBox([{c:t,u:12,lb:'Verilen'},...out]),ans,['A','B','C'].filter(x=>x!=ans))}},
+{s:'es-benzer-sinif',t:'g',h:'Aynı boydaysa eş, boyutları farklıysa benzerdir.',f:e=>G('Şekil çiftlerini sınıflandır.','🧩',['Eş','Benzer ama eş değil'],[...mix(['Aynı boyda iki kare','Aynı boyda iki daire','Aynı boyda iki üçgen']).slice(0,2).map(x=>[x,0]),...mix(['Küçük ve büyük kare','Küçük ve büyük daire','Küçük ve büyük üçgen']).slice(0,2).map(x=>[x,1])])},
+{s:'es-esles',t:'m',h:'Boyuta ve biçime bak.',f:e=>{const s=one(['üçgen','kare','daire']);return M('Durumu doğru kavramla eşleştir.','🔗',[[`Aynı boyda iki ${s}`,'Eş'],[`Küçük ve büyük ${s}`,'Benzer'],['Bir kare ve bir daire','Hiçbiri']])}},
+{s:'boyut',t:'o',h:'Küçükten büyüğe doğru git.',f:e=>{const s=one(['kare','üçgen','daire']);return O('Benzer şekilleri küçükten büyüğe sırala.','📏',[`Küçük ${s}`,`Orta ${s}`,`Büyük ${s}`])}}];
+MQ[6]=[
+{s:'arastirma',t:'c',h:'Araştırma sorusu veri toplayarak cevaplanır.',f:e=>{const g=['Sınıfımızın en sevdiği renk hangisidir?','Öğrencilerin en sevdiği meyve hangisidir?','Sınıfta en çok hangi oyun oynanır?'],b=['Bugün hava kaç derecedir?','Bu kitabı kim yazmıştır?','Ankara hangi ülkenin başkentidir?'];return C('Hangisi bir araştırma sorusudur?','❓',one(g),mix(b).slice(0,2))}},
+{s:'cetele',t:'v',h:'Dört çizgi ve çapraz çizgi beş eder.',f:e=>{const d=dat(e,3),i=R(0,2);return NV(`Çetelede ${d.n[i]} için kaç oy vardır?`,tally(d.v[i]),d.v[i])}},
+{s:'cetele-top',t:'f',h:'Bütün meyvelerin oylarını topla.',f:e=>{const d=dat(e,3);return F('Toplam kaç oy kullanılmıştır?',`<table class="tb">${d.n.map((n,i)=>`<tr><td>${n}</td><td>${tally(d.v[i])}</td></tr>`).join('')}</table>`,d.v.reduce((a,b)=>a+b,0))}},
+{s:'nesne-grafik',t:'v',h:'Sembolleri tek tek say ve karşılaştır.',f:e=>{const d=dat(e,3),mx=R(0,1)==1,vals=d.v,t=mx?Math.max(...vals):Math.min(...vals),ans=d.n[vals.indexOf(t)];return V(`En ${mx?'çok':'az'} hangi meyve vardır?`,d.n.map((n,i)=>`${n}: ${d.em[i].repeat(d.v[i])}`).join('<br>'),ans,d.n.filter(x=>x!=ans))}},
+{s:'sutun',t:'v',h:'En uzun sütun en çok, en kısa sütun en az demektir.',f:e=>{const d=dat(e,3),mx=R(0,1)==1,t=mx?Math.max(...d.v):Math.min(...d.v),ans=d.n[d.v.indexOf(t)];return V(`Grafiğe göre en ${mx?'çok':'az'} olan meyve hangisidir?`,bars(d.n,d.v,u_(e,8,12)),ans,d.n.filter(x=>x!=ans))}},
+{s:'fark',t:'f',h:'En uzun sütundan en kısa sütunu çıkar.',f:e=>{const d=dat(e,3);return F('En çok ile en az olan arasındaki fark kaçtır?',bars(d.n,d.v,u_(e,8,12)),Math.max(...d.v)-Math.min(...d.v))}},
+{s:'tablo',t:'f',h:'Toplamdan bilinen sayıları çıkar.',f:e=>{const d=dat(e,3),T3=d.v.reduce((a,b)=>a+b,0),i=R(0,2);return F(`Toplam ${T3} kişi oy kullandı. ▢ yerine hangi sayı gelmelidir?`,`<table class="tb">${d.n.map((n,k)=>`<tr><td>${n}</td><td>${k==i?'▢':d.v[k]}</td></tr>`).join('')}</table>`,d.v[i])}},
+{s:'grafik-dy',t:'t',h:'Sütunların yüksekliklerini karşılaştır.',f:e=>{const d=dat(e,3),a=R(0,2),b=(a+R(1,2))%3,ok=R(0,1)==1,big=d.v[a]>d.v[b];return T(`${d.n[a]} sütunu ${d.n[b]} sütunundan ${(ok?big:!big)?'daha uzundur':'daha kısadır'}.`,bars(d.n,d.v,u_(e,8,12)),ok)}},
+{s:'kategori',t:'g',h:'Meyveler ağaçta yetişir, sebzeler genellikle yemeklerde kullanılır.',f:e=>G('Yiyecekleri meyve ya da sebze olarak sınıflandır.','🧺',['Meyve','Sebze'],[...mix(['Elma','Muz','Çilek','Kiraz','Armut','Üzüm']).slice(0,2).map(x=>[x,0]),...mix(['Havuç','Domates','Patlıcan','Salatalık','Patates','Biber']).slice(0,2).map(x=>[x,1])])},
+{s:'sayi-esles',t:'m',h:'Her meyvenin sembollerini say.',f:e=>{const d=dat(e,3);return M('Meyveyi sayısıyla eşleştir.',d.n.map((n,i)=>`${n}: ${d.em[i].repeat(d.v[i])}`).join('<br>'),d.n.map((n,i)=>[n,String(d.v[i])]))}},
+{s:'veri-sirala',t:'o',h:'Sayısı en fazla olandan başla.',f:e=>{const d=dat(e,3),ix=[0,1,2].sort((a,b)=>d.v[b]-d.v[a]);return O('Meyveleri en çoktan en aza doğru sırala.',`<table class="tb">${d.n.map((n,i)=>`<tr><td>${n}</td><td>${d.v[i]}</td></tr>`).join('')}</table>`,ix.map(i=>d.n[i]))}}];
 const CARD=[
- `<h3>Onluk ve birlik</h3>${blocks(47)}<p>47 = 4 onluk + 7 birlik</p>`,
- `<h3>Eldeli toplama</h3>${blocks(27)} ➕ ${blocks(15)}<p>27 + 15 işleminde birlikler 7 + 5 = 12 eder. 12, bir onluk ve 2 birliktir. Onluklar 2 + 1 + 1 = 4 eder. Sonuç: 42.</p>`,
- `<h3>Onluk bozarak çıkarma</h3>${blocks(42)}<p>42 − 17 işleminde 2'den 7 çıkmaz. Bir onluğu bozarız: 12 − 7 = 5. Geriye 3 onluk kalır, 3 − 1 = 2 onluk. Sonuç: 25.</p>`,
- `<h3>Problem çözme</h3><p>1) Problemi oku. 2) Ne sorulduğunu bul. 3) Hangi işlemi yapacağına karar ver. 4) Sonucu kontrol et.</p>`,
- `<h3>Örüntüler</h3><div class="pic">🔴🔵🔴🔵🔴❓</div><p>Kuralı bul: Kırmızı, mavi, kırmızı, mavi… Sıradaki mavi olur. Sayılarda da kuralı bulmak için sayıların nasıl değiştiğine bak: 3, 6, 9, 12 → Üçer artıyor.</p>`,
- `<h3>Çarpma</h3><div class="pic">🍓🍓🍓🍓 | 🍓🍓🍓🍓 | 🍓🍓🍓🍓</div><p>3 × 4, 3 grup ve her grupta 4 tane demektir. 4 + 4 + 4 = 12, yani 3 × 4 = 12.</p>`,
- `<h3>Saat ve para</h3>${clock(3,30)}<p>Kısa ibre saati, uzun ibre dakikayı gösterir. Bu saat 3.30'dur. 10 lira ve 5 lira birlikte 15 lira eder.</p>`];
+ `<h3>Onluk ve birlik</h3>${blocks(47)}<p>47 = 4 onluk + 7 birlik. Sayıları karşılaştırırken önce onluklara bakarız.</p>`,
+ `<h3>Ölçme, saat ve para</h3>${clock(3,30)}<p>Kısa ibre saati, uzun ibre dakikayı gösterir. Bu saat 3.30’dur. Cetvelde çubuğun bittiği yerdeki sayı uzunluğu verir. 10 lira ve 5 lira birlikte 15 lira eder.</p>`,
+ `<h3>Eldeli toplama ve onluk bozma</h3>${blocks(27)} ➕ ${blocks(15)}<p>27 + 15 işleminde 7 + 5 = 12 eder. 12, bir onluk ve 2 birliktir. Sonuç 42’dir. 42 − 17 işleminde 2’den 7 çıkmaz, bir onluğu bozarız: 12 − 7 = 5. Sonuç 25’tir.</p>`,
+ `<h3>Şekiller ve cisimler</h3>${shp('Üçgen','#2d8fdd')}${shp('Kare','#ffb02e')}${shp('Daire','#1f9d55')}<p>Üçgenin 3, karenin 4 kenarı vardır. Dairenin köşesi yoktur. Küp, küre, silindir ve koni 3B cisimlerdir.</p>`,
+ `<h3>Konum ve yön</h3>${grid(5,[[0,0,'★','#fff'],[3,0,'A'],[3,2,'B','#9be7ff']])}<p>★ noktasından 3 kare sağa gidersen A’ya ulaşırsın. Sağ, sol, ön, arka konumu; kuzey, güney, doğu, batı yönü gösterir.</p>`,
+ `<h3>Eşlik ve benzerlik</h3>${pBox([{c:B4[0],u:12,lb:'Şekil'},{c:rot(B4[0]),u:12,lb:'Eş'},{c:B4[0],u:24,lb:'Benzer'}])}<p>Eş şekiller üst üste konunca tam örtüşür. Benzer şekiller aynı biçimdedir ama boyutları farklıdır.</p>`,
+ `<h3>Veri toplama</h3>${bars(['Elma','Muz','Çilek'],[5,3,7],8)}<p>Çetele tutarak sayarız. En uzun sütun en çok olanı gösterir.</p>`];
 const TH={tr:['Değerlerimizle Varız','Atatürk ve Çocuk','Doğada Neler Oluyor?','Okuma Serüvenimiz','Yeteneklerimizi Tanıyoruz','Mucit Çocuk','Kültür Hazinemiz','Haklarımızı Biliyoruz'],hb:['Ben ve Okulum','Sağlığım ve Güvenliğim','Ailem ve Toplum','Yaşadığım Yer ve Ülkem','Doğa ve Çevre','Bilim, Teknoloji ve Sanat'],en:['School Life','Classroom Life','Personal Life','Family Life','Homes & Houses & Neighbourhoods','Life in the City & the World']};
 D.mat.T=MT.map(n=>({n,q:[]}));
 for(const k of ['tr','hb','en'])D[k].T=TH[k].map(n=>({n,q:[]}));
@@ -423,7 +480,7 @@ for(const k of ['tr','en'])NT[k].forEach((s,i)=>{D[k].T[i+1].q=s.split('\n').map
 NT.hb.forEach((s,i)=>{const T=D.hb.T[i+2];T.q=[...T.q,...s.split('\n').map(PX)]});
 const flag=w=>`<svg viewBox="0 0 60 30" width="${w}" height="${w/2}" role="img" aria-label="İngiliz bayrağı" style="vertical-align:middle;border-radius:3px;box-shadow:0 0 0 1px #8885"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
 D.en.ik=flag(84);D.en.ikS=flag(30);
-const isOpen=(k,x)=>k=='mat'||x.q.length>=TQ;
+const isOpen=()=>true;
 const TOT=Object.keys(D).reduce((a,k)=>a+D[k].T.filter(x=>isOpen(k,x)).length*10,0);
 const diff=x=>({t:0,c:1,v:1,f:1,o:2,m:3}[x[0]]*100+x[1].length);
 const lvDone=(u,k,t)=>[...Array(10).keys()].filter(l=>u.done[`${k}-t${t}-l${l}`]).length;
@@ -461,19 +518,41 @@ function path(k,t){
  if(t===undefined){let f=-1,last=0;d.T.forEach((x,i)=>{if(tOpen(k,i)){last=i;if(f<0&&lvDone(u,k,i)<10)f=i}});t=f<0?last:f}
  app.innerHTML=bar()+`<h2>${d.ikS||d.ik} ${d.ad}</h2><nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${tOpen(k,i)?'':'disabled'}>${lvDone(u,k,i)==10?'✅ ':''}${x.n}</button>`).join('')}</nav>${k=='mat'?`<button id="kc">📘 Konu Kartı</button><div class="card" id="kcard" hidden>${CARD[t]}</div>`:''}<div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!u.done[`${k}-t${t}-l${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${u.done[`${k}-t${t}-l${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div><p style="font-size:17px">💎 Her seviyede ilk denemede doğru yaptığın soru sayısı kadar elmas kazanırsın. Seviyeyi geçmek için 10 sorudan en az 7'sini ilk denemede doğru yapmalısın.</p>`;
  wire();on('.mt',(b,i)=>path(k,i));on('.lv',(b,l)=>start(k,t,l));if($('#kc'))$('#kc').onclick=()=>{$('#kcard').hidden=!$('#kcard').hidden}}
+const stemOf=x=>{if(x[5])return x[5];const s=x[1];if(x[0]=='o')return'siralama';if(x[0]=='m')return'eslestir';if(x[0]=='t')return'dogru-yanlis';if(/ne demek\?|demektir/.test(s))return'ne-demek';if(/doğru yazılmıştır/.test(s))return'imla';if(/^Hangisi/.test(s))return'hangisi';if(/ne yapar|ne yaparız|ne yapmalı/.test(s))return'davranis';if(/kaç hecelidir/.test(s))return'hece';if(/zıt|eş anlam/.test(s))return'anlam';if(/gideriz|nerede/.test(s))return'yer';return'genel-'+x[0]};
+function arrange(items,typeOf,stemOf2,prevT,prevS){
+ let best=null,nodes=0;
+ const dfs=(out,rest,strict)=>{if(!rest.length){best=out;return true}if(++nodes>20000)return false;
+  const L=out[out.length-1],pt=L?typeOf(L):prevT,ps=L?stemOf2(L):prevS;
+  for(const x of mix(rest)){if(pt!=null&&typeOf(x)==pt||strict&&ps!=null&&stemOf2(x)==ps)continue;if(dfs([...out,x],rest.filter(y=>y!==x),strict))return true}return false};
+ if(dfs([],items,true))return best;nodes=0;if(dfs([],items,false))return best;return items}
+function spread(q){return arrange(q,x=>x[0],stemOf,null,null)}
+function pickQ(cands,need,seen){
+ const pool=mix(cands).sort((a,b)=>seen.has(qk(a))-seen.has(qk(b))),out=[],cnt={},tc={};
+ for(const [cap,cc] of [[1,4],[2,6],[99,99]])for(const x of pool){if(out.length>=need)break;if(out.includes(x))continue;const s=stemOf(x);if((cnt[s]||0)<cap&&(x[0]!='c'||(tc.c||0)<cc)){out.push(x);cnt[s]=(cnt[s]||0)+1;tc[x[0]]=(tc[x[0]]||0)+1}}
+ return out}
+function mathSet(t,l,need,carry){
+ const used=new Set(carry.map(x=>x[5])),pool=MQ[t].filter(x=>!used.has(x.s));let ch=[];
+ for(let n=0;n<60;n++){ch=mix(pool).slice(0,need);const ty=[...carry.map(x=>x[0]),...ch.map(x=>x.t)];
+  if(new Set(ty).size>=5&&ty.filter(x=>x=='c').length<=4)break}
+ const lc=carry.length?carry[carry.length-1]:null;ch=arrange(ch,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
+ const out=[];
+ ch.forEach((x,i)=>{let q=x.f(l+(carry.length+i)/TQ,l);for(let n=0;n<6&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(l+(carry.length+i)/TQ,l);q[4]=x.h;q[5]=x.s;out.push(q)});
+ return out}
 function start(k,t,l){
- const tk=`${k}-t${t}`,u=U(),carry=(u.wrongQueue[tk]||[]).filter(w=>w.sourceLevel==l-1).map(w=>w.qData),need=TQ-carry.length;let q=[];
- if(k=='mat'){for(let i=0;i<need;i++){let x=matQ(l+i/TQ,t,i,l);for(let n=0;n<6&&q.some(y=>qk(y)==qk(x));n++)x=matQ(l+i/TQ,t,i,l);q.push(x)}}
- else{const ck=new Set(carry.map(qk)),seen=new Set(u.seen),P=D[k].T[t].q.filter(x=>!ck.has(qk(x))),fresh=P.filter(x=>!seen.has(qk(x))).sort((a,b)=>diff(a)-diff(b)),old=mix(P.filter(x=>seen.has(qk(x))));
-  q=[...fresh,...old].slice(0,need).sort((a,b)=>diff(a)-diff(b))}
- S={k,t,l,q:[...carry.map(x=>({x,first:true,carry:true})),...q.map(x=>({x,first:true}))],i:0,pts:0,right:0,okKeys:new Set(),wrongs:[],keys:[...carry,...q].map(qk)};ask()}
+ const tk=`${k}-t${t}`,u=U(),ss=new Set(),carry=(u.wrongQueue[tk]||[]).filter(w=>w.sourceLevel==l-1).map(w=>w.qData).filter(x=>{const m=x[5]||qk(x);return ss.has(m)?false:(ss.add(m),true)}),need=TQ-carry.length;let q;
+ if(k=='mat')q=mathSet(t,l,need,carry);
+ else{const ck=new Set(carry.map(qk)),P=D[k].T[t].q.filter(x=>!ck.has(qk(x)));
+  if(P.filter(x=>!u.seen.includes(qk(x))).length<need){const pk=new Set(P.map(qk));u.seen=u.seen.filter(x=>!pk.has(x))}
+  q=pickQ(P,need,new Set(u.seen))}
+ const all=spread([...carry,...q]),cs=new Set(carry);
+ S={k,t,l,q:all.map((x,i)=>({x,first:true,carry:cs.has(x),id:`${tk}-l${l}-q${String(i+1).padStart(2,'0')}`})),i:0,pts:0,right:0,okKeys:new Set(),wrongs:[],keys:k=='mat'?[]:all.map(qk)};ask()}
 function ask(){
  if(S.i>=S.q.length)return finish();
  const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
- app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card"><div class="pic">${pic}</div><p>${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
- $('#x').onclick=()=>path(S.k,S.t);$('#r').onclick=()=>say(text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
+ app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card"><div class="${t=='d'?'pas':'pic'}">${pic}</div><p>${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
+ $('#x').onclick=()=>path(S.k,S.t);$('#r').onclick=()=>say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
  const z=$('#z');
- if(t=='c'||t=='t'||t=='v'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
+ if(t=='c'||t=='t'||t=='v'||t=='d'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
   z.innerHTML=opts.map(o=>`<button class="big op">${o}</button>`).join('');
   on('.op',(b,i)=>{const ok=opts[i]===good;b.className='big '+(ok?'ok':'no');result(ok,good)})}
  if(t=='f'){let v='';const K=[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'];
@@ -485,7 +564,11 @@ function ask(){
  if(t=='m'){const L=mix(a),Rr=mix(a);let pick,n=0,miss=false;
   z.innerHTML=`<div class="grid">${L.map((p,i)=>`<button class="l">${p[0]}</button><button class="r">${Rr[i][1]}</button>`).join('')}</div>`;
   on('.l',(b,i)=>{app.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick={b,p:L[i]}});
-  on('.r',(b,i)=>{if(!pick)return;if(pick.p[1]==Rr[i][1]){b.disabled=pick.b.disabled=true;b.className=pick.b.className='ok';pick=null;if(++n==a.length)result(!miss,a.map(p=>p.join(' = ')).join(', '))}else{miss=true;beep(false)}})}}
+  on('.r',(b,i)=>{if(!pick)return;if(pick.p[1]==Rr[i][1]){b.disabled=pick.b.disabled=true;b.className=pick.b.className='ok';pick=null;if(++n==a.length)result(!miss,a.map(p=>p.join(' = ')).join(', '))}else{miss=true;beep(false)}})}
+ if(t=='g'){const{cats,items}=a,ord=mix(items.map((_,i)=>i));let sel=-1,n=0,miss=false;
+  z.innerHTML=`<div class="grid">${ord.map(i=>`<button class="gi">${items[i][0]}</button>`).join('')}</div><nav>${cats.map(c=>`<button class="gc">${c}</button>`).join('')}</nav>`;
+  on('.gi',(b,i)=>{if(b.disabled)return;app.querySelectorAll('.gi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i});
+  on('.gc',(b,c)=>{if(sel<0)return;const gi=app.querySelectorAll('.gi')[sel],it2=items[ord[sel]];if(it2[1]==c){gi.disabled=true;gi.className='gi ok';gi.textContent=`${it2[0]} → ${cats[c]}`;sel=-1;if(++n==items.length)result(!miss,items.map(x=>`${x[0]} → ${cats[x[1]]}`).join(', '))}else{miss=true;beep(false)}})}}
 function result(ok,good){
  const it=S.q[S.i],key=qk(it.x);
  app.querySelectorAll('#z button').forEach(b=>b.disabled=true);
@@ -496,15 +579,15 @@ function result(ok,good){
  $('#f').innerHTML=`<div class="card"><h2>${ok?mix(['Harikasın! 🎉','Süpersin! 🚀','Yıldız gibi parladın! 🌟'])[0]:'Az kaldı, bir daha deneyelim! 💪'}</h2>${ok?'':`<p>Doğrusu: <b>${good}</b></p>${h?`<p>💡 ${h}</p>`:''}`}<button class="big" id="n">Devam</button></div>`;
  $('#n').onclick=()=>{S.i++;ask()};$('#n').scrollIntoView({block:'nearest'})}
 function finish(){
- const u=U(),tk=`${S.k}-t${S.t}`,key=`${tk}-l${S.l}`,pass=S.right>=7;
- const prev=u.gb[key]||0,gain=Math.max(0,S.right-prev);u.gem+=gain;u.gb[key]=Math.max(prev,S.right);
+ const u=U(),tk=`${S.k}-t${S.t}`,key=`${tk}-l${S.l}`,pass=S.right>=7,gain=S.right;
+ u.gem+=gain;u.gb[key]=Math.max(u.gb[key]||0,S.right);
  u.best[key]=Math.max(u.best[key]||0,S.pts);
- if(pass)u.done[key]=Math.max(u.done[key]||0,S.right==10?2:1);
- const wk=new Set(S.wrongs.map(qk)),old=(Array.isArray(u.wrongQueue[tk])?u.wrongQueue[tk]:Object.values(u.wrongQueue[tk]||{})).filter(w=>!S.okKeys.has(w.key)&&!wk.has(w.key));
+ if(pass)u.done[key]=Math.max(u.done[key]||0,S.right==TQ?2:1);
+ const wk=new Set(S.wrongs.map(qk)),old=(u.wrongQueue[tk]||[]).filter(w=>!S.okKeys.has(w.key)&&!wk.has(w.key));
  u.wrongQueue[tk]=[...old,...S.wrongs.map(x=>({key:qk(x),sourceLevel:S.l,qData:x}))].slice(-5);
- u.seen=[...u.seen.filter(x=>!S.keys.includes(x)),...S.keys].slice(-500);
+ u.seen=[...u.seen.filter(x=>!S.keys.includes(x)),...S.keys].slice(-600);
  save();
-  if(pass)party();
+ if(pass)party();
  app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${S.right}/${TQ} doğru</p><p>+${gain} 💎 (ilk denemedeki doğru sayısı kadar elmas)</p>${pass?'':'<p>Geçmek için en az 7 doğru gerekir.</p>'}${pass&&lvDone(u,S.k,S.t)==10?'<p>🎉 Bu temayı bitirdin! İstediğin başka bir temayı seçebilirsin.</p>':''}<button class="big" id="ok">Devam</button>`;
  $('#ok').onclick=()=>path(S.k,S.t)}
 function profile(){
