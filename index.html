@@ -370,11 +370,11 @@ M:`Ali okula gitmek istiyordu. Okul ona kapılarını açtı. Ali derslerini sev
 TRD.forEach(d=>{d.w=d.W.split(',');d.s=d.S.split('|');const pc=x=>{const i=x.indexOf(':');return{n:x.slice(0,i),ws:x.slice(i+1).split(',')}};d.a=pc(d.A);d.b=pc(d.B);d.i=d.I.split(';').map(x=>x.split('/'));d.z=d.Z.split(';').map(x=>{const i=x.search(/[>=]/);return[x.slice(0,i),x.slice(i+1),x[i]]});d.y=d.Y.split('|').map(x=>x.split('~'));d.e=d.E.split(';').map(x=>x.split('='));d.m=d.M.split('|').map(x=>x.split('^'))});
 const VOW=/[aeıioöuüâîû]/gi;
 const trCtx=(u,tk,l)=>{const used=[],lvl=new Set();
- const av=(id,arr)=>{const ks=arr.map((_,i)=>`${tk}|${id}|${i}`);let ix=arr.map((_,i)=>i).filter(i=>!u.seen.includes(ks[i])&&!lvl.has(arr[i]));if(!ix.length){u.seen=u.seen.filter(k=>!ks.includes(k));ix=arr.map((_,i)=>i).filter(i=>!lvl.has(arr[i]))}return{ks,ix}};
+ const av=(id,arr,n=1)=>{const ks=arr.map((_,i)=>`${tk}|${id}|${i}`);let ix=arr.map((_,i)=>i).filter(i=>!u.seen.includes(ks[i])&&!lvl.has(arr[i]));if(ix.length<n){u.seen=u.seen.filter(k=>!ks.includes(k));ix=arr.map((_,i)=>i).filter(i=>!lvl.has(arr[i]))}return{ks,ix}};
  return{l,used,
   has(id,arr){return arr.some((_,i)=>!u.seen.includes(`${tk}|${id}|${i}`))},
   pick(id,arr){const{ks,ix}=av(id,arr),i=ix[0];lvl.add(arr[i]);used.push(ks[i]);return arr[i]},
-  pickN(id,arr,n){const{ks,ix}=av(id,arr),r=mix(ix).slice(0,n);r.forEach(i=>{lvl.add(arr[i]);used.push(ks[i])});return r.map(i=>arr[i])}}};
+  pickN(id,arr,n){const{ks,ix}=av(id,arr,n),r=mix(ix).slice(0,n);r.forEach(i=>{lvl.add(arr[i]);used.push(ks[i])});return r.map(i=>arr[i])}}};
 const TS=[
 {s:'hece',t:'f',h:'Sözcükteki her ünlü harf bir hece oluşturur.',f:(d,c)=>{const w=c.pick('w',d.w);return F(`“${w}” sözcüğü kaç heceden oluşur?`,'🔤',(w.match(VOW)||[]).length)}},
 {s:'alfabe',t:'o',h:'Türk alfabesinde sıra şöyledir: a, b, c, ç, d, e, f, g, ğ, h, ı, i, j, k, l, m, n, o, ö, p, r, s, ş, t, u, ü, v, y, z.',f:(d,c)=>O('Sözcükleri alfabe sırasına göre sırala.','🔠',[...mix(d.w).slice(0,3+(c.l>4?1:0))].sort((x,y)=>x.localeCompare(y,'tr')))},
@@ -390,10 +390,10 @@ const TS=[
 {s:'metin',t:'d',h:'Metni bir kez daha dikkatle oku.',b:d=>['m',d.m],f:(d,c)=>{const p=c.pick('m',d.m);return['d',p[1],p[0],[p[2],p[3],p[4]]]}}];
 function genSet(k,t,l,need,carry,u){
  const [DD,SS]={tr:[TRD,TS],hb:[HBD,HS],en:[END,ES2]}[k],d=DD[t],c=trCtx(u,`${k}-t${t}`,l),used=new Set(carry.map(x=>x[5]));
- let pool=SS.filter(x=>!used.has(x.s)&&(!x.b||(b=>c.has(b[0],b[1]))(x.b(d))));
- if(pool.length<need)pool=SS.filter(x=>!used.has(x.s));
- let ch=[];
- for(let n=0;n<60;n++){ch=mix(pool).slice(0,need);const ty=[...carry.map(x=>x[0]),...ch.map(x=>x.t)];if(new Set(ty).size>=5&&ty.filter(x=>x=='c').length<=4)break}
+ const pool=SS.filter(x=>!used.has(x.s)),ok=x=>!x.b||(b=>c.has(b[0],b[1]))(x.b(d)),okm=new Map(pool.map(x=>[x.s,ok(x)]));
+ let ch=[],best=pool.slice(0,need),bv=1e9;
+ for(let n=0;n<400;n++){const tr=mix(pool).slice(0,need),ty=[...carry.map(x=>x[0]),...tr.map(x=>x.t)],v=(Math.max(0,ty.filter(x=>x=='c').length-4)+Math.max(0,5-new Set(ty).size))*100+tr.filter(x=>!okm.get(x.s)).length;if(v<bv){bv=v;best=tr}if(!v)break}
+ ch=best;
  const lc=carry.length?carry[carry.length-1]:null;ch=arrange(ch,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
  const out=ch.map(x=>{const q=x.f(d,c);q[4]=x.h;q[5]=x.s;return q});
  out.keys=c.used;return out}
@@ -528,9 +528,9 @@ const ES2=[
 {s:'siniflandir',t:'g',h:'Her sözcüğün hangi gruba girdiğini düşün.',f:d=>G('Sözcükleri doğru gruba yerleştir.','🧺',[d.a.n,d.b.n],[...mix(d.a.ws).slice(0,2).map(x=>[x[0],0]),...mix(d.b.ws).slice(0,2).map(x=>[x[0],1])])},
 {s:'esles',t:'m',h:'Sözcükleri resimleriyle düşün.',f:(d,c)=>M('Sözcükleri Türkçe anlamlarıyla eşleştir.','🔗',c.pickN('e',d.all,3).map(x=>[x[0],x[2]]))},
 {s:'cumle',t:'o',h:'Cümle büyük harfle başlar ve noktalama işaretiyle biter.',f:(d,c)=>O('Sözcükleri sıralayarak İngilizce cümle kur.','🧩',c.pick('s',d.s).split(' '))},
-{s:'bosluk',t:'c',h:'Cümleyi baştan sona oku ve anlamlı olanı seç.',f:(d,c)=>{const x=c.pick('l',d.l);return C(`Boşluğu doldur: ${x[0]}`,'✏️',x[1],[x[2],x[3]])}},
+{s:'bosluk',t:'c',h:'Cümleyi baştan sona oku ve anlamlı olanı seç.',f:(d,c)=>{const x=c.pick('l',d.l),q=C(`Boşluğu doldur: ${x[0]}`,'✏️',x[1],[x[2],x[3]]);q[6]=x[0].replace('___','blank');return q}},
 {s:'dy',t:'t',h:'Sözcüğün anlamını düşün.',f:(d,c)=>{const x=c.pick('y',d.all),ok=R(0,1)==1,w=one(d.all.filter(y=>y!==x&&y[2]!=x[2]))[2];return T(`“${x[0]}” ${ok?x[2]:w} demektir.`,x[1],ok)}},
-{s:'diyalog',t:'d',h:'Konuşmanın sorusuna uygun cevabı seç.',b:d=>['dl',d.dl],f:(d,c)=>{const x=c.pick('dl',d.dl);return['d','Boşluğa hangisi gelmelidir?',x[0],[x[1],x[2],x[3]]]}},
+{s:'diyalog',t:'d',h:'Konuşmanın sorusuna uygun cevabı seç.',b:d=>['dl',d.dl],f:(d,c)=>{const x=c.pick('dl',d.dl),q=['d','Boşluğa hangisi gelmelidir?',x[0],[x[1],x[2],x[3]]];q[6]=x[0].replace(/<br>/g,' ').replace('___','blank');return q}},
 {s:'okuma',t:'d',h:'Metni bir kez daha oku.',b:d=>['rd',d.rd],f:(d,c)=>{const x=c.pick('rd',d.rd);return['d',x[1],x[0],[x[2],x[3],x[4]]]}}];
 const CARDEN=[
 `<h3>School Life</h3><div class="pic">🏫👩‍🏫🧒</div><p>Hello! = Merhaba! My name is … = Benim adım … How are you? = Nasılsın? Thank you = Teşekkürler. teacher = öğretmen, student = öğrenci, library = kütüphane.</p>`,
