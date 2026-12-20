@@ -21,6 +21,11 @@ button:disabled{opacity:.45}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.g5 button{padding:4px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}input{margin:6px 0}.pic svg{max-width:100%;height:auto;vertical-align:middle}
 .pas{background:var(--bg);border-radius:14px;padding:10px;text-align:left;font-size:19px;margin:6px}table.tb{margin:auto;border-collapse:collapse}.tb td{border:2px solid currentColor;padding:4px 10px;font-size:18px}.gi,.gc{margin:4px}
+.zk{background:linear-gradient(135deg,#7b61ff,#2d8fdd);color:#fff;border-color:#4b3fcf;grid-column:1/-1;box-shadow:0 4px 0 #4b3fcf}.zk .pic{font-size:52px}.zk small{font-size:15px;font-weight:400}
+.bar{height:10px;border-radius:6px;background:#8883;margin:10px 0}.bar i{display:block;height:100%;background:#2d8fdd;border-radius:6px}
+.seq{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:var(--card);border-radius:14px;padding:8px;margin:8px 0}.chip{background:var(--sun);color:#173a5e;border-radius:10px;padding:6px 10px;font-size:22px}.chip.bad{background:var(--no);color:#fff}
+.fg{display:grid;gap:6px;max-width:300px;margin:10px auto}.fc{min-height:56px;font-size:26px;padding:0}.fc.fx{background:#9be7ff55;font-weight:700}.fc.sel{outline:4px solid var(--sun)}.fc.bad{background:var(--no);color:#fff}.fk,.ck{min-width:56px;font-size:24px}
+.shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.shake{animation:none}}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .row{display:flex;justify-content:space-between;padding:8px;border-radius:12px}
 .fly{position:fixed;bottom:-60px;font-size:44px;pointer-events:none;animation:up 2s ease-in forwards}
@@ -754,13 +759,281 @@ for(const k of ['tr','en'])NT[k].forEach((s,i)=>{D[k].T[i+1].q=s.split('\n').map
 NT.hb.forEach((s,i)=>{const T=D.hb.T[i+2];T.q=[...T.q,...s.split('\n').map(PX)]});
 const flag=w=>`<svg viewBox="0 0 60 30" width="${w}" height="${w/2}" role="img" aria-label="İngiliz bayrağı" style="vertical-align:middle;border-radius:3px;box-shadow:0 0 0 1px #8885"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
 D.en.ik=flag(84);D.en.ikS=flag(30);
-const isOpen=()=>true;
+/* ================= ZEKA MODÜLÜ: çizim çekirdeği ================= */
+const zs=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:290px;height:auto" role="img" aria-label="${l}">${b}</svg>`;
+let _pid=0;
+const HP=()=>{const id='hp'+(++_pid);return[id,`<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="2.2"/></pattern></defs>`]};
+const ZA={sh:'şekil',fl:'dolgu',n:'adet',rt:'yön'},ZV={sh:3,fl:3,n:3,rt:4};
+const glyph=(sh,r,fl,pid,rt)=>{const f=fl==0?'#2d8fdd':fl==2?`url(#${pid})`:'none',at=`fill="${f}" stroke="currentColor" stroke-width="2"`;
+ if(sh==0)return`<circle r="${r}" ${at}/>`;if(sh==1)return`<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" ${at}/>`;
+ if(sh==2)return`<polygon points="0,${-r} ${r},${r*.85} ${-r},${r*.85}" ${at} transform="rotate(${(rt||0)*90})"/>`;
+ return`<polygon points="0,${-r*1.15} ${r*1.15},0 0,${r*1.15} ${-r*1.15},0" ${at}/>`};
+const zcell=(sp,x,y,sz,pid)=>{const n=sp.n||1,r=n==1?sz*.28:n==2?sz*.2:sz*.15;let g='';for(let i=0;i<n;i++)g+=`<g transform="translate(${x+(n==1?sz/2:(i+.5)*sz/n)},${y+sz/2})">${glyph(sp.sh,r,sp.fl,pid,sp.rt)}</g>`;return g};
+const SP=o=>({sh:0,fl:0,n:1,rt:0,...o});
+const sameSp=(a,b)=>a.sh==b.sh&&a.fl==b.fl&&a.n==b.n&&a.rt==b.rt;
+const varSp=(sp,at)=>{const v={...sp};v[at]=at=='n'?((sp.n-1+R(1,2))%3)+1:(sp[at]+R(1,2))%ZV[at];return v};
+const ZL='ABCD';
+const matSvg=(m,hi)=>{const [pid,df]=HP();let g=df;for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=c*62+4,y=r*62+4,sp=m[r*3+c];g+=`<rect x="${x}" y="${y}" width="58" height="58" rx="6" fill="none" stroke="currentColor" ${sp?'':'stroke-dasharray="4"'}/>`;g+=sp?zcell(sp,x,y,58,pid):`<text x="${x+29}" y="${y+38}" font-size="28" text-anchor="middle" fill="currentColor">?</text>`}
+ if(hi)g+=`<rect x="${hi[1]*62+2}" y="${hi[0]*62+2}" width="62" height="62" rx="8" fill="none" stroke="#d9534f" stroke-width="3"/>`;return zs(190,190,g,'3 çarpı 3 şekil matrisi')};
+const mat2Svg=(m)=>{const [pid,df]=HP();let g=df;for(let r=0;r<2;r++)for(let c=0;c<2;c++){const x=c*70+4,y=r*70+4,sp=m[r*2+c];g+=`<rect x="${x}" y="${y}" width="66" height="66" rx="6" fill="none" stroke="currentColor" ${sp?'':'stroke-dasharray="4"'}/>`;g+=sp?zcell(sp,x,y,66,pid):`<text x="${x+33}" y="${y+44}" font-size="30" text-anchor="middle" fill="currentColor">?</text>`}return zs(148,148,g,'2 çarpı 2 şekil matrisi')};
+const optSvg=(sps,n)=>{const [pid,df]=HP();let g=df;sps.forEach((sp,i)=>{const x=i*66+4;g+=`<rect x="${x}" y="4" width="60" height="60" rx="6" fill="none" stroke="currentColor"/>`+zcell(sp,x,4,60,pid)+`<text x="${x+30}" y="82" font-size="14" text-anchor="middle" fill="currentColor">${ZL[i]}</text>`});return zs(sps.length*66+4,90,g,'Seçenekler')};
+const rowSvg=(sps,lbs)=>{const [pid,df]=HP();let g=df;sps.forEach((sp,i)=>{const x=i*62+4;g+=`<rect x="${x}" y="4" width="58" height="58" rx="6" fill="none" stroke="currentColor"/>`+zcell(sp,x,4,58,pid)+(lbs?`<text x="${x+29}" y="80" font-size="13" text-anchor="middle" fill="currentColor">${lbs[i]}</text>`:'')});return zs(sps.length*62+4,lbs?88:66,g,'Şekil dizisi')};
+const bitSvg=(g2,n,ox,oy,u,fl)=>{let s='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)s+=`<rect x="${ox+c*u}" y="${oy+r*u}" width="${u-1}" height="${u-1}" fill="${g2[r][c]?'#2d8fdd':'none'}" stroke="currentColor" stroke-width="1"/>`;return s};
+function cubeSvg(h,o={}){const u=18,Rr=h.length,Cc=h[0].length;let mx=-1e9,mn=1e9,my=1e9,My=-1e9;const P=(r,c,z)=>[(c-r)*u,(c+r)*u/2-z*u],ord=[];
+ for(let r=0;r<Rr;r++)for(let c=0;c<Cc;c++)ord.push([r,c]);ord.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
+ const poly=(pts,f)=>{pts.forEach(([x,y])=>{mx=Math.max(mx,x);mn=Math.min(mn,x);my=Math.min(my,y);My=Math.max(My,y)});return`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="#173a5e" stroke-width="1.2" stroke-linejoin="round"/>`};
+ let g='',lb='';
+ for(const [r,c] of ord){for(let z=0;z<h[r][c];z++){g+=poly([P(r+1,c,z+1),P(r+1,c+1,z+1),P(r+1,c+1,z),P(r+1,c,z)],'#7fb5e6')+poly([P(r,c+1,z+1),P(r+1,c+1,z+1),P(r+1,c+1,z),P(r,c+1,z)],'#4a8fcf')+poly([P(r,c,z+1),P(r,c+1,z+1),P(r+1,c+1,z+1),P(r+1,c,z+1)],'#d6ebfb')}
+  if(o.lab&&h[r][c]){const a=P(r,c,h[r][c]),b=P(r+1,c+1,h[r][c]);lb+=`<text x="${((a[0]+b[0])/2).toFixed(1)}" y="${((a[1]+b[1])/2+4).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="#173a5e">${h[r][c]}</text>`}}
+ const pad=6,W=mx-mn+2*pad,H=My-my+2*pad;
+ return`<svg viewBox="${(mn-pad).toFixed(1)} ${(my-pad).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" style="width:${o.w||'100%'};max-width:${o.mw||290}px;height:auto" role="img" aria-label="Küplerden oluşan yapı">${g}${lb}</svg>`}
+const viewSvg=(kind,h,sel)=>{const Rr=h.length,Cc=h[0].length;let g2,w,hh;
+ if(kind=='top'){g2=h.map(r=>r.map(v=>v>0?1:0))}
+ else{const cols=kind=='front'?[...Array(Cc).keys()].map(c=>Math.max(...h.map(r=>r[c]))):[...Array(Rr).keys()].map(r=>Math.max(...h[r])),mxh=Math.max(...cols,1);g2=[...Array(mxh).keys()].map(z=>cols.map(v=>v>=mxh-z?1:0))}
+ const rows=g2.length,cs=g2[0].length,u=14;let s='';for(let r=0;r<rows;r++)for(let c=0;c<cs;c++)s+=`<rect x="${c*u+2}" y="${r*u+2}" width="${u-1}" height="${u-1}" fill="${g2[r][c]?'#2d8fdd':'none'}" stroke="currentColor"/>`;return{g:s,w:cs*u+4,h:rows*u+4}};
+const viewRow=(vs)=>{let g='',x=0,mh=0;vs.forEach((v,i)=>{g+=`<g transform="translate(${x},0)">${v.g}</g><text x="${x+v.w/2}" y="${v.h+16}" font-size="14" text-anchor="middle" fill="currentColor">${ZL[i]}</text>`;x+=v.w+16;mh=Math.max(mh,v.h)});return zs(x,mh+24,g,'Görünümler')};
+/* ===== ızgara dünyası (robot) ===== */
+const DIR={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]},AR={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'},DN={U:'yukarı',D:'aşağı',L:'sola',R:'sağa'};
+function gridZ(cfg,o={}){const n=cfg.n,u=40;let g='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)g+=`<rect x="${c*u+2}" y="${r*u+2}" width="${u}" height="${u}" fill="${(cfg.start&&cfg.start[0]==r&&cfg.start[1]==c)?'#9be7ff55':'none'}" stroke="currentColor" opacity=".55"/>`;
+ const tx=(r,c,t,fs=24,dy=8)=>`<text x="${c*u+2+u/2}" y="${r*u+2+u/2+dy}" font-size="${fs}" text-anchor="middle">${t}</text>`;
+ (cfg.walls||[]).forEach(([r,c])=>g+=tx(r,c,'🧱'));
+ if(o.path){g+=`<polyline points="${o.path.map(([r,c])=>`${c*u+2+u/2},${r*u+2+u/2}`).join(' ')}" fill="none" stroke="#d9534f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`}
+ (cfg.stars||[]).forEach(([r,c],i)=>{if(!(o.got||[]).includes(i))g+=tx(r,c,'⭐',22)});
+ if(cfg.goal)g+=tx(cfg.goal[0],cfg.goal[1],'🏁');
+ (o.letters||[]).forEach(([r,c,l,bg])=>{g+=`<circle cx="${c*u+2+u/2}" cy="${r*u+2+u/2}" r="14" fill="${bg||'#ffc933'}"/><text x="${c*u+2+u/2}" y="${r*u+2+u/2+5}" font-size="14" text-anchor="middle" fill="#173a5e" font-weight="700">${l}</text>`});
+ if(o.robot)g+=tx(o.robot[0],o.robot[1],'🤖');
+ else if(cfg.start&&!(o.letters||[]).length)g+=tx(cfg.start[0],cfg.start[1],'🤖');
+ if(o.star0)g+=tx(cfg.start[0],cfg.start[1],'★',20,7);
+ return zs(n*u+4,n*u+4,g,'Robot ızgarası')}
+const inG=(n,p)=>p[0]>=0&&p[0]<n&&p[1]>=0&&p[1]<n;
+function mkWorld(n,len,nw,ns){
+ for(let a=0;a<80;a++){const s=[R(0,n-1),R(0,n-1)],vis=new Set([s+'']),path=[s],mv=[];let p=s;
+  for(let i=0;i<len;i++){const nb=mix(Object.entries(DIR)).filter(([k,d])=>{const q=[p[0]+d[0],p[1]+d[1]];return inG(n,q)&&!vis.has(q+'')});if(!nb.length)break;const[k,d]=nb[0];p=[p[0]+d[0],p[1]+d[1]];vis.add(p+'');path.push(p);mv.push(k)}
+  if(mv.length==len)return fin(n,path,mv,nw,ns)}
+ const mv=[...Array(Math.min(len,n-1)).fill('R'),...Array(Math.max(0,len-(n-1))).fill('D')],path=[[0,0]];mv.forEach(m=>{const l=path[path.length-1];path.push([l[0]+DIR[m][0],l[1]+DIR[m][1]])});return fin(n,path,mv,nw,ns)}
+function fin(n,path,mv,nw,ns){const vis=new Set(path.map(p=>p+'')),free=mix(cells(n).filter(c=>!vis.has(c+''))),inner=path.slice(1,-1);return{n,start:path[0],goal:path[path.length-1],walls:free.slice(0,nw),stars:mix(inner).slice(0,ns),sol:mv,path}}
+function mkLoopWorld(n){const d1=one(['R','L','D','U']),d2=one(d1=='R'||d1=='L'?['D','U']:['R','L']),k1=R(3,4),k2=R(3,4),a=DIR[d1],b=DIR[d2],rg=(d,k)=>d[0]+d[1]>0?[0,n-1-k]:[k,n-1];
+ const sr=d1=='D'||d1=='U'?rg(a,k1):rg(b,k2),sc=d1=='R'||d1=='L'?rg(a,k1):rg(b,k2);
+ const s=[R(sr[0],sr[1]),R(sc[0],sc[1])],mv=[...Array(k1).fill(d1),...Array(k2).fill(d2)],path=[s];mv.forEach(m=>{const l=path[path.length-1];path.push([l[0]+DIR[m][0],l[1]+DIR[m][1]])});
+ const w=fin(n,path,mv,R(4,6),R(0,1));w.runs=[[d1,k1],[d2,k2]];w.max=w.runs.reduce((x,[d,k])=>x+(k==1?1:k==2?2:k==3?2:3),0);return w}
+const runTok=([d,k])=>k==1?[d]:k==2?['2[',d,']']:k==3?['3[',d,']']:['2[','2[',d,']',']'];
+const tokTxt=t=>t==']'?']':t.length==2?`${t[0]}×[`:AR[t];
+const solTxt=w=>w.runs?w.runs.flatMap(runTok).map(tokTxt).join(' ').replace(/\[ /g,'[').replace(/ \]/g,']'):w.sol.map(m=>AR[m]).join(' ');
+function parseTok(tok){const root=[],st=[{ch:root,idx:-1}];for(let i=0;i<tok.length;i++){const t=tok[i];if(t.length==2){const nd={loop:+t[0],ch:[],idx:i};st[st.length-1].ch.push(nd);st.push(nd)}else if(t==']'){if(st.length<2)return{err:i};st.pop()}else st[st.length-1].ch.push({m:t,idx:i})}if(st.length>1)return{err:st[st.length-1].idx};return{root}}
+const expandTok=(ch,out)=>{for(const n of ch){if(n.m)out.push({d:n.m,idx:n.idx});else for(let k=0;k<n.loop;k++)expandTok(n.ch,out)}};
+function simCmd(cfg,tok){const pr=parseTok(tok);if(pr.err!==undefined)return{ok:false,err:pr.err,why:'blok',steps:[]};const mv=[];expandTok(pr.root,mv);if(mv.length>150)return{ok:false,err:0,why:'uzun',steps:[]};
+ let p=cfg.start.slice();const got=new Set(),steps=[];
+ for(const m of mv){const d=DIR[m.d],q=[p[0]+d[0],p[1]+d[1]];if(!inG(cfg.n,q)||cfg.walls.some(w=>w[0]==q[0]&&w[1]==q[1]))return{ok:false,err:m.idx,why:'engel',steps,pos:p};p=q;cfg.stars.forEach((s,i)=>{if(s[0]==p[0]&&s[1]==p[1])got.add(i)});steps.push({p,idx:m.idx,got:[...got]})}
+ const at=p[0]==cfg.goal[0]&&p[1]==cfg.goal[1],all=got.size==cfg.stars.length,cost=tok.filter(t=>t!=']').length;
+ if(cfg.max&&cost>cfg.max)return{ok:false,why:'maliyet',steps,pos:p,err:-1};
+ return{ok:at&&all,why:!at?'hedef':!all?'yildiz':'',steps,pos:p,err:-1}}
+const bfsLen=(cfg)=>{const q=[[cfg.start,0]],seen=new Set([cfg.start+'']);while(q.length){const[p,d]=q.shift();if(p[0]==cfg.goal[0]&&p[1]==cfg.goal[1])return d;for(const k in DIR){const n=[p[0]+DIR[k][0],p[1]+DIR[k][1]];if(inG(cfg.n,n)&&!seen.has(n+'')&&!cfg.walls.some(w=>w[0]==n[0]&&w[1]==n[1])){seen.add(n+'');q.push([n,d+1])}}}return -1};
+const runPath=(cfg,mv)=>{const out=[cfg.start.slice()];let p=cfg.start.slice();for(const m of mv){p=[p[0]+DIR[m][0],p[1]+DIR[m][1]];out.push(p)}return out};
+/* ===== ızgara doldurma (fill) ===== */
+function checkFill(cfg,vals){const bad=new Set(),N=cfg.rows*cfg.cols;
+ if(cfg.mode=='sym'){for(let i=0;i<N;i++)if(!cfg.fixed[i]&&vals[i]!==cfg.sol[i])bad.add(i);return{ok:!bad.size,bad:[...bad]}}
+ for(let i=0;i<N;i++)if(vals[i]==null)bad.add(i);
+ const grp=[];for(let r=0;r<cfg.rows;r++)grp.push([...Array(cfg.cols).keys()].map(c=>r*cfg.cols+c));for(let c=0;c<cfg.cols;c++)grp.push([...Array(cfg.rows).keys()].map(r=>r*cfg.cols+c));
+ if(cfg.rows==4)for(const br of [0,2])for(const bc of [0,2])grp.push([0,1].flatMap(a=>[0,1].map(b=>(br+a)*4+bc+b)));
+ for(const g of grp){const seen={};g.forEach(i=>{if(vals[i]!=null)(seen[vals[i]]=seen[vals[i]]||[]).push(i)});Object.values(seen).forEach(a=>{if(a.length>1)a.forEach(i=>bad.add(i))})}
+ return{ok:!bad.size,bad:[...bad]}}
+const fillSvg=(cfg,vals,axis)=>{let g='';const u=36;for(let r=0;r<cfg.rows;r++)for(let c=0;c<cfg.cols;c++){const i=r*cfg.cols+c;g+=`<rect x="${c*u+2}" y="${r*u+2}" width="${u}" height="${u}" fill="${cfg.fixed&&cfg.fixed[i]?'#9be7ff55':'none'}" stroke="currentColor"/><text x="${c*u+2+u/2}" y="${r*u+2+u/2+8}" font-size="22" text-anchor="middle" fill="currentColor">${vals[i]??''}</text>`}
+ if(axis=='v')g+=`<line x1="${cfg.cols*u/2+2}" y1="0" x2="${cfg.cols*u/2+2}" y2="${cfg.rows*u+4}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;if(axis=='h')g+=`<line x1="0" y1="${cfg.rows*u/2+2}" x2="${cfg.cols*u+4}" y2="${cfg.rows*u/2+2}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;return zs(cfg.cols*u+4,cfg.rows*u+4,g,'Izgara')};
+/* ===== çok biçimli yardımcılar ===== */
+const FQ=(q,p,c,o,tts,hs)=>{const x=['c',q,p,[c,...o]];x[6]=tts;x[7]=hs;return x};
+const zlet=(ans,i)=>({ans:ZL[i],oth:[...ZL].filter((_,k)=>k!=i)});
+const shuf4=(sps,ai)=>{const ix=mix(sps.map((_,i)=>i));return{out:ix.map(i=>sps[i]),ans:ZL[ix.indexOf(ai)]}};
+const mkOpts=(cor,ats)=>{const o=[cor,...ats.map(a=>varSp(cor,a))];return o};
+const ZT=(x,tts,hs)=>{x[6]=tts;x[7]=hs;return x};
+const ZQ=[];
+/* ---------- TEMA 0: MATRİS VE ÖRÜNTÜ ---------- */
+const pickAtts=(rot)=>{const a=mix(rot?['rt','fl','n']:['sh','fl','n']);return a};
+const baseSp=(atts)=>{const b=SP({});if(atts.includes('rt'))b.sh=2;return b};
+function mat3Gen(e){const s=e/10,rot=s>.3&&R(0,2)==0,at=pickAtts(rot),[A,B,Cc]=at,bs=baseSp(at),lat=s>=.7,off=[R(0,2),R(0,2)],cst=R(0,2);
+ const f=(r,c)=>{const sp={...bs};sp[A]=lat?(c+r)%3:c;sp[B]=lat?(c+2*r)%3:r;sp[Cc]=Cc=='n'?cst+1:cst;if(A=='n')sp.n=sp.n+1;if(B=='n')sp.n=sp.n+1;return sp};
+ const full=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)full.push(f(r,c));const cor=full[8];return{full,cor,at}}
+function matQ3(e){const{full,cor,at}=mat3Gen(e),sps=mkOpts(cor,at),{out,ans}=shuf4(sps,0),m=full.map((x,i)=>i==8?null:x),hint=matSvg(full,[2,2]);
+ const q=V('Eksik kareye hangi şekil gelmelidir?',matSvg(m)+'<br>'+optSvg(out),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'Eksik kareye hangi şekil gelmelidir? Satırlardaki ve sütunlardaki kuralı bul.',hint)}
+function mat2Q(e){const s=e/10,at=mix(['sh','fl','n']),bs=SP({}),X=at[0],Y=at[1],d=R(1,2),y2=s>.45;
+ const f=(r,c)=>{const sp={...bs};sp[X]=X=='n'?((c*d)%3)+1:(c*d)%3;if(y2)sp[Y]=Y=='n'?(r%3)+1:r%3;if(!y2){} ;return sp};
+ const m=[f(0,0),f(0,1),f(1,0),null],cor=f(1,1),ats=y2?[X,Y,at[2]]:[X,Y,at[2]];const sps=mkOpts(cor,ats.slice(0,3)),{out,ans}=shuf4(sps,0);
+ const full=[f(0,0),f(0,1),f(1,0),f(1,1)];
+ const hint=(()=>{const [pid,df]=HP();let g=df;full.forEach((sp,i)=>{const r=i>>1,c=i&1,x=c*70+4,y=r*70+4;g+=`<rect x="${x}" y="${y}" width="66" height="66" rx="6" fill="none" stroke="${i==3?'#d9534f':'currentColor'}" stroke-width="${i==3?3:1}"/>`+zcell(sp,x,y,66,pid)});return zs(148,148,g,'Cevap')})();
+ const q=V('Eksik kareye hangi şekil gelmelidir?',mat2Svg(m)+'<br>'+optSvg(out),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'Eksik kareye hangi şekil gelmelidir? Soldan sağa ne değişiyorsa aynısını aşağıya uygula.',hint)}
+function farkliQ(e){const s=e/10,at=one(['sh','fl','n']),bs=SP({});let sps=[],ok=false;
+ for(let t=0;t<30&&!ok;t++){const v=R(0,2),o=(v+R(1,2))%3;sps=[0,1,2,3].map(()=>SP({sh:R(0,2),fl:R(0,2),n:R(1,3)}));const oi=R(0,3);sps.forEach((sp,i)=>{sp[at]=at=='n'?(i==oi?o+1:v+1):(i==oi?o:v)});
+  ok=['sh','fl','n'].filter(a=>a!=at).every(a=>{const c={};sps.forEach(sp=>c[sp[a]]=(c[sp[a]]||0)+1);return !Object.values(c).includes(3)});if(ok)sps.oi=oi}
+ const oi=sps.oi??0;const q=V('Hangisi diğerlerinden farklıdır?',optSvg(sps),ZL[oi],[...ZL].filter((_,i)=>i!=oi));return ZT(q,'Hangisi diğerlerinden farklıdır? Üçünün ortak özelliğini bul.',null)}
+function seqGen(e,att){const s=e/10,A=att||one(['sh','fl','n']),bs=SP({}),per=s>.5?3:3,B=one(['sh','fl','n'].filter(a=>a!=A)),two=s>.5&&!att;
+ const f=i=>{const sp={...bs};sp[A]=A=='n'?(i%3)+1:i%3;if(two)sp[B]=B=='n'?(i%2)+1:i%2;return sp};return{f,A,B,two}}
+function devamQ(e){const{f,A,B,two}=seqGen(e),L=[0,1,2,3,4].map(f),cor=f(5),ats=['sh','fl','n'].slice(),sps=mkOpts(cor,mix(ats)),{out,ans}=shuf4(sps,0);
+ const q=V('Dizide ? yerine hangi şekil gelmelidir?',rowSvg([...L,null].map(x=>x||{sh:0,fl:1,n:1}).slice(0,5))+'<br>'+optSvg(out),ans,[...ZL].filter(x=>x!=ans));
+ q[2]=(()=>{const [pid,df]=HP();let g=df;[...L,null].forEach((sp,i)=>{const x=i*52+4;g+=`<rect x="${x}" y="4" width="48" height="48" rx="5" fill="none" stroke="currentColor" ${sp?'':'stroke-dasharray="4"'}/>`+(sp?zcell(sp,x,4,48,pid):`<text x="${x+24}" y="${4+34}" font-size="26" text-anchor="middle" fill="currentColor">?</text>`)});return zs(6*52+4,58,g,'Şekil dizisi')})()+'<br>'+optSvg(out);return ZT(q,'Dizide soru işareti yerine hangi şekil gelmelidir?',null)}
+function analojiQ(e){const s=e/10,at=mix(['sh','fl','n']),two=s>.8,X=at[0],Y=at[1],A=SP({sh:R(0,2),fl:R(0,2),n:R(1,3)}),ap=(sp)=>{const v={...sp};v[X]=X=='n'?(sp.n%3)+1:(sp[X]+1)%3;if(two)v[Y]=Y=='n'?(sp.n%3)+1:(sp[Y]+1)%3;return v},Bs=ap(A),Cs=SP({sh:R(0,2),fl:R(0,2),n:R(1,3)}),cor=ap(Cs),sps=mkOpts(cor,at),{out,ans}=shuf4(sps,0);
+ const [pid,df]=HP();let g=df;const pr=(sp,x)=>`<rect x="${x}" y="4" width="54" height="54" rx="6" fill="none" stroke="currentColor"/>`+zcell(sp,x,4,54,pid);g+=pr(A,2)+`<text x="64" y="38" font-size="20" text-anchor="middle" fill="currentColor">→</text>`+pr(Bs,70)+`<text x="132" y="38" font-size="18" text-anchor="middle" fill="currentColor">=</text>`+pr(Cs,142)+`<text x="204" y="38" font-size="20" text-anchor="middle" fill="currentColor">→</text><rect x="210" y="4" width="54" height="54" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4"/><text x="237" y="42" font-size="26" text-anchor="middle" fill="currentColor">?</text>`;
+ const q=V('İlk çift nasıl değişiyorsa ikinci çift de öyle değişir. ? yerine hangisi gelmelidir?',zs(268,62,g,'Analoji')+'<br>'+optSvg(out),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'İlk çift nasıl değişiyorsa ikinci çift de öyle değişir. Soru işareti yerine hangisi gelmelidir?',null)}
+function xorQ(e){const s=e/10,n=s<.4?2:3,rnd=()=>[...Array(n)].map(()=>[...Array(n)].map(()=>R(0,1))),A=rnd(),B=rnd(),X=A.map((r,i)=>r.map((v,j)=>v^B[i][j]));
+ const u=n==2?28:20,flat=X.flat(),ops=[X];const idx=mix([...flat.keys()]).slice(0,3);idx.forEach(k=>{const g2=X.map(r=>[...r]);g2[Math.floor(k/n)][k%n]^=1;ops.push(g2)});
+ const ix=mix([0,1,2,3]),out=ix.map(i=>ops[i]),ans=ZL[ix.indexOf(0)];
+ let g='';const w=n*u+6;g+=bitSvg(A,n,2,2,u)+`<text x="${w+10}" y="${n*u/2+8}" font-size="22" text-anchor="middle" fill="currentColor">+</text>`+bitSvg(B,n,w+22,2,u)+`<text x="${2*w+30}" y="${n*u/2+8}" font-size="18" text-anchor="middle" fill="currentColor">=?</text>`;
+ const hint=(()=>{let h=bitSvg(A,n,2,2,u)+`<text x="${w+10}" y="${n*u/2+8}" font-size="22" text-anchor="middle" fill="currentColor">+</text>`+bitSvg(B,n,w+22,2,u)+`<text x="${2*w+14}" y="${n*u/2+8}" font-size="20" text-anchor="middle" fill="currentColor">=</text>`+bitSvg(X,n,2*w+26,2,u);return zs(3*w+34,n*u+6,h,'Sonuç')})();
+ let o='';out.forEach((g2,i)=>{o+=bitSvg(g2,n,i*(w+10)+2,2,u)+`<text x="${i*(w+10)+2+n*u/2}" y="${n*u+22}" font-size="14" text-anchor="middle" fill="currentColor">${ZL[i]}</text>`});
+ const q=V('İki desen üst üste konunca aynı yerde iki dolu kare ya da iki boş kare varsa o kare boş kalır; yalnızca biri doluysa dolu olur. Sonuç hangisidir?',zs(2*w+50,n*u+6,g,'İki desen')+'<br>'+zs(4*(w+10)+4,n*u+30,o,'Seçenekler'),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'İki desen üst üste konunca aynı yerde iki dolu ya da iki boş kare varsa o kare boş kalır. Yalnızca biri doluysa dolu olur. Sonuç hangisidir?',hint)}
+function hangiKuralQ(e){const A=one(['sh','fl','n']),{f}=seqGen(e,A),L=[0,1,2,3,4].map(f),opts=['şekil','dolgu','adet'];const ans=ZA[A];
+ const q=C('Bu dizide hangi özellik değişiyor?',rowSvg(L),ans,opts.filter(x=>x!=ans));q[2]=rowSvg(L);return ZT(q,'Bu dizide hangi özellik değişiyor? Şekil, dolgu ya da adet.',null)}
+function kuralDogrulaQ(e){const{full,at}=mat3Gen(e),A=at[0],B=at[1],Cc=at[2],pick=one([A,B,Cc]),tr=R(0,1)==1;
+ const row=r=>new Set([0,1,2].map(c=>full[r*3+c][pick])).size==3,all=[0,1,2].every(row);const nm=ZA[pick];
+ const txt=`Her satırda üç farklı ${nm} vardır.`;const q=T(txt,matSvg(full),all);return ZT(q,txt,null)}
+function kuralEslesQ(e){const bank=[['▲ ● ▲ ● ▲ ●','İki şekil sırayla yineler'],['▲ ▲ ● ● ▲ ▲','İkişer ikişer yineler'],['1, 2, 3, 4, 5','Birer artar'],['10, 8, 6, 4, 2','İkişer azalır'],['▲ ● ■ ▲ ● ■','Üç şekil sırayla yineler'],['2, 4, 8, 16','Her adımda iki katına çıkar'],['5, 10, 15, 20','Beşer artar']];return ZT(M('Dizi örüntüsünü kuralıyla eşleştir.','🔗',mix(bank).slice(0,3)),'Dizi örüntüsünü kuralıyla eşleştir.',null)}
+function sayiMatrisQ(e){const s=e/10,a=R(1,u_(e,6,20)),d=R(1,u_(e,3,8)),g=R(1,u_(e,3,9)),v=(r,c)=>a+c*d+r*g;let t='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=c*58+4,y=r*52+4;t+=`<rect x="${x}" y="${y}" width="54" height="48" rx="6" fill="none" stroke="currentColor"/><text x="${x+27}" y="${y+32}" font-size="22" text-anchor="middle" fill="currentColor">${r==2&&c==2?'?':v(r,c)}</text>`}
+ const q=F('Satırlarda ve sütunlarda aynı kural var. ? yerine hangi sayı gelmelidir?',zs(178,164,t,'Sayı tablosu'),v(2,2));return ZT(q,'Satırlarda ve sütunlarda aynı kural var. Soru işareti yerine hangi sayı gelmelidir?',null)}
+function sayQ(e){const n=R(7,u_(e,9,14)),kinds=mix([0,1,2]),k=one([0,1,2]),sps=[...Array(n)].map(()=>SP({sh:one(kinds),fl:R(0,2)}));if(!sps.some(x=>x.sh==k))sps[0].sh=k;
+ const [pid,df]=HP();let g=df;const cols=5,pos=mix([...Array(15).keys()]).slice(0,n);sps.forEach((sp,i)=>{const c=pos[i]%cols,r=Math.floor(pos[i]/cols);g+=zcell({...sp,n:1},c*52+2,r*52+2,50,pid)});
+ const cnt=sps.filter(x=>x.sh==k).length,nm=['daire','kare','üçgen'][k];const q=F(`Kaç tane ${nm} vardır?`,zs(264,160,g,'Dağınık şekiller'),cnt);return ZT(q,`Kaç tane ${nm} vardır?`,null)}
+function siralaQ(e){const a=mix([['Üçgen',3],['Kare',4],['Beşgen',5],['Altıgen',6]]).slice(0,3+(e>6?1:0)).sort((x,y)=>x[1]-y[1]);return ZT(O('Şekilleri kenar sayısına göre azdan çoğa sırala.','🔺',a.map(x=>x[0])),'Şekilleri kenar sayısına göre azdan çoğa sırala.',null)}
+ZQ[0]=[
+{s:'farkli',t:'v',a:0,b:9,h:'Üçünün ortak özelliğini bul, farklı olan onu bozar.',f:farkliQ},
+{s:'devam',t:'v',a:0,b:9,h:'Her adımda ne değiştiğine bak.',f:devamQ},
+{s:'mat2',t:'v',a:0,b:9,h:'Soldan sağa ne değişiyorsa aynısını aşağıya da uygula.',f:mat2Q},
+{s:'xor',t:'v',a:0,b:9,h:'Yalnızca biri doluysa dolu, ikisi de aynıysa boş.',f:xorQ},
+{s:'hangi-kural',t:'c',a:0,b:9,h:'Dizide değişen tek özelliği bul.',f:hangiKuralQ},
+{s:'kural-dogrula',t:'t',a:0,b:9,h:'Satırlardaki şekilleri, dolguları ve adetleri tek tek kontrol et.',f:kuralDogrulaQ},
+{s:'kural-esles',t:'m',a:0,b:9,h:'Dizinin her adımda nasıl değiştiğine bak.',f:kuralEslesQ},
+{s:'sayi-matris',t:'f',a:0,b:9,h:'Soldan sağa ve yukarıdan aşağıya ne kadar arttığını bul.',f:sayiMatrisQ},
+{s:'say',t:'f',a:0,b:9,h:'Şekilleri tek tek say.',f:sayQ},
+{s:'sirala',t:'o',a:0,b:9,h:'Üçgenin 3, karenin 4 kenarı vardır.',f:siralaQ},
+{s:'mat3',t:'v',a:3,b:9,h:'Her satırda ve sütunda hangi özelliğin değiştiğini bul.',f:matQ3},
+{s:'analoji',t:'v',a:5,b:9,h:'İlk çiftteki değişikliği ikinci çifte uygula.',f:analojiQ}];
+/* ---------- TEMA 1: UZAMSAL DÜŞÜNME VE 3B ---------- */
+const hmat=(r,c,mxh,vis)=>{const h=[...Array(r)].map(()=>Array(c).fill(0));if(vis){for(let i=0;i<r;i++)for(let j=0;j<c;j++)h[i][j]=Math.max(0,R(0,mxh)-(i+j>0?R(0,1):0));for(let i=r-1;i>=0;i--)for(let j=c-1;j>=0;j--){if(i<r-1)h[i][j]=Math.max(h[i][j],h[i+1][j]);if(j<c-1)h[i][j]=Math.max(h[i][j],h[i][j+1])}}else{for(let i=0;i<r;i++)for(let j=0;j<c;j++)h[i][j]=R(0,mxh)}if(!h.flat().some(v=>v>0))h[0][0]=1;return h};
+const hsum=h=>h.flat().reduce((a,b)=>a+b,0);
+function kupSayQ(e,l){const hid=l>=3,h=hmat(2,2+(e>5?1:0),u_(e,2,3),!hid&&R(0,1)==0||!hid);let tot=hsum(h);if(tot<3){h[0][0]=2;h[0][1]=1;tot=3}
+ const hint=cubeSvg(h,{lab:1}),q=F(hid?'Yapıda toplam kaç küp vardır? (Arkada ve altta görünmeyen küpleri de say.)':'Yapıda kaç küp vardır?',cubeSvg(h),hsum(h));return ZT(q,hid?'Yapıda toplam kaç küp vardır? Arkada ve altta görünmeyen küpleri de say.':'Yapıda kaç küp vardır?',hint)}
+function ustteQ(e){const h=hmat(3,3,u_(e,1,3),false),fp=h.map(r=>r.map(v=>v>0?1:0)),ops=[fp],idx=mix([...Array(9).keys()]).slice(0,3);idx.forEach(k=>{const g2=fp.map(r=>[...r]);g2[Math.floor(k/3)][k%3]^=1;if(g2.flat().some(v=>v))ops.push(g2)});while(ops.length<4){const g2=fp.map(r=>[...r]);g2[R(0,2)][R(0,2)]^=1;if(!ops.some(o=>JSON.stringify(o)==JSON.stringify(g2))&&g2.flat().some(v=>v))ops.push(g2)}
+ const ix=mix([0,1,2,3]),vs=ix.map(i=>viewSvg('top',ops[i]==fp?h:ops[i].map(r=>r.map(v=>v?1:0))));const ans=ZL[ix.indexOf(0)];
+ const q=V('Yapıya tam yukarıdan bakılırsa nasıl görünür?',cubeSvg(h)+'<br>'+viewRow(ix.map(i=>viewSvg('top',i==0?h:ops[i]))),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'Yapıya tam yukarıdan bakılırsa nasıl görünür?',viewRow([viewSvg('top',h)]))}
+function gorunumQ(e){const front=R(0,1)==0,h=hmat(3,3,u_(e,2,3),false),prof=kind=>kind=='front'?[0,1,2].map(c=>Math.max(...h.map(r=>r[c]))):[0,1,2].map(r=>Math.max(...h[r])),p=prof(front?'front':'right'),mk=pp=>{const mx=Math.max(...pp,1);const g2=[...Array(mx).keys()].map(z=>pp.map(v=>v>=mx-z?1:0));return{g:g2.map((row,r)=>row.map((v,c)=>`<rect x="${c*14+2}" y="${r*14+2}" width="13" height="13" fill="${v?'#2d8fdd':'none'}" stroke="currentColor"/>`).join('')).join(''),w:3*14+4,h:mx*14+4}};
+ const ops=[p],t=0;while(ops.length<4){const c=p.slice(),k=R(0,2);c[k]=Math.max(0,c[k]+(R(0,1)?1:-1));if(c.every(v=>v==0))continue;if(!ops.some(o=>JSON.stringify(o)==JSON.stringify(c)))ops.push(c)}
+ const ix=mix([0,1,2,3]),ans=ZL[ix.indexOf(0)];const q=V(front?'Yapıya önden (bize doğru) bakılırsa nasıl görünür?':'Yapıya sağ taraftan bakılırsa nasıl görünür?',cubeSvg(h)+'<br>'+viewRow(ix.map(i=>mk(ops[i]))),ans,[...ZL].filter(x=>x!=ans));return ZT(q,front?'Yapıya önden bakılırsa nasıl görünür?':'Yapıya sağ taraftan bakılırsa nasıl görünür?',viewRow([mk(p)]))}
+function aynaQ(e){const s=e/10,v=R(0,1)==0,pal=s>.6?['■','□','▲']:['■','□'],rows=4,cols=4,sol=[],fixed=[],cells_=[];
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++){const half=v?c<2:r<2;let val;if(half)val=one(pal);else{const sr=v?r:3-r,sc=v?3-c:c;val=null}sol.push(val)}
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c,half=v?c<2:r<2;if(!half){const sr=v?r:3-r,sc=v?3-c:c;sol[i]=sol[sr*4+sc]}fixed.push(half)}
+ const keep=u_(e,3,8);const given=mix([...Array(16).keys()].filter(i=>fixed[i])).slice(0,8);fixed.fill(false);given.forEach(i=>fixed[i]=true);
+ for(let i=0;i<16;i++)cells_.push(fixed[i]?sol[i]:null);
+ // her hedef hücrenin yansıması verilmiş olmalı: yalnız yansıması bilinen hücreleri hedef yap
+ const half=i=>{const r=i>>2,c=i&3;return v?c<2:r<2},mir=i=>{const r=i>>2,c=i&3;return v?r*4+3-c:(3-r)*4+c};
+ for(let i=0;i<16;i++){fixed[i]=false;cells_[i]=null}
+ const leftIdx=[...Array(16).keys()].filter(half),show=mix(leftIdx).slice(0,u_(e,5,8));show.forEach(i=>{fixed[i]=true;cells_[i]=sol[i]});
+ const targets=show.map(mir);
+ for(let i=0;i<16;i++)if(!fixed[i]&&!targets.includes(i)){fixed[i]=true;cells_[i]=sol[i]}
+ const cfg={mode:'sym',rows:4,cols:4,cells:cells_,fixed,sol,pal,axis:v?'v':'h'};
+ const hint=fillSvg(cfg,sol,cfg.axis),x=['fill',`Kırmızı kesikli çizgi simetri doğrusudur. ${v?'Sol':'Üst'} taraftaki şekillerin simetriğini ${v?'sağ':'alt'} tarafa yerleştir.`,'',cfg];x[6]=`Kesikli çizgi simetri doğrusudur. ${v?'Soldaki':'Üstteki'} şekillerin simetriğini boş karelere yerleştir.`;x[7]=hint;return x}
+function yuksekQ(e){const a=hmat(2,2,u_(e,2,3),false),b=hmat(2,2,u_(e,2,3),false);const sa=hsum(a),sb=hsum(b),ans=sa>sb?'A yapısı':sa<sb?'B yapısı':'İkisinde eşit';const A=['A yapısı','B yapısı','İkisinde eşit'];
+ const pic=`<span>A</span> ${cubeSvg(a,{w:'44%',mw:120})} <span>B</span> ${cubeSvg(b,{w:'44%',mw:120})}`;const q=C('Hangi yapıda daha çok küp vardır?',pic,ans,A.filter(x=>x!=ans));return ZT(q,'Hangi yapıda daha çok küp vardır? Küpleri tek tek say.',`${cubeSvg(a,{lab:1,w:'44%',mw:120})} ${cubeSvg(b,{lab:1,w:'44%',mw:120})}`)}
+function kareSayQ(e){const n=R(4,u_(e,5,8)),cs=[[0,0]],set=new Set(['0,0']);while(cs.length<n){const p=one(cs),d=one(Object.values(DIR)),q=[p[0]+d[0],p[1]+d[1]];if(q[0]<0||q[1]<0||q[0]>3||q[1]>3||set.has(q+''))continue;set.add(q+'');cs.push(q)}
+ const c=nz(cs.map(([r,c])=>[c,r]));return ZT(F('Şekil kaç birim kareden oluşuyor?',pBox([{c,u:18,lb:''}]).replace(/<text[^>]*><\/text>/,''),n),'Şekil kaç birim kareden oluşuyor?',null)}
+const SYM=[[[0,0],[1,0],[2,0],[1,1]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[2,0],[1,1],[1,2]],[[0,0],[2,0],[0,1],[1,1],[2,1]]],ASY=[[[0,0],[1,0],[2,0],[2,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[1,0],[1,1],[1,2],[2,2]]];
+function simCizgiQ(e){const cor=one(SYM),oth=mix(ASY).slice(0,2),its=[cor,...oth],ix=mix([0,1,2]);let g='';ix.forEach((i,k)=>{const c=its[i],w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,u=16,ox=k*92+(86-w*u)/2,oy=8+(56-h*u)/2;g+=`<g transform="translate(${ox},${oy})">${c.map(([x,y])=>`<rect x="${x*u}" y="${y*u}" width="${u-1}" height="${u-1}" fill="#2d8fdd"/>`).join('')}<line x1="${w*u/2}" y1="-6" x2="${w*u/2}" y2="${h*u+6}" stroke="#d9534f" stroke-width="2" stroke-dasharray="4"/></g><text x="${k*92+43}" y="86" font-size="14" text-anchor="middle" fill="currentColor">${ZL[k]}</text>`});
+ const ans=ZL[ix.indexOf(0)];return ZT(V('Hangi şekil için kesikli çizgi bir simetri doğrusudur?',zs(280,94,g,'Şekiller'),ans,[...ZL].filter(x=>x!=ans)),'Hangi şekil için kesikli çizgi bir simetri doğrusudur? Çizgiden katlayınca iki yarı üst üste gelmelidir.',null)}
+function kupDyQ(e){const h=hmat(2,2+(e>4?1:0),u_(e,2,3),false),t=hsum(h),ok=R(0,1)==1,w=ok?t:t+one([-1,1,2]);const txt=`Bu yapıda toplam ${w} küp vardır.`;return ZT(T(txt,cubeSvg(h),ok),txt,cubeSvg(h,{lab:1}))}
+function simSinifQ(e){const S1=['A','H','M','T','U','V','Y'],S2=['F','G','J','L','P','R','Z'];return ZT(G('Harfleri dikey simetri doğrusuna göre sınıflandır.','🔠',['Simetrisi var','Simetrisi yok'],[...mix(S1).slice(0,2).map(x=>[x,0]),...mix(S2).slice(0,2).map(x=>[x,1])]),'Harfleri dikey simetri doğrusuna göre sınıflandır. Ortadan katlayınca iki yarı üst üste gelenlerin simetrisi vardır.',null)}
+function kupSiralaQ(e){let hs,sums;for(let t=0;t<30;t++){hs=[0,1,2].map(()=>hmat(2,2,u_(e,2,3),false));sums=hs.map(hsum);if(new Set(sums).size==3)break}
+ const pic=hs.map((h,i)=>`<span>${ZL[i]}</span> ${cubeSvg(h,{w:'30%',mw:92})}`).join(' ');const ord=[0,1,2].sort((a,b)=>sums[a]-sums[b]).map(i=>ZL[i]);return ZT(O('Yapıları küp sayısına göre azdan çoğa sırala.',pic,ord),'Yapıları küp sayısına göre azdan çoğa sırala.',hs.map((h,i)=>cubeSvg(h,{lab:1,w:'30%',mw:92})).join(' '))}
+function eksikParcaQ(e){const T4=B4,bases=[...B4,...(e>5?B5:[])];let fig,hole,cor;
+ for(let t=0;t<60;t++){const Bb=one(T4),tf=[0,1,2,3].map(k=>rotn(Bb,k)),A=one(bases);const Aset=new Set(A.map(p=>p+''));let cand=[];
+  for(const v of [...tf,...tf.map(flp)])for(let dx=-4;dx<=5;dx++)for(let dy=-4;dy<=5;dy++){const cs=v.map(([x,y])=>[x+dx,y+dy]);if(cs.some(c=>Aset.has(c+'')))continue;if(cs.some(([x,y])=>A.some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)==1)))cand.push(cs)}
+  if(!cand.length)continue;hole=one(cand);fig=A;cor=Bb;const all=[...A,...hole],mx=Math.min(...all.map(p=>p[0])),my=Math.min(...all.map(p=>p[1])),Mx=Math.max(...all.map(p=>p[0])),My=Math.max(...all.map(p=>p[1]));if(Mx-mx<=4&&My-my<=4){fig=A.map(([x,y])=>[x-mx,y-my]);hole=hole.map(([x,y])=>[x-mx,y-my]);break}}
+ const u=20,W=(Math.max(...[...fig,...hole].map(p=>p[0]))+1)*u,H=(Math.max(...[...fig,...hole].map(p=>p[1]))+1)*u;
+ const draw=(fill)=>fig.map(([x,y])=>`<rect x="${x*u+4}" y="${y*u+4}" width="${u-1}" height="${u-1}" fill="#2d8fdd"/>`).join('')+hole.map(([x,y])=>`<rect x="${x*u+4}" y="${y*u+4}" width="${u-1}" height="${u-1}" fill="${fill}" stroke="${fill=='none'?'currentColor':'#d9534f'}" stroke-dasharray="${fill=='none'?'4':'0'}" stroke-width="2"/>`).join('');
+ const others=mix(B4.filter(b=>canon(b)!=canon(cor))).slice(0,3),rotc=R(0,1)?flp(rotn(cor,R(0,3))):rotn(cor,R(1,3)),its=[rotc,...others],ix=mix([0,1,2,3]),ans=ZL[ix.indexOf(0)];
+ const q=V('Kesikli çizgili boşluğu tam dolduran parça hangisidir? (Parçayı döndürebilirsin.)',zs(W+8,H+8,draw('none'),'Eksik parçalı şekil')+'<br>'+pBox(ix.map((i,k)=>({c:its[i],u:12,lb:ZL[k]}))),ans,[...ZL].filter(x=>x!=ans));return ZT(q,'Kesikli çizgili boşluğu tam dolduran parça hangisidir? Parçayı döndürebilirsin.',zs(W+8,H+8,draw('#ffc93388'),'Doğru parça yerinde'))}
+function delikQ(e,l){const two=l>=9,k=R(1,u_(e,2,4)),W=56,H=two?56:112,slots=[];for(let x=14;x<=42;x+=14)for(let y=14;y<=H-14;y+=14)slots.push([x,y]);const hs=mix(slots).slice(0,k);
+ let g=`<rect x="4" y="4" width="${W}" height="${H}" fill="#d6ebfb" stroke="currentColor" stroke-width="2"/>`;hs.forEach(([x,y])=>g+=`<circle cx="${x+4}" cy="${y+4}" r="5" fill="currentColor"/>`);
+ g+=`<line x1="${W+4}" y1="0" x2="${W+4}" y2="${H+8}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;if(two)g+=`<line x1="0" y1="${H+4}" x2="${W+8}" y2="${H+4}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;
+ const ans=two?4*k:2*k,S2=112;let h2=`<rect x="4" y="4" width="${S2}" height="${S2}" fill="#d6ebfb" stroke="currentColor" stroke-width="2"/>`;
+ hs.forEach(([x,y])=>{const ys=two?[y,S2-y]:[y];[x,S2-x].forEach(xx=>ys.forEach(yy=>h2+=`<circle cx="${xx+4}" cy="${yy+4}" r="5" fill="currentColor"/>`))});
+ const txt=two?`Kare şeklindeki kâğıt önce ikiye, sonra yine ikiye katlandı. Katlı kâğıdın üzerinde ${k} delik açıldı. Kırmızı kesikli çizgiler katlama kenarlarıdır, delikler bu kenarların üzerinde değil. Kâğıt tamamen açılınca kaç delik olur?`:`Kâğıt ortadan ikiye katlandı. Katlı kâğıdın üzerinde ${k} delik açıldı. Kırmızı kesikli çizgi katlama kenarıdır, delikler bu kenarın üzerinde değil. Kâğıt açılınca kaç delik olur?`;
+ return ZT(F(txt,zs(W+12,H+10,g,'Katlanmış kâğıt'),ans),txt,zs(S2+8,S2+8,h2,'Açılmış kâğıt'))}
+ZQ[1]=[
+{s:'kup-say',t:'f',a:0,b:9,h:'Küpleri katman katman say. Önde duranlar arkadakileri gizleyebilir.',f:kupSayQ},
+{s:'ayna',t:'fill',a:0,b:9,h:'Simetri doğrusundan katlayınca iki yarı üst üste gelir.',f:aynaQ},
+{s:'ustten',t:'v',a:0,b:9,h:'Yukarıdan bakınca küp olan her kare dolu görünür.',f:ustteQ},
+{s:'dondur',t:'v',a:0,b:9,h:'Saat yönünde çeyrek tur, şekli bir kez sağa yatırmaktır.',f:(e)=>{const bs=[...B4.slice(0,3),B4[4],...(e<5?[]:B5)],t=one(bs),a=rot(t);let w=[flp(t),rotn(t,2)].filter(x=>key(x)!=key(a));const q=one(bs.filter(b=>canon(b)!=canon(t)));while(w.length<2)w.push(q);const{out,ans}=lab([{c:a,u:12},{c:w[0],u:12},{c:w[1],u:12}],0);return ZT(V('Şekil saat yönünde çeyrek tur (90°) döndürülünce hangisi olur?',pBox([{c:t,u:12,lb:'Verilen'},...out]),ans,['A','B','C'].filter(x=>x!=ans)),'Şekil saat yönünde çeyrek tur döndürülünce hangisi olur?',null)}},
+{s:'dy',t:'t',a:0,b:9,h:'Küpleri tek tek say ve verilen sayıyla karşılaştır.',f:kupDyQ},
+{s:'sinif',t:'g',a:0,b:9,h:'Ortadan katlayınca iki yarısı üst üste gelen harflerin simetrisi vardır.',f:simSinifQ},
+{s:'sirala',t:'o',a:0,b:9,h:'Her yapıdaki küpleri ayrı ayrı say.',f:kupSiralaQ},
+{s:'yuksek',t:'c',a:0,b:9,h:'İki yapıdaki küpleri ayrı ayrı say ve karşılaştır.',f:yuksekQ},
+{s:'kare-say',t:'f',a:0,b:9,h:'Şekildeki kareleri tek tek say.',f:kareSayQ},
+{s:'sim-cizgi',t:'v',a:0,b:9,h:'Çizgiden katlayınca iki yarı üst üste gelmelidir.',f:simCizgiQ},
+{s:'eksik-parca',t:'v',a:3,b:9,h:'Boşluğun şeklini bul, parçayı zihninde döndür.',f:eksikParcaQ},
+{s:'gorunum',t:'v',a:5,b:9,h:'Bakılan yönden her sütundaki en yüksek yığına bak.',f:gorunumQ},
+{s:'delik',t:'f',a:6,b:9,h:'Katlama çizgisinden dolayı her delik iki kez oluşur.',f:delikQ}];
+/* ---------- TEMA 2: ALGORİTMA VE ROBOT ROTA ---------- */
+function rotaQ(e,l){let w,txt;
+ if(l<3){const n=4,len=R(3,u_(e,4,6));w=mkWorld(n,len,0,0);txt='Robotu 🏁 hedefine götür. Ok tuşlarıyla komut dizisi yap, sonra ▶️ Çalıştır.'}
+ else if(l<7){const n=5,len=R(5,u_(e,6,8));w=mkWorld(n,len,R(3,6),l>=5?R(1,2):0);txt=`Robotu 🧱 engellere çarpmadan 🏁 hedefine götür.${w.stars.length?' Yoldaki ⭐ yıldızları da topla.':''}`}
+ else{w=mkLoopWorld(6);txt=`Robotu 🏁 hedefine götür. ${w.stars.length?'⭐ yıldızı da topla. ':''}Döngü bloğu kullan. En fazla ${w.max} blok kullanabilirsin (ok = 1 blok, döngü = 1 blok).`;w.loops=true}
+ const cfg={n:w.n,start:w.start,goal:w.goal,walls:w.walls,stars:w.stars,max:w.max||0,loops:!!w.loops,sol:solTxt(w),tok:w.runs?w.runs.flatMap(runTok):w.sol.slice()};
+ const x=['cmd',txt,'',cfg];x[6]=txt.replace(/[🏁🧱⭐▶️]/gu,' ');x[7]=gridZ(cfg,{path:runPath(cfg,w.sol)});return x}
+function okTakipQ(e){const n=e<4?4:5,len=R(3,u_(e,4,6)),w=mkWorld(n,len,0,0),ends=w.goal,tx=ends,oth=mix(cells(n).filter(c=>!(c[0]==w.start[0]&&c[1]==w.start[1])&&!(c[0]==tx[0]&&c[1]==tx[1]))).slice(0,2),L=['A','B','C'],ai=R(0,2),mk=[];let k=0;L.forEach((l,i)=>{if(i==ai)mk.push([tx[0],tx[1],l]);else{const c=oth[k++];mk.push([c[0],c[1],l,'#9be7ff'])}});
+ const cfg={n,start:w.start,goal:null,walls:[],stars:[]},seq=w.sol.map(m=>AR[m]).join(' ');
+ const q=V(`Robot ★ karesinden başlayıp şu komutları sırayla uyguluyor: ${seq}. Robot hangi harfe ulaşır?`,gridZ({...cfg,start:w.start},{letters:mk,star0:true,robot:null}),L[ai],L.filter(x=>x!=L[ai]));q[2]=gridZ(cfg,{letters:mk,star0:true}).replace('🤖','');return ZT(q,'Robot yıldızlı kareden başlayıp verilen komutları sırayla uyguluyor. Robot hangi harfe ulaşır?',gridZ({...cfg,goal:null},{path:runPath(cfg,w.sol),letters:mk}))}
+function debugQ(e){const n=e<5?4:5,len=R(4,u_(e,5,7));let w,bad,j;
+ for(let t=0;t<25;t++){w=mkWorld(n,len,0,0);j=R(0,len-1);const alts=Object.keys(DIR).filter(d=>d!=w.sol[j]),mv=w.sol.slice();mv[j]=one(alts);const p=runPath({start:w.start},mv);if(!p.every(q=>inG(n,q)))continue;if(p[p.length-1][0]==w.goal[0]&&p[p.length-1][1]==w.goal[1])continue;
+  let fixes=0;for(let i=0;i<len;i++)for(const d of Object.keys(DIR)){if(d==mv[i])continue;const m2=mv.slice();m2[i]=d;const pp=runPath({start:w.start},m2),last=pp[pp.length-1];if(pp.every(q=>inG(n,q))&&last[0]==w.goal[0]&&last[1]==w.goal[1])fixes++}
+  if(fixes==1){bad=mv;break}}
+ if(!bad){bad=w.sol.slice();bad[j]=one(Object.keys(DIR).filter(d=>d!=w.sol[j]))}
+ const cfg={n,start:w.start,goal:w.goal,walls:[],stars:[]},seq=bad.map((m,i)=>`${i+1}. ${AR[m]}`).join('  '),cor=`${j+1}. komut`,ops=mix([...Array(len).keys()].filter(i=>i!=j)).slice(0,3).map(i=>`${i+1}. komut`);
+ const q=C(`Robot ★ karesinden 🏁 hedefine gitmeli ama komutlardan biri yanlış: ${seq}. Hangi komut değiştirilirse robot hedefe ulaşır?`,gridZ(cfg,{star0:true,robot:null}),cor,ops);const zq=ZT(q,'Robot yıldızlı kareden bayrağa gitmeli ama komutlardan biri yanlış. Hangi komut değiştirilirse robot hedefe ulaşır?',gridZ(cfg,{path:runPath(cfg,w.sol)}));zq[8]={mv:bad,j,start:w.start,goal:w.goal,n};return zq}
+function sayAdimQ(e){const n=5,len=R(4,u_(e,6,8)),w=mkWorld(n,len,R(3,u_(e,5,8)),0),cfg={n,start:w.start,goal:w.goal,walls:w.walls,stars:[]},d=bfsLen(cfg);return ZT(F('Robot ★ karesinden 🏁 hedefine engellere çarpmadan en az kaç adımda ulaşır?',gridZ(cfg,{star0:true,robot:null}),d),'Robot yıldızlı kareden bayrağa engellere çarpmadan en az kaç adımda ulaşır?',gridZ(cfg,{path:runPath(cfg,w.sol)}))}
+function donguOkuQ(e){const s=e/10;let tok,txt;const mvd=()=>one(['U','D','L','R']);
+ if(s<.3){const d=mvd(),k=R(2,3);tok=[`${k}[`,d,']']}else if(s<.7){const d1=mvd(),d2=mvd(),k1=R(2,3),k2=R(2,3);tok=[`${k1}[`,d1,']',`${k2}[`,d2,']']}else{const d1=mvd(),d2=mvd(),k1=R(2,3),k2=R(2,3);tok=[`${k1}[`,d1,`${k2}[`,d2,']',']']}
+ const pr=parseTok(tok),mv=[];expandTok(pr.root,mv);const t=tok.map(tokTxt).join(' ').replace(/\[ /g,'[').replace(/ \]/g,']');return ZT(F(`Robot şu komutları uyguluyor: ${t}. Robot toplam kaç kare ilerler?`,'🔁',mv.length),`Robot şu komutları uyguluyor: ${t.replace(/×\[/g,' kez tekrarla ')}. Robot toplam kaç kare ilerler?`,null)}
+function komutSiralaQ(e){let w,runs;for(let t=0;t<30;t++){w=mkWorld(5,R(4,u_(e,6,8)),0,0);runs=[];w.sol.forEach(m=>{if(runs.length&&runs[runs.length-1][0]==m)runs[runs.length-1][1]++;else runs.push([m,1])});const cards=runs.map(([m,k])=>`${AR[m]} ${k} kare`);if(runs.length>=3&&runs.length<=4&&new Set(cards).size==cards.length)break}
+ const cards=runs.map(([m,k])=>`${AR[m]} ${k} kare`),cfg={n:5,start:w.start,goal:w.goal,walls:[],stars:[]};return ZT(O('Kırmızı yolu izleyen komut kartlarını doğru sıraya diz.',gridZ(cfg,{path:w.path,star0:true,robot:null}),cards),'Kırmızı yolu izleyen komut kartlarını doğru sıraya diz.',null)}
+function komutEslesQ(e){return ZT(M('Komutu anlamıyla eşleştir.','🔗',mix([['⬆️','Yukarı git'],['⬇️','Aşağı git'],['⬅️','Sola git'],['➡️','Sağa git'],['3×[ ]','Üç kez tekrarla'],['2×[ ]','İki kez tekrarla']]).slice(0,3)),'Komutu anlamıyla eşleştir.',null)}
+function komutDyQ(e){const n=4,len=R(3,u_(e,5,7)),w=mkWorld(n,len,0,0);let mv=w.sol.slice();let ok=R(0,1)==1;if(!ok){const j=R(0,len-1);mv[j]=one(Object.keys(DIR).filter(d=>d!=mv[j]))}
+ const cfg={n,start:w.start,goal:w.goal,walls:[],stars:[]},s=simCmd(cfg,mv),truth=s.ok;const txt=`Robotun komutları: ${mv.map(m=>AR[m]).join(' ')}. Bu komutlar robotu ★ karesinden 🏁 hedefine ulaştırır.`;return ZT(T(txt,gridZ(cfg,{star0:true,robot:null}),truth),`Robotun komutları verilmiş. Bu komutlar robotu yıldızlı kareden bayrağa ulaştırır mı?`,gridZ(cfg,{path:runPath(cfg,mv).filter(p=>inG(n,p)),robot:null}))}
+function komutSinifQ(e){return ZT(G('Komutları türlerine göre sınıflandır.','🧺',['Hareket komutu','Tekrar komutu'],[...mix(['⬆️ yukarı git','➡️ sağa git','⬇️ aşağı git','⬅️ sola git']).slice(0,2).map(x=>[x,0]),...mix(['3 kez tekrarla','2 kez tekrarla','Komutları yinele','Döngü kur']).slice(0,2).map(x=>[x,1])]),'Komutları türlerine göre sınıflandır. Hareket ettirenler ile tekrar ettirenler.',null)}
+function sayEngelQ(e){const n=5,w=mkWorld(n,R(4,6),R(4,u_(e,6,10)),R(0,2)),cfg={n,start:w.start,goal:w.goal,walls:w.walls,stars:w.stars},wl=R(0,1)==0||!w.stars.length;
+ const q=F(wl?'Izgarada kaç tane 🧱 tuğla var?':'Izgarada kaç tane ⭐ yıldız var?',gridZ(cfg,{star0:true,robot:null}),wl?w.walls.length:w.stars.length);return ZT(q,wl?'Izgarada kaç tane tuğla var?':'Izgarada kaç tane yıldız var?',null)}
+function kosulQ(e){const n=5;let ok=null;
+ for(let t=0;t<60;t++){const walls=mix(cells(n)).slice(0,R(5,8)),st=[R(0,n-1),R(0,n-1)];if(walls.some(w=>w[0]==st[0]&&w[1]==st[1]))continue;const hd=['U','R','D','L'];let h=R(0,3);const h0=h;let p=st.slice();const tr=[p.slice()];
+  for(let k=0;k<10;k++){const d=DIR[hd[h]],q=[p[0]+d[0],p[1]+d[1]];if(!inG(n,q)||walls.some(w=>w[0]==q[0]&&w[1]==q[1]))h=(h+1)%4;else p=q;tr.push(p.slice())}
+  const T=8,fin_=tr[T];if(tr.slice(0,T).some(c=>c[0]==fin_[0]&&c[1]==fin_[1]))continue;const dec=tr.filter((c,i)=>i!=T&&!(c[0]==fin_[0]&&c[1]==fin_[1]));const dd=[];for(const c of dec)if(!dd.some(x=>x[0]==c[0]&&x[1]==c[1]))dd.push(c);if(dd.length<2)continue;ok={walls,st,hd0:h0,fin_,dd:mix(dd).slice(0,2),T,tr};break}
+ if(!ok)return okTakipQ(e);const{walls,st,fin_,dd,T,tr}=ok,L=['A','B','C'],ai=R(0,2),mk=[];let k=0;L.forEach((l,i)=>{if(i==ai)mk.push([fin_[0],fin_[1],l]);else{const c=dd[k++];mk.push([c[0],c[1],l,'#9be7ff'])}});
+ const cfg={n,start:st,goal:null,walls,stars:[]},hn=['yukarı','sağa','aşağı','sola'][((ok.hd0)%4)];const q=V(`Robot ★ karesinden ${hn} bakarak başlıyor. Kural: "Önünde engel ya da duvar varsa saat yönünde bir çeyrek dön, yoksa bir kare ilerle." Robot bu kuralı ${T} kez uygularsa hangi harfe ulaşır?`,gridZ(cfg,{letters:mk,star0:true,robot:null}),L[ai],L.filter(x=>x!=L[ai]));return ZT(q,`Robot yıldızlı kareden ${hn} bakarak başlıyor. Önünde engel ya da duvar varsa saat yönünde çeyrek dönüyor, yoksa bir kare ilerliyor. Bu kuralı ${T} kez uygularsa hangi harfe ulaşır?`,gridZ({...cfg,goal:null},{path:tr,letters:mk}))}
+ZQ[2]=[
+{s:'rota',t:'cmd',a:0,b:9,h:'Önce yolu parmağınla takip et, sonra komutları sırala.',f:rotaQ},
+{s:'ok-takip',t:'v',a:0,b:9,h:'Her oku sırayla uygula; her ok bir kare ilerletir.',f:okTakipQ},
+{s:'debug',t:'c',a:0,b:9,h:'Robotun yolunu adım adım izle; hedeften saptığı yeri bul.',f:debugQ},
+{s:'say-adim',t:'f',a:0,b:9,h:'Engellerin etrafından en kısa yolu bul ve adımları say.',f:sayAdimQ},
+{s:'dongu-oku',t:'f',a:0,b:9,h:'Döngünün içindeki komut, belirtilen sayıda tekrar eder.',f:donguOkuQ},
+{s:'komut-sirala',t:'o',a:0,b:9,h:'Yolu başlangıçtan hedefe doğru parça parça oku.',f:komutSiralaQ},
+{s:'esles',t:'m',a:0,b:9,h:'Her komutun ne yaptığını düşün.',f:komutEslesQ},
+{s:'dy',t:'t',a:0,b:9,h:'Robotun yolunu kendin çiz ve hedefle karşılaştır.',f:komutDyQ},
+{s:'sinif',t:'g',a:0,b:9,h:'Hareket ettirenler ile tekrar ettirenleri ayır.',f:komutSinifQ},
+{s:'say-engel',t:'f',a:0,b:9,h:'Izgarayı satır satır tara ve say.',f:sayEngelQ},
+{s:'kosul',t:'v',a:6,b:9,h:'Robot her adımda önce önüne bakar: engel varsa döner, yoksa ilerler.',f:kosulQ}];
+function zekaSet(t,l,need,carry){
+ const used=new Set(carry.map(x=>x[5])),pool=ZQ[t].filter(x=>!used.has(x.s)&&l>=x.a&&l<=x.b);let ch=[];
+ const bad=tp=>{const c={};tp.forEach(x=>c[x]=(c[x]||0)+1);return Math.max(0,(c.c||0)-4)+Math.max(0,Math.max(...Object.values(c))-5)+Math.max(0,5-Object.keys(c).length)};
+ let best=null,bv=1e9;for(let n=0;n<200;n++){const tr=mix(pool).slice(0,need),v=bad([...carry.map(x=>x[0]),...tr.map(x=>x.t)]);if(v<bv){bv=v;best=tr}if(!v)break}
+ const lc=carry.length?carry[carry.length-1]:null;ch=arrange(best,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
+ const out=[];ch.forEach((x,i)=>{let q=x.f(l+(carry.length+i)/TQ,l);for(let n=0;n<6&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(l+(carry.length+i)/TQ,l);q[4]=x.h;q[5]=x.s;out.push(q)});return out}
+const CARDZ=[
+ `<h3>Matris ve örüntü</h3>${mat2Svg([SP({sh:0,fl:0}),SP({sh:1,fl:0}),SP({sh:0,fl:1}),null])}<p>Önce her satırda ne değiştiğine bak: şekil mi, dolgu mu, adet mi? Aynı kuralı eksik kareye uygula. Örnek: Soldan sağa daire kareye dönüşüyorsa alttaki satırda da daire kareye dönüşür.</p>`,
+ `<h3>Uzamsal düşünme</h3>${cubeSvg([[2,1],[1,0]],{lab:1,mw:200})}<p>Küpleri katman katman say: bu yapıda 2 + 1 + 1 = 4 küp vardır. Önde duran küpler arkadakileri gizleyebilir, altta duranları da saymayı unutma.</p>`,
+ `<h3>Robot ve algoritma</h3>${gridZ({n:3,start:[0,0],goal:[2,2],walls:[[1,1]],stars:[]},{path:[[0,0],[0,1],[0,2],[1,2],[2,2]]})}<p>Her ok robotu bir kare ilerletir. Önce yolu parmağınla takip et, sonra komutları sırala. Döngü aynı komutu tekrar eder: 3×[➡️] üç kez sağa gitmektir.</p>`];
+D.zeka={ad:'Akıl, Zeka ve Algoritma',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map((n,i)=>({n,q:[],ready:i<3}))};
+const isOpen=(k,x)=>k!='zeka'||!!x.ready;
 const TOT=Object.keys(D).reduce((a,k)=>a+D[k].T.filter(x=>isOpen(k,x)).length*10,0);
 const diff=x=>({t:0,c:1,v:1,f:1,o:2,m:3}[x[0]]*100+x[1].length);
 const lvDone=(u,k,t)=>[...Array(10).keys()].filter(l=>u.done[`${k}-t${t}-l${l}`]).length;
 const tOpen=(k,t)=>isOpen(k,D[k].T[t]);
 function beep(ok){if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(ok?[523,659,784]:[300,220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.11)})}catch(e){}}
-function say(t,en){if(db.mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
+function say(t,en){if(db.mute||!window.speechSynthesis)return;const c=String(t).replace(/<[^>]*>/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{2BFF}\u{FE0F}\u200D▢○■□▲●★]/gu,' ').replace(/\s+/g,' ').trim();if(!c)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
 function party(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='fly';e.textContent=mix(['🎈','⭐','🌟','🎉'])[0];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
 function on(sel,fn){app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i))}
 const U=()=>db.users[me];
@@ -785,13 +1058,13 @@ function pwAsk(n){
 const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
 function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=board;$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';save()}}
 function home(){
- app.innerHTML=bar()+`<h2>Merhaba ${me}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.values(D).map(d=>`<button class="mod"><div class="pic">${d.ik}</div>${d.ad}</button>`).join('')}</div>`;
+ app.innerHTML=bar()+`<h2>Merhaba ${me}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
  wire();on('.mod',(b,i)=>path(Object.keys(D)[i]))}
-const CD={mat:CARD,tr:CARDTR,hb:CARDHB,en:CARDEN};
+const CD={mat:CARD,tr:CARDTR,hb:CARDHB,en:CARDEN,zeka:CARDZ};
 function path(k,t){
  const d=D[k],u=U();
  if(t===undefined){let f=-1,last=0;d.T.forEach((x,i)=>{if(tOpen(k,i)){last=i;if(f<0&&lvDone(u,k,i)<10)f=i}});t=f<0?last:f}
- app.innerHTML=bar()+`<h2>${d.ikS||d.ik} ${d.ad}</h2><nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${tOpen(k,i)?'':'disabled'}>${lvDone(u,k,i)==10?'✅ ':''}${x.n}</button>`).join('')}</nav>${CD[k]?`<button id="kc">📘 Konu Kartı</button><div class="card" id="kcard" hidden>${CD[k][t]}</div>`:''}<div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!u.done[`${k}-t${t}-l${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${u.done[`${k}-t${t}-l${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div><p style="font-size:17px">💎 Her seviyede ilk denemede doğru yaptığın soru sayısı kadar elmas kazanırsın. Seviyeyi geçmek için 10 sorudan en az 7'sini ilk denemede doğru yapmalısın.</p>`;
+ app.innerHTML=bar()+`<h2>${d.ikS||d.ik} ${d.ad}</h2><nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${tOpen(k,i)?'':'disabled'}>${lvDone(u,k,i)==10?'✅ ':isOpen(k,x)?'':'🚧 '}${x.n}</button>`).join('')}</nav>${CD[k]?`<button id="kc">${k=='zeka'?'📘 Nasıl Çözülür?':'📘 Konu Kartı'}</button><div class="card" id="kcard" hidden>${CD[k][t]}</div>`:''}<div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!u.done[`${k}-t${t}-l${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${u.done[`${k}-t${t}-l${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div><p style="font-size:17px">💎 Her seviyede ilk denemede doğru yaptığın soru sayısı kadar elmas kazanırsın. Seviyeyi geçmek için 10 sorudan en az 7'sini ilk denemede doğru yapmalısın.</p>`;
  wire();on('.mt',(b,i)=>path(k,i));on('.lv',(b,l)=>start(k,t,l));if($('#kc'))$('#kc').onclick=()=>{$('#kcard').hidden=!$('#kcard').hidden}}
 const stemOf=x=>{if(x[5])return x[5];const s=x[1];if(x[0]=='o')return'siralama';if(x[0]=='m')return'eslestir';if(x[0]=='t')return'dogru-yanlis';if(/ne demek\?|demektir/.test(s))return'ne-demek';if(/doğru yazılmıştır/.test(s))return'imla';if(/^Hangisi/.test(s))return'hangisi';if(/ne yapar|ne yaparız|ne yapmalı/.test(s))return'davranis';if(/kaç hecelidir/.test(s))return'hece';if(/zıt|eş anlam/.test(s))return'anlam';if(/gideriz|nerede/.test(s))return'yer';return'genel-'+x[0]};
 function arrange(items,typeOf,stemOf2,prevT,prevS){
@@ -816,18 +1089,53 @@ function mathSet(t,l,need,carry){
 function start(k,t,l){
  const tk=`${k}-t${t}`,u=U(),ss=new Set(),carry=(u.wrongQueue[tk]||[]).filter(w=>w.sourceLevel==l-1).map(w=>w.qData).filter(x=>{const m=x[5]||qk(x);return ss.has(m)?false:(ss.add(m),true)}),need=TQ-carry.length;let q;
  if(k=='mat')q=mathSet(t,l,need,carry);
+ else if(k=='zeka')q=zekaSet(t,l,need,carry);
  else if(k=='tr'||k=='hb'||k=='en')q=genSet(k,t,l,need,carry,u);
  else{const ck=new Set(carry.map(qk)),P=D[k].T[t].q.filter(x=>!ck.has(qk(x)));
   if(P.filter(x=>!u.seen.includes(qk(x))).length<need){const pk=new Set(P.map(qk));u.seen=u.seen.filter(x=>!pk.has(x))}
   q=pickQ(P,need,new Set(u.seen))}
  const all=spread([...carry,...q]),cs=new Set(carry);
- S={k,t,l,q:all.map((x,i)=>({x,first:true,carry:cs.has(x),id:`${tk}-l${l}-q${String(i+1).padStart(2,'0')}`})),i:0,pts:0,right:0,okKeys:new Set(),wrongs:[],keys:k=='mat'?[]:(q.keys||all.map(qk))};ask()}
+ S={k,t,l,q:all.map((x,i)=>({x,first:true,carry:cs.has(x),id:`${tk}-l${l}-q${String(i+1).padStart(2,'0')}`})),i:0,pts:0,right:0,okKeys:new Set(),wrongs:[],keys:(k=='mat'||k=='zeka')?[]:(q.keys||all.map(qk)),tm:[]};ask()}
+/* ===== zeka etkileşim motorları: cmd, mem, fill ===== */
+const clr=()=>{if(S&&S.tm)S.tm.forEach(clearTimeout);if(S)S.tm=[]};
+const later=(fn,ms)=>{const id=setTimeout(fn,ms);(S.tm=S.tm||[]).push(id);return id};
+function cmdUI(z,cfg){
+ let tok=[],busy=false,pos=cfg.start.slice(),got=[],bad=-1,msg='';
+ z.innerHTML=`<div id="cg"></div><div class="seq" id="cs" aria-live="polite"></div><p id="ci" style="font-size:17px;min-height:24px"></p><nav>${['U','D','L','R'].map(d=>`<button class="ck" data-t="${d}" aria-label="${DN[d]}">${AR[d]}</button>`).join('')}${cfg.loops?['2[','3[',']'].map(t=>`<button class="ck" data-t="${t}">${tokTxt(t)}</button>`).join(''):''}</nav><nav><button id="cu">↺ Geri Al</button><button id="cc">🗑 Temizle</button><button class="ok" id="cr" style="color:#fff">▶️ Çalıştır</button></nav>`;
+ const draw=()=>{$('#cg').innerHTML=gridZ(cfg,{robot:pos,got});$('#cs').innerHTML=tok.length?tok.map((t,i)=>`<span class="chip${i==bad?' bad':''}">${tokTxt(t)}</span>`).join(''):'<span style="opacity:.6">Komutları buraya dizeceksin</span>';$('#ci').textContent=msg||(cfg.max?`Kullanılan blok: ${tok.filter(t=>t!=']').length} / ${cfg.max}`:'')};
+ draw();
+ on('.ck',b=>{if(busy||tok.length>=40)return;tok.push(b.dataset.t);bad=-1;msg='';draw()});
+ $('#cu').onclick=()=>{if(busy)return;tok.pop();bad=-1;msg='';draw()};
+ $('#cc').onclick=()=>{if(busy)return;tok=[];bad=-1;msg='';pos=cfg.start.slice();got=[];draw()};
+ $('#cr').onclick=()=>{if(busy||!tok.length)return;busy=true;bad=-1;msg='';pos=cfg.start.slice();got=[];draw();const sim=simCmd(cfg,tok);
+  sim.steps.forEach((st,i)=>later(()=>{pos=st.p;got=st.got;draw()},320*(i+1)));
+  later(()=>{const why={engel:'Robot engele ya da duvara çarptı! 🧱',hedef:'Robot hedefe ulaşamadı.',yildiz:'Bütün yıldızları toplamadın.',maliyet:'Çok fazla blok kullandın.',blok:'Döngü parantezleri eşleşmiyor.',uzun:'Komut dizisi çok uzun.'};
+   if(!sim.ok)msg=why[sim.why]||'';if(sim.err>=0){bad=sim.err;const c=$('#cg');c.classList.add('shake');later(()=>c.classList.remove('shake'),500)}draw();
+   later(()=>result(sim.ok,cfg.sol),sim.ok?350:1100)},320*(sim.steps.length+1))};
+}
+function memUI(z,it){const x=it.x,secs=x[8]||5,opts=mix(x[3]),good=x[3][0],pic=x[2],qtxt=x[1];let sup=false;const mp=$('#mp'),mt=$('#mt');
+ mt.textContent='👀 Dikkatle bak ve aklında tut!';
+ z.innerHTML=`<div class="bar"><i id="mb" style="width:100%"></i></div>`;
+ const bar=$('#mb');later(()=>{bar.style.transition=`width ${secs}s linear`;bar.style.width='0%'},60);
+ later(()=>{mp.innerHTML='<div class="pic">🙈</div>';mt.textContent=qtxt;
+  z.innerHTML=`<nav><button id="rl">👀 Tekrar Bak</button></nav>${opts.map(o=>`<button class="big op">${o}</button>`).join('')}`;
+  $('#rl').onclick=()=>{if(sup)return;sup=true;$('#rl').disabled=true;mp.innerHTML=pic;later(()=>{mp.innerHTML='<div class="pic">🙈</div>'},2200)};
+  on('.op',(b,i)=>{const ok=opts[i]===good;b.className='big '+(ok?'ok':'no');result(ok,good,ok&&sup)})},secs*1000+120)}
+function fillUI(z,cfg){const N=cfg.rows*cfg.cols,vals=cfg.cells.slice();let sel=-1;
+ z.innerHTML=`<div class="fg" id="fg" style="grid-template-columns:repeat(${cfg.cols},1fr)"></div><nav>${cfg.pal.map(p=>`<button class="fk">${p}</button>`).join('')}<button id="fe" aria-label="Sil">🗑</button></nav><p id="fi" style="font-size:17px;min-height:24px"></p><button class="big" id="fc2">✔️ Kontrol Et</button>`;
+ const draw=(bad=[])=>{$('#fg').innerHTML=vals.map((v,i)=>`<button class="fc${cfg.fixed[i]?' fx':''}${i==sel?' sel':''}${bad.includes(i)?' bad':''}" data-i="${i}">${v??''}</button>`).join('');on('.fc',b=>{const i=+b.dataset.i;if(cfg.fixed[i])return;sel=i;draw()})};
+ draw();
+ on('.fk',(b,i)=>{if(sel<0){$('#fi').textContent='Önce boş bir kareye dokun.';return}vals[sel]=cfg.pal[i];let nx=-1;for(let k=1;k<=N;k++){const j=(sel+k)%N;if(!cfg.fixed[j]&&vals[j]==null){nx=j;break}}sel=nx;$('#fi').textContent='';draw()});
+ $('#fe').onclick=()=>{if(sel>=0){vals[sel]=null;draw()}};
+ $('#fc2').onclick=()=>{if(vals.some((v,i)=>!cfg.fixed[i]&&v==null)){$('#fi').textContent='Önce bütün boş kareleri doldur.';return}const r=checkFill(cfg,vals);if(!r.ok){sel=-1;draw(r.bad)}result(r.ok,cfg.mode=='sym'?'Doğru yerleşim aşağıda gösterildi.':'Doğru çözüm aşağıda gösterildi.')}}
 function ask(){
  if(S.i>=S.q.length)return finish();
+ clr();
  const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
- app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card"><div class="${t=='d'?'pas':'pic'}">${pic}</div><p>${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
- $('#x').onclick=()=>path(S.k,S.t);$('#r').onclick=()=>it.x[6]?say(it.x[6],true):say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
+ app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card">${pic?`<div class="${t=='d'?'pas':'pic'}" id="mp">${pic}</div>`:''}<p id="mt">${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
+ $('#x').onclick=()=>{clr();path(S.k,S.t)};$('#r').onclick=()=>it.x[6]?say(it.x[6],S.k=='en'):say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
  const z=$('#z');
+ if(t=='cmd')cmdUI(z,a);if(t=='mem')memUI(z,it);if(t=='fill')fillUI(z,a);
  if(t=='c'||t=='t'||t=='v'||t=='d'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
   z.innerHTML=opts.map(o=>`<button class="big op">${o}</button>`).join('');
   on('.op',(b,i)=>{const ok=opts[i]===good;b.className='big '+(ok?'ok':'no');result(ok,good)})}
@@ -845,17 +1153,17 @@ function ask(){
   z.innerHTML=`<div class="grid">${ord.map(i=>`<button class="gi">${items[i][0]}</button>`).join('')}</div><nav>${cats.map(c=>`<button class="gc">${c}</button>`).join('')}</nav>`;
   on('.gi',(b,i)=>{if(b.disabled)return;app.querySelectorAll('.gi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i});
   on('.gc',(b,c)=>{if(sel<0)return;const gi=app.querySelectorAll('.gi')[sel],it2=items[ord[sel]];if(it2[1]==c){gi.disabled=true;gi.className='gi ok';gi.textContent=`${it2[0]} → ${cats[c]}`;sel=-1;if(++n==items.length)result(!miss,items.map(x=>`${x[0]} → ${cats[x[1]]}`).join(', '))}else{miss=true;beep(false)}})}}
-function result(ok,good){
+function result(ok,good,half){
  const it=S.q[S.i],key=qk(it.x);
  app.querySelectorAll('#z button').forEach(b=>b.disabled=true);
  beep(ok);
- if(ok){party();S.pts+=it.first?10:5;if(it.first){S.right++;S.okKeys.add(key)}}
+ if(ok){party();S.pts+=it.first?(half?5:10):5;if(it.first){S.right+=half?.5:1;S.okKeys.add(key)}}
  else{S.q.push({x:it.x,first:false,again:true});if(it.first)S.wrongs.push(it.x)}
  const h=it.x[4];
- $('#f').innerHTML=`<div class="card"><h2>${ok?mix(['Harikasın! 🎉','Süpersin! 🚀','Yıldız gibi parladın! 🌟'])[0]:'Az kaldı, bir daha deneyelim! 💪'}</h2>${ok?'':`<p>Doğrusu: <b>${good}</b></p>${h?`<p>💡 ${h}</p>`:''}`}<button class="big" id="n">Devam</button></div>`;
+ $('#f').innerHTML=`<div class="card"><h2>${ok?(half?'Destekle doğru bildin! 👀':mix(['Harikasın! 🎉','Süpersin! 🚀','Yıldız gibi parladın! 🌟'])[0]):'Az kaldı, bir daha deneyelim! 💪'}</h2>${ok?'':`<p>Doğrusu: <b>${good}</b></p>${h?`<p>💡 ${h}</p>`:''}${it.x[7]?`<div class="pic">${it.x[7]}</div>`:''}`}<button class="big" id="n">Devam</button></div>`;
  $('#n').onclick=()=>{S.i++;ask()};$('#n').scrollIntoView({block:'nearest'})}
 function finish(){
- const u=U(),tk=`${S.k}-t${S.t}`,key=`${tk}-l${S.l}`,pass=S.right>=7,gain=S.right;
+ const u=U(),tk=`${S.k}-t${S.t}`,key=`${tk}-l${S.l}`,pass=S.right>=7,gain=Math.floor(S.right);
  u.gem+=gain;u.gb[key]=Math.max(u.gb[key]||0,S.right);
  u.best[key]=Math.max(u.best[key]||0,S.pts);
  if(pass)u.done[key]=Math.max(u.done[key]||0,S.right==TQ?2:1);
@@ -864,7 +1172,7 @@ function finish(){
  u.seen=[...u.seen.filter(x=>!S.keys.includes(x)),...S.keys].slice(-600);
  save();
  if(pass)party();
- app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${S.right}/${TQ} doğru</p><p>+${gain} 💎 (ilk denemedeki doğru sayısı kadar elmas)</p>${pass?'':'<p>Geçmek için en az 7 doğru gerekir.</p>'}${pass&&lvDone(u,S.k,S.t)==10?'<p>🎉 Bu temayı bitirdin! İstediğin başka bir temayı seçebilirsin.</p>':''}<button class="big" id="ok">Devam</button>`;
+ app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${String(S.right).replace('.',',')}/${TQ} doğru</p><p>+${gain} 💎 (ilk denemedeki doğru sayısı kadar elmas)</p>${pass?'':'<p>Geçmek için en az 7 doğru gerekir.</p>'}${pass&&lvDone(u,S.k,S.t)==10?'<p>🎉 Bu temayı bitirdin! İstediğin başka bir temayı seçebilirsin.</p>':''}<button class="big" id="ok">Devam</button>`;
  $('#ok').onclick=()=>path(S.k,S.t)}
 function profile(){
  const u=U(),inp='style="width:100%"';
