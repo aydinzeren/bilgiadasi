@@ -24,6 +24,11 @@ button:disabled{opacity:.45}
 .zk{background:linear-gradient(135deg,#7b61ff,#2d8fdd);color:#fff;border-color:#4b3fcf;grid-column:1/-1;box-shadow:0 4px 0 #4b3fcf}.zk .pic{font-size:52px}.zk small{font-size:15px;font-weight:400}
 .bar{height:10px;border-radius:6px;background:#8883;margin:10px 0}.bar i{display:block;height:100%;background:#2d8fdd;border-radius:6px}
 .seq{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:var(--card);border-radius:14px;padding:8px;margin:8px 0}.chip{background:var(--sun);color:#173a5e;border-radius:10px;padding:6px 10px;font-size:22px}.chip.bad{background:var(--no);color:#fff}
+button.wchip{min-height:48px;background:var(--main);color:#fff;border:2px solid var(--main);border-radius:14px;padding:6px 14px;font-size:20px;box-shadow:0 3px 0 #065a66;cursor:pointer;margin:2px}
+button.wchip:disabled{opacity:.5;cursor:default}
+.o-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}
+.o-actions button{min-height:48px;min-width:130px;font-size:18px;padding:8px 18px;background:var(--card);color:var(--ink);border:3px solid var(--main);border-radius:16px;box-shadow:0 3px 0 var(--main)}
+.o-actions button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .fg{display:grid;gap:6px;max-width:300px;margin:10px auto}.fc{min-height:56px;font-size:26px;padding:0}.fc.fx{background:#9be7ff55;font-weight:700}.fc.sel{outline:4px solid var(--sun)}.fc.bad{background:var(--no);color:#fff}.fk,.ck{min-width:56px;font-size:24px}
 .shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.shake{animation:none}}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -1258,8 +1263,39 @@ function ask(){
   z.innerHTML=`<div class="card"><b id="fv" style="font-size:36px">▢</b></div><div class="grid3">${K.map(x=>`<button class="k">${x}</button>`).join('')}</div>`;
   on('.k',(b,i)=>{const x=K[i];if(x=='✔'){if(v)result(v===String(a),String(a));return}if(x=='⌫')v=v.slice(0,-1);else if(v.length<3)v+=x;$('#fv').textContent=v||'▢'})}
  if(t=='o'){let w=mix(a),got=[];if(w.join()==a.join())w.reverse();
-  z.innerHTML=`<div class="card" id="line">…</div><nav>${w.map(x=>`<button class="w">${x}</button>`).join('')}</nav>`;
-  on('.w',(b,i)=>{got.push(w[i]);b.disabled=true;$('#line').textContent=got.join(' ');if(got.length==a.length)result(got.join()==a.join(),a.join(' '))})}
+  z.innerHTML=`<div class="card seq" id="line" aria-live="polite" style="border:3px dashed var(--main)"><span style="opacity:.6">…</span></div><div class="o-actions"><button type="button" id="ou" disabled>↩ Geri Al</button><button type="button" id="oc" disabled>↺ Temizle</button></div><nav id="opool">${w.map((x,i)=>`<button type="button" class="w" data-i="${i}">${x}</button>`).join('')}</nav>`;
+  const wBtns=[...z.querySelectorAll('.w')],lineEl=$('#line'),undoBtn=$('#ou'),clrBtn=$('#oc');
+  const drawO=()=>{
+   const has=got.length>0;
+   undoBtn.disabled=!has;
+   clrBtn.disabled=!has;
+   if(!has){lineEl.innerHTML='<span style="opacity:.6">…</span>';return}
+   lineEl.innerHTML=got.map((g,pos)=>`<button type="button" class="wchip" data-pos="${pos}" title="Çıkarmak için dokun">${g.text}</button>`).join('');
+   lineEl.querySelectorAll('.wchip').forEach(ch=>ch.onclick=()=>{
+    const pos=+ch.dataset.pos,rm=got.splice(pos,1)[0];
+    if(wBtns[rm.idx])wBtns[rm.idx].disabled=false;
+    drawO()
+   })
+  };
+  wBtns.forEach((b,i)=>b.onclick=()=>{
+   if(b.disabled)return;
+   got.push({text:w[i],idx:i});
+   b.disabled=true;
+   drawO();
+   if(got.length==a.length)result(got.map(g=>g.text).join()==a.join(),a.join(' '))
+  });
+  undoBtn.onclick=()=>{
+   if(!got.length)return;
+   const rm=got.pop();
+   if(wBtns[rm.idx])wBtns[rm.idx].disabled=false;
+   drawO()
+  };
+  clrBtn.onclick=()=>{
+   if(!got.length)return;
+   got=[];
+   wBtns.forEach(b=>b.disabled=false);
+   drawO()
+  }}
  if(t=='m'){const L=mix(a),Rr=mix(a);let pick,n=0,miss=false;
   z.innerHTML=`<div class="grid">${L.map((p,i)=>`<button class="l">${p[0]}</button><button class="r">${Rr[i][1]}</button>`).join('')}</div>`;
   on('.l',(b,i)=>{app.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick={b,p:L[i]}});
