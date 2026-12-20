@@ -1022,11 +1022,126 @@ function zekaSet(t,l,need,carry){
  let best=null,bv=1e9;for(let n=0;n<200;n++){const tr=mix(pool).slice(0,need),v=bad([...carry.map(x=>x[0]),...tr.map(x=>x.t)]);if(v<bv){bv=v;best=tr}if(!v)break}
  const lc=carry.length?carry[carry.length-1]:null;ch=arrange(best,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
  const out=[];ch.forEach((x,i)=>{let q=x.f(l+(carry.length+i)/TQ,l);for(let n=0;n<6&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(l+(carry.length+i)/TQ,l);q[4]=x.h;q[5]=x.s;out.push(q)});return out}
+/* ---------- TEMA 3: ŞİFRELEME VE MANTIK ---------- */
+const TR_ALF='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+const svgScaleZ=(L,R_)=>{const lb=L.length>R_.length?'left':L.length<R_.length?'right':'eq';
+ const tilt=lb=='left'?8:lb=='right'?-8:0;
+ const drawSide=(items,cx,cy)=>items.map((it,i)=>{const ox=cx+(i-(items.length-1)/2)*24;return`<text x="${ox}" y="${cy}" font-size="20" text-anchor="middle">${it}</text>`}).join('');
+ let g=`<line x1="140" y1="30" x2="140" y2="92" stroke="currentColor" stroke-width="4"/><rect x="115" y="92" width="50" height="8" rx="3" fill="currentColor"/>`;
+ g+=`<g transform="rotate(${tilt},140,36)"><line x1="36" y1="36" x2="244" y2="36" stroke="currentColor" stroke-width="4"/>`;
+ g+=`<line x1="56" y1="36" x2="56" y2="62" stroke="currentColor" stroke-width="2"/><path d="M22,62 Q56,74 90,62" fill="none" stroke="currentColor" stroke-width="3"/>`;
+ g+=`<line x1="224" y1="36" x2="224" y2="62" stroke="currentColor" stroke-width="2"/><path d="M190,62 Q224,74 258,62" fill="none" stroke="currentColor" stroke-width="3"/>`;
+ g+=drawSide(L,56,56)+drawSide(R_,224,56)+`</g>`;
+ return zs(280,104,g,'İki kefeli terazi')};
+const svgPixelZ=(g2)=>{const n=g2.length,u=26;let s='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)s+=`<rect x="${c*u+4}" y="${r*u+4}" width="${u-2}" height="${u-2}" rx="3" fill="${g2[r][c]?'#173a5e':'#fff'}" stroke="currentColor" stroke-width="1.5"/>`;return zs(n*u+8,n*u+8,s,'Piksel desen')};
+const codeMap=(syms,nums)=>syms.map((s,i)=>`<span style="display:inline-block;margin:4px 8px;padding:4px 10px;border:2px solid currentColor;border-radius:10px;font-size:20px">${s} = <b>${nums[i]}</b></span>`).join('');
+function sifreRakamQ(e){const syms=mix(['▲','●','■','★','◆','♥']).slice(0,e<4?3:4),nums=mix([1,2,3,4,5,6,7,8,9]).slice(0,syms.length);
+ const word=[...Array(e<4?3:4)].map(()=>R(0,syms.length-1)),code=word.map(i=>syms[i]).join(' '),ans=word.map(i=>nums[i]).join('');
+ const pic=`<div>${codeMap(syms,nums)}</div><div class="pic" style="font-size:34px;margin-top:8px">${code}</div>`;
+ return ZT(F('Yukarıdaki tabloya göre bu sembollerin rakam karşılığı kaçtır?',pic,+ans),'Tabloya göre sembollerin rakam karşılığını sırayla yaz.',null)}
+function teraziKarsilastirQ(e){const items=mix(['🍎','🍐','🍊','🍋','🍌','🍇']).slice(0,2),wA=R(2,9);let wB=R(2,9);if(wA==wB)wB=wA+1;
+ const heavy=wA>wB?items[0]:items[1],light=wA>wB?items[1]:items[0],askHeavy=R(0,1)==1;
+ const tilt=wA>wB?10:-10;
+ const pic=zs(280,104,`<line x1="140" y1="30" x2="140" y2="92" stroke="currentColor" stroke-width="4"/><rect x="115" y="92" width="50" height="8" rx="3" fill="currentColor"/><g transform="rotate(${tilt},140,36)"><line x1="36" y1="36" x2="244" y2="36" stroke="currentColor" stroke-width="4"/><text x="56" y="30" font-size="28" text-anchor="middle">${items[0]}</text><text x="224" y="30" font-size="28" text-anchor="middle">${items[1]}</text></g>`,'Terazi');
+ const ans=askHeavy?heavy:light;return ZT(C(`Teraziye göre hangisi daha ${askHeavy?'ağırdır':'hafiftir'}?`,pic,ans,[ans==heavy?light:heavy,'İkisi eşittir']),`Teraziye göre hangisi daha ${askHeavy?'ağırdır':'hafiftir'}?`,null)}
+function denklem2Q(e){const a=R(2,u_(e,6,12)),b=R(1,u_(e,5,10)),s=mix(['🍎','🍌','🍓','🍒','⭐','🎈']).slice(0,2);
+ const pic=`<div style="font-size:28px;line-height:1.8">${s[0]} + ${s[0]} = <b>${a*2}</b><br>${s[0]} + ${s[1]} = <b>${a+b}</b><br>${s[1]} = <b>?</b></div>`;
+ return ZT(F('İkinci sembolün değeri kaçtır?',pic,b),'İlk satırdan birinci şeklin değerini bul, sonra ikinci satırda çıkar.',null)}
+function teraziSiralaQ(e){const objs=mix(['🍎','🍊','🍋','🍇']).slice(0,3),ord=mix([0,1,2]);
+ const pic=`<div style="font-size:24px">${objs[ord[0]]} &gt; ${objs[ord[1]]}<br>${objs[ord[1]]} &gt; ${objs[ord[2]]}</div>`;
+ return ZT(O('Meyveleri en hafiften en ağıra doğru sırala.',pic,[objs[ord[2]],objs[ord[1]],objs[ord[0]]]),'Meyveleri en hafiften en ağıra doğru sırala.',null)}
+function pikselQ(e){const g2=[...Array(4)].map(()=>[...Array(4)].map(()=>R(0,1)));
+ const code=g2.map(r=>r.join('')).join(' / '),ops=[g2];
+ for(let k=0;k<3;k++){const c=g2.map(r=>[...r]);c[R(0,3)][R(0,3)]^=1;if(!ops.some(o=>JSON.stringify(o)==JSON.stringify(c)))ops.push(c)}
+ while(ops.length<4){const c=g2.map(r=>[...r]);c[R(0,3)][R(0,3)]^=1;c[R(0,3)][R(0,3)]^=1;ops.push(c)}
+ const ix=mix([0,1,2,3]),ans=ZL[ix.indexOf(0)];
+ const row=ix.map((i,k)=>`<div style="display:inline-block;margin:4px;text-align:center">${svgPixelZ(ops[i]).replace('max-width:290px','max-width:62px')}<br><b>${ZL[k]}</b></div>`).join('');
+ return ZT(V(`<b>1</b> = siyah, <b>0</b> = beyaz kare.<br>Kod: <b>${code}</b><br>Bu koda uyan desen hangisidir?`,row,ans,[...ZL].filter(x=>x!=ans)),'Satır satır 1 olan kareleri siyah, 0 olan kareleri beyaz olarak eşleştir.',svgPixelZ(g2))}
+function sezarQ(e){const shift=e<8?1:2,words=['ELMA','OKUL','MASA','KEDI','TOP','KAR','YOL','SUT','GUL','ARI'],w=one(words);
+ const enc=s=>[...s].map(ch=>{const i=TR_ALF.indexOf(ch);return i<0?ch:TR_ALF[(i+shift)%TR_ALF.length]}).join('');
+ const c=enc(w),wrong1=enc(one(words.filter(x=>x!=w))),wrong2=[...w].reverse().join('');
+ const pic=`<div style="font-size:26px">Şifreli: <b>${c}</b></div><div style="font-size:15px;opacity:.8">Kural: Her harf Türk alfabesinde +${shift} harf kaydırıldı.</div>`;
+ return ZT(C(`Şifreli sözcüğün gerçeği hangisidir?`,pic,w,[wrong1,wrong2].filter(x=>x!=w)),`Her harfi Türk alfabesinde ${shift} harf geri alarak şifreyi çöz.`,null)}
+function teraziEsitleQ(e){const tri=R(2,3),sq=R(2,3),ans=tri*sq;
+ const pic=`<div style="font-size:24px;line-height:1.8">1 ▲ = ${sq} ●<br>${tri} ▲ = <b>?</b> ●</div>`;
+ return ZT(F(`Dengede olması için kaç tane ● gerekir?`,pic,ans),`Bir üçgen ${sq} daire ediyorsa ${tri} üçgen ${ans} daire eder.`,null)}
+function mantikBilmeceQ(e){const bank=[
+ ['Ali, Can’dan uzun; Can ise Ece’den uzundur. En uzun kimdir?',['Ali','Can','Ece']],
+ ['Kırmızı kutu mavi kutudan önce, yeşil kutu kırmızı kutudan önce gelir. En öndeki kutu hangisidir?',['Yeşil','Kırmızı','Mavi']],
+ ['Elif 2. sıradadır. Mert Elif’in hemen önündedir. Mert kaçıncı sıradadır?',['1. sıra','3. sıra','4. sıra']],
+ ['Bir torbada yalnızca elma ve muz vardır. Çektiğim meyve muz değildir. Ne çektim?',['Elma','Armut','Portakal']]];
+ const p=one(bank);return ZT(C(p[0],'🧩',p[1][0],[p[1][1],p[1][2]]),p[0],null)}
+ZQ[3]=[
+{s:'sifre-rakam',t:'f',a:0,b:9,h:'Tablodaki her sembolün karşısındaki rakamı sırayla yaz.',f:sifreRakamQ},
+{s:'terazi-cmp',t:'c',a:0,b:9,h:'Aşağı inen kefe daha ağırdır.',f:teraziKarsilastirQ},
+{s:'denklem2',t:'f',a:3,b:9,h:'Önce aynı iki sembolün toplamından birini bul.',f:denklem2Q},
+{s:'terazi-sirala',t:'o',a:3,b:9,h:'Büyük olan işareti ağır olanı gösterir.',f:teraziSiralaQ},
+{s:'piksel',t:'v',a:3,b:9,h:'Her satırdaki 1 siyah kare, 0 beyaz karedir.',f:pikselQ},
+{s:'sezar',t:'c',a:7,b:9,h:'Türk alfabesinde harfleri kural kadar geri kaydır.',f:sezarQ},
+{s:'terazi-esit',t:'f',a:7,b:9,h:'Önce bir üçgenin kaç daire ettiğine bak, sonra çarp.',f:teraziEsitleQ},
+{s:'mantik',t:'c',a:0,b:9,h:'İpuçlarını sırayla okuyup eleme yap.',f:mantikBilmeceQ}];
+
+/* ---------- TEMA 4: MİNİ SUDOKU VE SIRALAMA ---------- */
+const BASE_SUD=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
+function mkSudoku(e,l,symMode){let g=BASE_SUD.map(r=>[...r]);
+ if(R(0,1))[g[0],g[1]]=[g[1],g[0]];if(R(0,1))[g[2],g[3]]=[g[3],g[2]];
+ if(R(0,1))g=g.map(r=>[r[1],r[0],r[3],r[2]]);
+ if(R(0,1))g=g.map(r=>[r[2],r[3],r[0],r[1]]);
+ const pal=symMode?mix(['🔴','🔵','🟢','🟡']).slice(0,4):['1','2','3','4'];
+ const sol=g.flat().map(v=>symMode?pal[v-1]:String(v));
+ const holes=l<3?R(2,3):l<7?R(4,6):R(7,8);
+ const idx=mix([...Array(16).keys()]).slice(0,holes);
+ const fixed=Array(16).fill(true),cells_=sol.slice();idx.forEach(i=>{fixed[i]=false;cells_[i]=null});
+ return{mode:'sud',rows:4,cols:4,cells:cells_,fixed,sol,pal}}
+function sudokuQ(e,l){const sym=l<3,cfg=mkSudoku(e,l,sym);
+ const txt=`Her satırda, her sütunda ve her 2×2 blokta ${sym?'her renkten':'1’den 4’e her sayıdan'} birer tane olmalı.`;
+ const x=['fill',txt,'',cfg];x[6]=txt;x[7]=fillSvg(cfg,cfg.sol);return x}
+function sira3Q(e){const ns=mix(['Ali','Ece','Can','Ada']).slice(0,3);
+ const pic=`<p>${ns[0]}, ${ns[1]}’nin <b>sağındadır</b>.<br>${ns[2]}, ${ns[1]}’nin <b>solundadır</b>.</p>`;
+ return ZT(O('Soldan sağa doğru sırala.','🧍🧍🧍',[ns[2],ns[1],ns[0]]),'İpuçlarına göre soldan sağa doğru sırala.',null)}
+function sira4Q(e){const ns=mix(['Ece','Can','Ada','Mert']).slice(0,4);
+ const pic=`<p>${ns[0]} en baştadır.<br>${ns[2]}, ${ns[1]}’den hemen sonradır.<br>${ns[3]} en sondadır.</p>`;
+ return ZT(O('Baştan sona doğru sırala.','🏁',ns),'İpuçlarına göre baştan sona sırala.',null)}
+function elemeQ(e){const kis=mix(['Ali','Ece','Can']).slice(0,3),mey=mix(['Elma','Muz','Çilek']).slice(0,3);
+ const pic=`<p>${kis[0]} <b>${mey[1]}</b> sevmez.<br>${kis[1]} en çok <b>${mey[2]}</b> sever.<br>${kis[0]} <b>${mey[2]}</b> de sevmez.</p>`;
+ return ZT(C(`${kis[0]} hangi meyveyi seçmiştir?`,pic,mey[0],[mey[1],mey[2]]),'Verilen ipuçlarıyla diğer seçenekleri ele.',null)}
+ZQ[4]=[
+{s:'sudoku',t:'fill',a:0,b:9,h:'Aynı satır, sütun ve 2×2 kutuda aynı değer tekrar etmez.',f:sudokuQ},
+{s:'sira3',t:'o',a:0,b:5,h:'Ortadaki kişiyi bul, sonra sağı ve solu yerleştir.',f:sira3Q},
+{s:'sira4',t:'o',a:3,b:9,h:'Önce en baştakini ve en sondakini yerleştir.',f:sira4Q},
+{s:'eleme',t:'c',a:6,b:9,h:'Olmayanları elersen geriye tek doğru cevap kalır.',f:elemeQ}];
+
+/* ---------- TEMA 5: GÖRSEL HAFIZA VE DİKKAT ---------- */
+const memSecs=l=>l<3?5:l<7?4:3;
+const memGridSvg=(n,items)=>{const u=46;let g='';for(let r=0;r<n;r++)for(let c=0;c<n;c++){const it=items.find(x=>x.r==r&&x.c==c);g+=`<rect x="${c*u+2}" y="${r*u+2}" width="${u-2}" height="${u-2}" rx="6" fill="none" stroke="currentColor"/>`;if(it)g+=`<text x="${c*u+u/2+1}" y="${r*u+u/2+9}" font-size="24" text-anchor="middle">${it.s}</text>`}return zs(n*u+4,n*u+4,g,'Hafıza ızgarası')};
+function memVarMiQ(e,l){const n=l<3?3:4,cnt=l<3?3:5,syms=mix(['🍎','⭐','🎈','🐟','🚀','🌸','🐸','🎲']);
+ const pos=mix(cells(n)).slice(0,cnt),items=pos.map(([c,r],i)=>({r,c,s:syms[i]})),good=syms[0],wr=[syms[cnt],syms[cnt+1]];
+ const x=['mem','Az önceki tabloda aşağıdaki şekillerden hangisi VARDI?',memGridSvg(n,items),[good,...wr]];x[6]='Tabloya dikkatle bak ve şekilleri aklında tut.';x[8]=memSecs(l);return x}
+function memDiziQ(e,l){const len=l<7?4:5,dirs=mix(['⬆️','⬇️','⬅️','➡️']),seq=[...Array(len)].map(()=>one(dirs));
+ const ans=seq.join(' '),w1=seq.map((v,i)=>i==0?one(dirs.filter(d=>d!=v)):v).join(' '),w2=seq.slice().reverse().join(' ');
+ const x=['mem','Az önceki ok dizisinin doğru sırası hangisidir?',`<div class="pic" style="font-size:38px">${ans}</div>`,[ans,w1==ans?dirs.slice(0,len).join(' '):w1,w2==ans?dirs.slice().reverse().slice(0,len).join(' '):w2]];x[6]='Ok dizisini sırayla aklında tut.';x[8]=memSecs(l);return x}
+function memSayiQ(e,l){const len=l<8?4:5,seq=[...Array(len)].map(()=>R(1,9)),ans=seq.join(' - '),w1=seq.map((v,i)=>i==len-1?(v%9)+1:v).join(' - '),w2=seq.slice().reverse().join(' - ');
+ const x=['mem','Az önceki sayı dizisi hangisidir?',`<div class="pic" style="font-size:38px">${ans}</div>`,[ans,w1,w2==ans?seq.map(v=>(v+1)%10).join(' - '):w2]];x[6]='Sayıları sırayla aklında tut.';x[8]=memSecs(l);return x}
+function dikkatFarkQ(e,l){const base=mix(['▲','●','■','◆','★','♥','♣','♠']).slice(0,1)[0];const oth=mix(['△','○','□','◇','☆','♡','♧','♤']).find(x=>x!=base)||'○';
+ const n=l<6?3:4,pos=R(0,n*n-1);let rows='';for(let r=0;r<n;r++){let row='';for(let c=0;c<n;c++)row+=`<span style="display:inline-block;width:34px;font-size:28px">${r*n+c==pos?oth:base}</span>`;rows+=`<div>${row}</div>`}
+ const cor=`${Math.floor(pos/n)+1}. satır, ${(pos%n)+1}. sütun`;
+ const wr=[`${Math.floor(((pos+3)%(n*n))/n)+1}. satır, ${((pos+3)%n)+1}. sütun`,`${Math.floor(((pos+7)%(n*n))/n)+1}. satır, ${((pos+7)%n)+1}. sütun`].filter(x=>x!=cor);
+ return ZT(C('Farklı şekil hangi satır ve sütundadır?',rows,cor,wr),'Tablodaki farklı şeklin satır ve sütununu bul.',null)}
+ZQ[5]=[
+{s:'mem-var',t:'mem',a:0,b:9,h:'Şekilleri bir hikâye gibi bağlayarak aklında tut.',f:memVarMiQ},
+{s:'mem-dizi',t:'mem',a:3,b:9,h:'Okları yüksek sesle veya içinden sırayla tekrarla.',f:memDiziQ},
+{s:'mem-sayi',t:'mem',a:6,b:9,h:'Sayıları ikişerli gruplayarak hatırlamak kolaylaşır.',f:memSayiQ},
+{s:'dikkat-fark',t:'c',a:0,b:9,h:'Satırları soldan sağa dikkatle tara.',f:dikkatFarkQ}];
+
+/* ---------- 6 TEMA REHBERİ (CARDZ) VE D.zeka AKTİF ---------- */
 const CARDZ=[
  `<h3>Matris ve örüntü</h3>${mat2Svg([SP({sh:0,fl:0}),SP({sh:1,fl:0}),SP({sh:0,fl:1}),null])}<p>Önce her satırda ne değiştiğine bak: şekil mi, dolgu mu, adet mi? Aynı kuralı eksik kareye uygula. Örnek: Soldan sağa daire kareye dönüşüyorsa alttaki satırda da daire kareye dönüşür.</p>`,
  `<h3>Uzamsal düşünme</h3>${cubeSvg([[2,1],[1,0]],{lab:1,mw:200})}<p>Küpleri katman katman say: bu yapıda 2 + 1 + 1 = 4 küp vardır. Önde duran küpler arkadakileri gizleyebilir, altta duranları da saymayı unutma.</p>`,
- `<h3>Robot ve algoritma</h3>${gridZ({n:3,start:[0,0],goal:[2,2],walls:[[1,1]],stars:[]},{path:[[0,0],[0,1],[0,2],[1,2],[2,2]]})}<p>Her ok robotu bir kare ilerletir. Önce yolu parmağınla takip et, sonra komutları sırala. Döngü aynı komutu tekrar eder: 3×[➡️] üç kez sağa gitmektir.</p>`];
-D.zeka={ad:'Akıl, Zeka ve Algoritma',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map((n,i)=>({n,q:[],ready:i<3}))};
+ `<h3>Robot ve algoritma</h3>${gridZ({n:3,start:[0,0],goal:[2,2],walls:[[1,1]],stars:[]},{path:[[0,0],[0,1],[0,2],[1,2],[2,2]]})}<p>Her ok robotu bir kare ilerletir. Önce yolu parmağınla takip et, sonra komutları sırala. Döngü aynı komutu tekrar eder: 3×[➡️] üç kez sağa gitmektir.</p>`,
+ `<h3>Şifreleme ve mantık</h3>${codeMap(['▲','●'],[3,5])}<p>Önce verilen tablodan veya teraziden ipuçlarını bul. Şifrelerde her sembolün yerine rakamını yaz. Sezar şifresinde harfleri kural kadar geri kaydır.</p>`,
+ `<h3>Mini Sudoku ve sıralama</h3>${fillSvg({rows:4,cols:4,fixed:Array(16).fill(false)},[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1])}<p>4×4 Sudoku’da her satır, her sütun ve her 2×2 kutuda her sayı/renk yalnızca bir kez bulunur. Boş kareye dokunup alttan seçim yap.</p>`,
+ `<h3>Görsel hafıza ve dikkat</h3>${memGridSvg(3,[{r:0,c:0,s:'⭐'},{r:1,c:2,s:'🍎'},{r:2,c:1,s:'🎈'}])}<p>Süre dolmadan şekilleri yerleriyle birlikte aklında tut. Dilersen <b>👀 Tekrar Bak</b> tuşuyla yeniden bakabilirsin (bu durumda yarım puan alırsın).</p>`];
+D.zeka={ad:'Akıl, Zeka ve Algoritma',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map(n=>({n,q:[],ready:true}))};
 const isOpen=(k,x)=>k!='zeka'||!!x.ready;
 const TOT=Object.keys(D).reduce((a,k)=>a+D[k].T.filter(x=>isOpen(k,x)).length*10,0);
 const diff=x=>({t:0,c:1,v:1,f:1,o:2,m:3}[x[0]]*100+x[1].length);
