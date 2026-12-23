@@ -156,6 +156,7 @@ for(const k in EK)D[k].q.push(...EK[k].split('\n').map(s=>{const p=s.split('|');
 const R=(a,b)=>a+Math.random()*(b-a+1)|0,one=a=>a[R(0,a.length-1)],TQ=10,qk=x=>{const s=x[1]+x[2]+JSON.stringify(x[3]);let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length};
 function ensureU(u){
  u.av=u.av||'🐱';u.gem=u.gem||0;u.best=u.best||{};u.done=u.done||{};u.wrong=u.wrong||[];u.wrongQueue=u.wrongQueue||{};u.seen=u.seen||[];u.own=u.own||[];u.gb=u.gb||{};u.createdAt=u.createdAt||'';
+ u.fc=window.FC?window.FC.ensure(u.fc):(u.fc&&typeof u.fc=='object'?u.fc:{learned:{},wrong:{},stats:{ok:0,no:0,pts:0},units:{},accent:'en-US'});
  if(!u.pass)u.pass='123';
  for(const m of ['done','best','gb'])for(const k in u[m]){const x=/^(\w+)-(\d+)_(\d+)$/.exec(k);if(x){u[m][`${x[1]}-t${x[2]}-l${x[3]}`]=u[m][k];delete u[m][k]}}
  if(u.mv!==2){const MP={0:0,6:1,1:2,2:2,3:2,4:2,5:2};
@@ -1184,8 +1185,9 @@ const CD={mat:CARD,tr:CARDTR,hb:CARDHB,en:CARDEN,zeka:CARDZ};
 function path(k,t){
  const d=D[k],u=U();
  if(t===undefined){let f=-1,last=0;d.T.forEach((x,i)=>{if(tOpen(k,i)){last=i;if(f<0&&lvDone(u,k,i)<10)f=i}});t=f<0?last:f}
- app.innerHTML=bar()+`<h2>${d.ikS||d.ik} ${d.ad}</h2><nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${tOpen(k,i)?'':'disabled'}>${lvDone(u,k,i)==10?'✅ ':isOpen(k,x)?'':'🚧 '}${x.n}</button>`).join('')}</nav>${CD[k]?`<button id="kc">${k=='zeka'?'📘 Nasıl Çözülür?':'📘 Konu Kartı'}</button><div class="card" id="kcard" hidden>${CD[k][t]}</div>`:''}<div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!u.done[`${k}-t${t}-l${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${u.done[`${k}-t${t}-l${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div><p style="font-size:17px">💎 Her seviyede ilk denemede doğru yaptığın soru sayısı kadar elmas kazanırsın. Seviyeyi geçmek için 10 sorudan en az 7'sini ilk denemede doğru yapmalısın.</p>`;
- wire();on('.mt',(b,i)=>path(k,i));on('.lv',(b,l)=>start(k,t,l));if($('#kc'))$('#kc').onclick=()=>{$('#kcard').hidden=!$('#kcard').hidden}}
+ const fcP=k=='en'&&window.FC?window.FC.progress(u):null;
+ app.innerHTML=bar()+`<h2>${d.ikS||d.ik} ${d.ad}</h2>${fcP?`<button class="big" id="fc-open" style="margin:6px 0 12px;background:linear-gradient(135deg,#0a7d8c,#2bb5c0)">🃏 Kelime Kartları · ${fcP.learned}/${fcP.total} (%${fcP.pct}) · ⭐ ${fcP.stars}</button>`:''}<nav>${d.T.map((x,i)=>`<button class="mt ${i==t?'sel':''}" ${tOpen(k,i)?'':'disabled'}>${lvDone(u,k,i)==10?'✅ ':isOpen(k,x)?'':'🚧 '}${x.n}</button>`).join('')}</nav>${CD[k]?`<button id="kc">${k=='zeka'?'📘 Nasıl Çözülür?':'📘 Konu Kartı'}</button><div class="card" id="kcard" hidden>${CD[k][t]}</div>`:''}<div class="g5">${[...Array(10)].map((_,l)=>{const lock=l&&!u.done[`${k}-t${t}-l${l-1}`];return`<button class="lv" ${lock?'disabled':''}>${u.done[`${k}-t${t}-l${l}`]?'✅':lock?'🔒':l+1}</button>`}).join('')}</div><p style="font-size:17px">💎 Her seviyede ilk denemede doğru yaptığın soru sayısı kadar elmas kazanırsın. Seviyeyi geçmek için 10 sorudan en az 7'sini ilk denemede doğru yapmalısın.</p>`;
+ wire();on('.mt',(b,i)=>path(k,i));on('.lv',(b,l)=>start(k,t,l));if($('#kc'))$('#kc').onclick=()=>{$('#kcard').hidden=!$('#kcard').hidden};if($('#fc-open'))$('#fc-open').onclick=()=>window.FC.open()}
 const stemOf=x=>{if(x[5])return x[5];const s=x[1];if(x[0]=='o')return'siralama';if(x[0]=='m')return'eslestir';if(x[0]=='t')return'dogru-yanlis';if(/ne demek\?|demektir/.test(s))return'ne-demek';if(/doğru yazılmıştır/.test(s))return'imla';if(/^Hangisi/.test(s))return'hangisi';if(/ne yapar|ne yaparız|ne yapmalı/.test(s))return'davranis';if(/kaç hecelidir/.test(s))return'hece';if(/zıt|eş anlam/.test(s))return'anlam';if(/gideriz|nerede/.test(s))return'yer';return'genel-'+x[0]};
 function arrange(items,typeOf,stemOf2,prevT,prevS){
  let best=null,nodes=0;
@@ -1345,7 +1347,7 @@ function teacher(){
  $('#in').onclick=async()=>{let ok=false;try{ok=await sha($('#pw').value)==PH}catch(e){}if(!ok)return $('#msg').textContent='Şifre yanlış.';await pull();panel()}}
 function panel(msg=''){
  const us=Object.entries(db.users),two=(b,fn,t0)=>{if(b.dataset.s!='1'){b.dataset.s='1';return b.textContent='Emin misin? Tekrar dokun'}fn()};
- app.innerHTML=`<h2>Öğrenci ilerlemesi</h2>${msg?`<p class="card sel">${msg}</p>`:''}${us.map(([n,u])=>`<div class="card" style="text-align:left;font-size:17px"><b>${u.av} ${n}</b><br>⭐ ${score(u)} · 💎 ${u.gem}<br>Seviye: ${Object.keys(u.done).length}/${TOT}<br>${Object.keys(D).map(k=>`${D[k].ad}: ${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}`).join(' · ')}<br>Tekrar bekleyen soru: ${wqn(u)}<br>Şifre: <span class="pv">••••</span> <button class="eye">👁️</button> <button class="cp">📋 Kopyala</button><br><input class="np" placeholder="Yeni şifre"> <button class="sv">Kaydet</button> <button class="r1">123'e sıfırla</button> <button class="del">🗑 Profili sil</button></div>`).join('')}<button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
+ app.innerHTML=`<h2>Öğrenci ilerlemesi</h2>${msg?`<p class="card sel">${msg}</p>`:''}${us.map(([n,u])=>`<div class="card" style="text-align:left;font-size:17px"><b>${u.av} ${n}</b><br>⭐ ${score(u)} · 💎 ${u.gem}<br>Seviye: ${Object.keys(u.done).length}/${TOT}<br>${Object.keys(D).map(k=>`${D[k].ad}: ${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}`).join(' · ')}<br>Tekrar bekleyen soru: ${wqn(u)}${window.FC?(()=>{const p=window.FC.progress(u);return`<br>🃏 Kelime Kartları: ${p.learned}/${p.total} (%${p.pct}) · ⭐ ${p.stars}/${p.maxStars} · Başarı %${p.acc} (${p.ok}/${p.ok+p.no})${p.wrongCount?` · Tekrar: ${p.wrongCount}`:''}`})():''}<br>Şifre: <span class="pv">••••</span> <button class="eye">👁️</button> <button class="cp">📋 Kopyala</button><br><input class="np" placeholder="Yeni şifre"> <button class="sv">Kaydet</button> <button class="r1">123'e sıfırla</button> <button class="del">🗑 Profili sil</button></div>`).join('')}<button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
  const nm=i=>us[i][0];
  $('#back').onclick=leave;
  on('.eye',(b,i)=>{const s=app.querySelectorAll('.pv')[i];s.textContent=s.textContent=='••••'?db.users[nm(i)].pass:'••••'});
@@ -1363,5 +1365,6 @@ setInterval(()=>{if(CFG.url&&$('#lb'))pull().then(()=>{if($('#lb'))drawBoard()})
 addEventListener('hashchange',()=>{if(location.hash=='#ogretmen')teacher()});
 location.hash=='#ogretmen'?teacher():login();
 </script>
+<script src="kelime_kartlari.js"></script>
 </body>
 </html>
