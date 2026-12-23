@@ -1,0 +1,1563 @@
+{
+  "version": 1,
+  "title": "İngilizce Kelime Kartları",
+  "grade": "2. Sınıf",
+  "source": "inilizce kelime kartları.docx",
+  "units": [
+    {
+      "id": "u1",
+      "num": 1,
+      "title": "Words",
+      "trTitle": "Kelimeler",
+      "icon": "🔤",
+      "color": "#0a7d8c",
+      "grad": "linear-gradient(135deg,#0a7d8c,#2bb5c0)",
+      "words": [
+        {
+          "id": "u1-1",
+          "en": "Ambulance",
+          "tr": "Ambulans",
+          "v": "🚑"
+        },
+        {
+          "id": "u1-2",
+          "en": "Broccoli",
+          "tr": "Brokoli",
+          "v": "🥦"
+        },
+        {
+          "id": "u1-3",
+          "en": "Cafeteria",
+          "tr": "Kafeterya",
+          "v": "🍽️"
+        },
+        {
+          "id": "u1-4",
+          "en": "Doctor",
+          "tr": "Doktor",
+          "v": "👩‍⚕️"
+        },
+        {
+          "id": "u1-5",
+          "en": "Electric",
+          "tr": "Elektrik",
+          "v": "⚡"
+        },
+        {
+          "id": "u1-6",
+          "en": "Football",
+          "tr": "Futbol",
+          "v": "⚽"
+        },
+        {
+          "id": "u1-7",
+          "en": "Garage",
+          "tr": "Garaj",
+          "v": "svg:garage"
+        },
+        {
+          "id": "u1-8",
+          "en": "Helicopter",
+          "tr": "Helikopter",
+          "v": "🚁"
+        },
+        {
+          "id": "u1-9",
+          "en": "Italy",
+          "tr": "İtalya",
+          "v": "svg:italy"
+        },
+        {
+          "id": "u1-10",
+          "en": "Jacket",
+          "tr": "Ceket",
+          "v": "🧥"
+        },
+        {
+          "id": "u1-11",
+          "en": "Kimono",
+          "tr": "Kimono",
+          "v": "👘"
+        },
+        {
+          "id": "u1-12",
+          "en": "Lemon",
+          "tr": "Limon",
+          "v": "🍋"
+        },
+        {
+          "id": "u1-13",
+          "en": "Music",
+          "tr": "Müzik",
+          "v": "🎵"
+        },
+        {
+          "id": "u1-14",
+          "en": "Negative",
+          "tr": "Negatif",
+          "v": "svg:negative"
+        },
+        {
+          "id": "u1-15",
+          "en": "Oval",
+          "tr": "Oval",
+          "v": "svg:oval"
+        },
+        {
+          "id": "u1-16",
+          "en": "Park",
+          "tr": "Park",
+          "v": "🏞️"
+        },
+        {
+          "id": "u1-17",
+          "en": "Panda",
+          "tr": "Panda",
+          "v": "🐼"
+        },
+        {
+          "id": "u1-18",
+          "en": "Pizza",
+          "tr": "Pizza",
+          "v": "🍕"
+        },
+        {
+          "id": "u1-19",
+          "en": "Picnic",
+          "tr": "Piknik",
+          "v": "🧺"
+        },
+        {
+          "id": "u1-20",
+          "en": "Quiz",
+          "tr": "Sınav",
+          "v": "svg:quiz"
+        },
+        {
+          "id": "u1-21",
+          "en": "Robot",
+          "tr": "Robot",
+          "v": "🤖"
+        },
+        {
+          "id": "u1-22",
+          "en": "Stop",
+          "tr": "Durmak",
+          "v": "🛑"
+        },
+        {
+          "id": "u1-23",
+          "en": "Taxi",
+          "tr": "Taksi",
+          "v": "🚕"
+        },
+        {
+          "id": "u1-24",
+          "en": "Tennis",
+          "tr": "Tenis",
+          "v": "🎾"
+        },
+        {
+          "id": "u1-25",
+          "en": "Train",
+          "tr": "Tren",
+          "v": "🚆"
+        },
+        {
+          "id": "u1-26",
+          "en": "Supermarket",
+          "tr": "Süpermarket",
+          "v": "🛒"
+        },
+        {
+          "id": "u1-27",
+          "en": "Telephone",
+          "tr": "Telefon",
+          "v": "☎️"
+        },
+        {
+          "id": "u1-28",
+          "en": "University",
+          "tr": "Üniversite",
+          "v": "🎓"
+        },
+        {
+          "id": "u1-29",
+          "en": "Veterinarian",
+          "tr": "Veteriner",
+          "v": "svg:vet"
+        },
+        {
+          "id": "u1-30",
+          "en": "Wagoon",
+          "tr": "Vagon",
+          "v": "🚃",
+          "tts": "wagon"
+        },
+        {
+          "id": "u1-31",
+          "en": "Xylophone",
+          "tr": "Ksilofon",
+          "v": "svg:xylophone"
+        },
+        {
+          "id": "u1-32",
+          "en": "Yoghurt",
+          "tr": "Yoğurt",
+          "v": "svg:yoghurt"
+        },
+        {
+          "id": "u1-33",
+          "en": "Zebra",
+          "tr": "Zebra",
+          "v": "🦓"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "num": 2,
+      "title": "Friends",
+      "trTitle": "Arkadaşlar",
+      "icon": "🤝",
+      "color": "#e07a22",
+      "grad": "linear-gradient(135deg,#f59e0b,#ea580c)",
+      "words": [
+        {
+          "id": "u2-1",
+          "en": "Boy",
+          "tr": "Erkek",
+          "v": "👦"
+        },
+        {
+          "id": "u2-2",
+          "en": "Girl",
+          "tr": "Kız",
+          "v": "👧"
+        },
+        {
+          "id": "u2-3",
+          "en": "Fine",
+          "tr": "İyi",
+          "v": "svg:fine"
+        },
+        {
+          "id": "u2-4",
+          "en": "Good morning",
+          "tr": "Günaydın",
+          "v": "🌅"
+        },
+        {
+          "id": "u2-5",
+          "en": "Good afternoon",
+          "tr": "Tünaydın",
+          "v": "☀️"
+        },
+        {
+          "id": "u2-6",
+          "en": "Good evening",
+          "tr": "İyi akşamlar",
+          "v": "🌆"
+        },
+        {
+          "id": "u2-7",
+          "en": "Good night",
+          "tr": "İyi geceler",
+          "v": "🌙"
+        },
+        {
+          "id": "u2-8",
+          "en": "Goodbye",
+          "tr": "Güle güle",
+          "v": "svg:goodbye"
+        },
+        {
+          "id": "u2-9",
+          "en": "Hi / Hello",
+          "tr": "Selam, merhaba",
+          "v": "👋",
+          "tts": "Hi! Hello!"
+        },
+        {
+          "id": "u2-10",
+          "en": "How are you?",
+          "tr": "Nasılsın?",
+          "v": "svg:howareyou"
+        },
+        {
+          "id": "u2-11",
+          "en": "I’m fine, thanks.",
+          "tr": "İyiyim, teşekkür ederim.",
+          "v": "😊",
+          "tts": "I'm fine, thanks."
+        },
+        {
+          "id": "u2-12",
+          "en": "And you?",
+          "tr": "Ya sen?",
+          "v": "svg:andyou"
+        },
+        {
+          "id": "u2-13",
+          "en": "Nice to meet you.",
+          "tr": "Tanıştığıma memnun oldum.",
+          "v": "🤝"
+        },
+        {
+          "id": "u2-14",
+          "en": "What is your name?",
+          "tr": "Senin adın nedir?",
+          "v": "svg:whatname"
+        },
+        {
+          "id": "u2-15",
+          "en": "My name is …",
+          "tr": "Benim adım …",
+          "v": "svg:myname",
+          "tts": "My name is"
+        },
+        {
+          "id": "u2-16",
+          "en": "I’m …",
+          "tr": "Ben …",
+          "v": "svg:iam",
+          "tts": "I am"
+        },
+        {
+          "id": "u2-17",
+          "en": "Great",
+          "tr": "Harika",
+          "v": "🤩"
+        },
+        {
+          "id": "u2-18",
+          "en": "Okey",
+          "tr": "Tamam",
+          "v": "👌",
+          "tts": "okay"
+        },
+        {
+          "id": "u2-19",
+          "en": "Thank you",
+          "tr": "Teşekkür ederim",
+          "v": "🙏"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "num": 3,
+      "title": "In the Classroom",
+      "trTitle": "Sınıfta",
+      "icon": "🏫",
+      "color": "#2563eb",
+      "grad": "linear-gradient(135deg,#3b82f6,#1d4ed8)",
+      "words": [
+        {
+          "id": "u3-1",
+          "en": "Be quiet",
+          "tr": "Sessiz ol",
+          "v": "🤫"
+        },
+        {
+          "id": "u3-2",
+          "en": "Book",
+          "tr": "Kitap",
+          "v": "📖"
+        },
+        {
+          "id": "u3-3",
+          "en": "Classroom",
+          "tr": "Sınıf",
+          "v": "🏫"
+        },
+        {
+          "id": "u3-4",
+          "en": "Colour / paint",
+          "tr": "Boyamak",
+          "v": "🖌️",
+          "tts": "colour, paint"
+        },
+        {
+          "id": "u3-5",
+          "en": "Desk",
+          "tr": "Sıra",
+          "v": "svg:desk"
+        },
+        {
+          "id": "u3-6",
+          "en": "Door",
+          "tr": "Kapı",
+          "v": "🚪"
+        },
+        {
+          "id": "u3-7",
+          "en": "Glue",
+          "tr": "Yapıştırıcı",
+          "v": "svg:glue"
+        },
+        {
+          "id": "u3-8",
+          "en": "Rubber",
+          "tr": "Silgi",
+          "v": "svg:rubber"
+        },
+        {
+          "id": "u3-9",
+          "en": "Window",
+          "tr": "Pencere",
+          "v": "svg:window"
+        },
+        {
+          "id": "u3-10",
+          "en": "Notebook",
+          "tr": "Defter",
+          "v": "📓"
+        },
+        {
+          "id": "u3-11",
+          "en": "Pencil",
+          "tr": "Kurşun kalem",
+          "v": "✏️"
+        },
+        {
+          "id": "u3-12",
+          "en": "Pencil Case",
+          "tr": "Kalemlik",
+          "v": "svg:pencilcase"
+        },
+        {
+          "id": "u3-13",
+          "en": "Paper",
+          "tr": "Kağıt",
+          "v": "📄"
+        },
+        {
+          "id": "u3-14",
+          "en": "Student",
+          "tr": "Öğrenci",
+          "v": "🧑‍🎓"
+        },
+        {
+          "id": "u3-15",
+          "en": "Table",
+          "tr": "Masa",
+          "v": "svg:table"
+        },
+        {
+          "id": "u3-16",
+          "en": "Teacher",
+          "tr": "Öğretmen",
+          "v": "👩‍🏫"
+        },
+        {
+          "id": "u3-17",
+          "en": "Picture",
+          "tr": "Resim",
+          "v": "🖼️"
+        },
+        {
+          "id": "u3-18",
+          "en": "Schoolbag",
+          "tr": "Okul çantası",
+          "v": "🎒"
+        },
+        {
+          "id": "u3-19",
+          "en": "Sharpener",
+          "tr": "Kalemtıraş",
+          "v": "svg:sharpener"
+        },
+        {
+          "id": "u3-20",
+          "en": "Say",
+          "tr": "Söylemek",
+          "v": "🗣️"
+        },
+        {
+          "id": "u3-21",
+          "en": "Stick",
+          "tr": "Yapıştırmak",
+          "v": "svg:stick"
+        },
+        {
+          "id": "u3-22",
+          "en": "Close",
+          "tr": "Kapatmak",
+          "v": "svg:close"
+        },
+        {
+          "id": "u3-23",
+          "en": "Close your book",
+          "tr": "Kitabını kapat",
+          "v": "📕"
+        },
+        {
+          "id": "u3-24",
+          "en": "Open",
+          "tr": "Açmak",
+          "v": "svg:open"
+        },
+        {
+          "id": "u3-25",
+          "en": "Open the door",
+          "tr": "Kapıyı aç",
+          "v": "svg:opendoor"
+        },
+        {
+          "id": "u3-26",
+          "en": "Sit down",
+          "tr": "Otur",
+          "v": "svg:sitdown"
+        },
+        {
+          "id": "u3-27",
+          "en": "Stand up",
+          "tr": "Kalk",
+          "v": "svg:standup"
+        },
+        {
+          "id": "u3-28",
+          "en": "Cut",
+          "tr": "kesmek",
+          "v": "✂️"
+        },
+        {
+          "id": "u3-29",
+          "en": "Draw",
+          "tr": "Çizmek",
+          "v": "svg:draw"
+        },
+        {
+          "id": "u3-30",
+          "en": "Repeat",
+          "tr": "Tekrar etmek",
+          "v": "🔁"
+        },
+        {
+          "id": "u3-31",
+          "en": "Please",
+          "tr": "Lütfen",
+          "v": "svg:please"
+        },
+        {
+          "id": "u3-32",
+          "en": "Sorry",
+          "tr": "Üzgünüm",
+          "v": "😔"
+        },
+        {
+          "id": "u3-33",
+          "en": "You’re welcome",
+          "tr": "Rica ederim",
+          "v": "svg:welcome",
+          "tts": "You're welcome"
+        },
+        {
+          "id": "u3-34",
+          "en": "Excuse me",
+          "tr": "Afedersiniz",
+          "v": "🙋"
+        },
+        {
+          "id": "u3-35",
+          "en": "Turn",
+          "tr": "Dönmek",
+          "v": "🔄"
+        },
+        {
+          "id": "u3-36",
+          "en": "Turn right",
+          "tr": "Sağa dön",
+          "v": "svg:turnright"
+        },
+        {
+          "id": "u3-37",
+          "en": "Turn left",
+          "tr": "Sola dön",
+          "v": "svg:turnleft"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "num": 4,
+      "title": "Numbers",
+      "trTitle": "Sayılar",
+      "icon": "🔢",
+      "color": "#7c3aed",
+      "grad": "linear-gradient(135deg,#8b5cf6,#6d28d9)",
+      "words": [
+        {
+          "id": "u4-1",
+          "en": "Zero",
+          "tr": "Sıfır",
+          "v": "num:0"
+        },
+        {
+          "id": "u4-2",
+          "en": "One",
+          "tr": "Bir",
+          "v": "num:1"
+        },
+        {
+          "id": "u4-3",
+          "en": "Two",
+          "tr": "İki",
+          "v": "num:2"
+        },
+        {
+          "id": "u4-4",
+          "en": "Three",
+          "tr": "Üç",
+          "v": "num:3"
+        },
+        {
+          "id": "u4-5",
+          "en": "Four",
+          "tr": "Dört",
+          "v": "num:4"
+        },
+        {
+          "id": "u4-6",
+          "en": "Five",
+          "tr": "Beş",
+          "v": "num:5"
+        },
+        {
+          "id": "u4-7",
+          "en": "Six",
+          "tr": "Altı",
+          "v": "num:6"
+        },
+        {
+          "id": "u4-8",
+          "en": "Seven",
+          "tr": "Yedi",
+          "v": "num:7"
+        },
+        {
+          "id": "u4-9",
+          "en": "Eight",
+          "tr": "Sekiz",
+          "v": "num:8"
+        },
+        {
+          "id": "u4-10",
+          "en": "Nine",
+          "tr": "Dokuz",
+          "v": "num:9"
+        },
+        {
+          "id": "u4-11",
+          "en": "Ten",
+          "tr": "On",
+          "v": "num:10"
+        },
+        {
+          "id": "u4-12",
+          "en": "How many?",
+          "tr": "Kaç tane?",
+          "v": "svg:howmany"
+        },
+        {
+          "id": "u4-13",
+          "en": "How old are you?",
+          "tr": "Kaç yaşındasın?",
+          "v": "🎂"
+        },
+        {
+          "id": "u4-14",
+          "en": "I’m … years old.",
+          "tr": "Ben … yaşındayım.",
+          "v": "svg:yearsold",
+          "tts": "I am ... years old"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "num": 5,
+      "title": "Colours",
+      "trTitle": "Renkler",
+      "icon": "🎨",
+      "color": "#db2777",
+      "grad": "linear-gradient(135deg,#ec4899,#be185d)",
+      "words": [
+        {
+          "id": "u5-1",
+          "en": "Colour",
+          "tr": "Renk",
+          "v": "🌈"
+        },
+        {
+          "id": "u5-2",
+          "en": "Blue",
+          "tr": "Mavi",
+          "v": "clr:#2563eb"
+        },
+        {
+          "id": "u5-3",
+          "en": "Black",
+          "tr": "Siyah",
+          "v": "clr:#1f2937"
+        },
+        {
+          "id": "u5-4",
+          "en": "Brown",
+          "tr": "Kahverengi",
+          "v": "clr:#8b5a2b"
+        },
+        {
+          "id": "u5-5",
+          "en": "Green",
+          "tr": "Yeşil",
+          "v": "clr:#16a34a"
+        },
+        {
+          "id": "u5-6",
+          "en": "Orange",
+          "tr": "Turuncu",
+          "v": "clr:#f97316"
+        },
+        {
+          "id": "u5-7",
+          "en": "Red",
+          "tr": "Kırmızı",
+          "v": "clr:#dc2626"
+        },
+        {
+          "id": "u5-8",
+          "en": "White",
+          "tr": "Beyaz",
+          "v": "clr:#ffffff"
+        },
+        {
+          "id": "u5-9",
+          "en": "Pink",
+          "tr": "Pembe",
+          "v": "clr:#ec4899"
+        },
+        {
+          "id": "u5-10",
+          "en": "Purple",
+          "tr": "Mor",
+          "v": "clr:#7c3aed"
+        },
+        {
+          "id": "u5-11",
+          "en": "Yellow",
+          "tr": "Sarı",
+          "v": "clr:#facc15"
+        },
+        {
+          "id": "u5-12",
+          "en": "Who",
+          "tr": "Kim",
+          "v": "svg:who"
+        },
+        {
+          "id": "u5-13",
+          "en": "Balloon",
+          "tr": "Balon",
+          "v": "🎈"
+        },
+        {
+          "id": "u5-14",
+          "en": "Ruler",
+          "tr": "Cetvel",
+          "v": "📏"
+        },
+        {
+          "id": "u5-15",
+          "en": "What colour is it?",
+          "tr": "Bu ne renk?",
+          "v": "svg:whatcolour"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "num": 6,
+      "title": "At the Playground",
+      "trTitle": "Oyun Parkında",
+      "icon": "🛝",
+      "color": "#059669",
+      "grad": "linear-gradient(135deg,#10b981,#047857)",
+      "words": [
+        {
+          "id": "u6-1",
+          "en": "See-saw",
+          "tr": "Tahterevalli",
+          "v": "svg:seesaw",
+          "tts": "see saw"
+        },
+        {
+          "id": "u6-2",
+          "en": "Rope",
+          "tr": "İp",
+          "v": "svg:rope"
+        },
+        {
+          "id": "u6-3",
+          "en": "Bike",
+          "tr": "Bisiklet",
+          "v": "🚲"
+        },
+        {
+          "id": "u6-4",
+          "en": "Hopscotch",
+          "tr": "Seksek",
+          "v": "svg:hopscotch"
+        },
+        {
+          "id": "u6-5",
+          "en": "Slide",
+          "tr": "Kaydırak",
+          "v": "svg:slide"
+        },
+        {
+          "id": "u6-6",
+          "en": "Dance",
+          "tr": "Dans etmek",
+          "v": "💃"
+        },
+        {
+          "id": "u6-7",
+          "en": "Let’s",
+          "tr": "Hadi",
+          "v": "svg:lets",
+          "tts": "Let's"
+        },
+        {
+          "id": "u6-8",
+          "en": "Play",
+          "tr": "Oynamak",
+          "v": "svg:play"
+        },
+        {
+          "id": "u6-9",
+          "en": "Sing",
+          "tr": "Şarkı söylemek",
+          "v": "🎤"
+        },
+        {
+          "id": "u6-10",
+          "en": "Skating",
+          "tr": "Paten kaymak",
+          "v": "svg:skating"
+        },
+        {
+          "id": "u6-11",
+          "en": "Kick",
+          "tr": "Vurmak",
+          "v": "svg:kick"
+        },
+        {
+          "id": "u6-12",
+          "en": "Swim",
+          "tr": "Yüzmek",
+          "v": "🏊"
+        },
+        {
+          "id": "u6-13",
+          "en": "Swing",
+          "tr": "Salıncak",
+          "v": "svg:swing"
+        },
+        {
+          "id": "u6-14",
+          "en": "Hop",
+          "tr": "Hoplamak",
+          "v": "svg:hop"
+        },
+        {
+          "id": "u6-15",
+          "en": "Hide",
+          "tr": "Saklanmak",
+          "v": "svg:hide"
+        },
+        {
+          "id": "u6-16",
+          "en": "Match",
+          "tr": "Eşleştirmek",
+          "v": "svg:match"
+        },
+        {
+          "id": "u6-17",
+          "en": "Run",
+          "tr": "Koşmak",
+          "v": "🏃"
+        },
+        {
+          "id": "u6-18",
+          "en": "Skipping rope",
+          "tr": "İp atlamak",
+          "v": "svg:skiprope"
+        },
+        {
+          "id": "u6-19",
+          "en": "Ride",
+          "tr": "Binmek, sürmek",
+          "v": "svg:ride"
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "num": 7,
+      "title": "Body Parts",
+      "trTitle": "Vücudumuz",
+      "icon": "🖐️",
+      "color": "#0284c7",
+      "grad": "linear-gradient(135deg,#0ea5e9,#0369a1)",
+      "words": [
+        {
+          "id": "u7-1",
+          "en": "Head",
+          "tr": "Kafa",
+          "v": "svg:head"
+        },
+        {
+          "id": "u7-2",
+          "en": "Eye",
+          "tr": "Göz",
+          "v": "👁️"
+        },
+        {
+          "id": "u7-3",
+          "en": "Ear",
+          "tr": "Kulak",
+          "v": "👂"
+        },
+        {
+          "id": "u7-4",
+          "en": "Mouth",
+          "tr": "Ağız",
+          "v": "👄"
+        },
+        {
+          "id": "u7-5",
+          "en": "Nose",
+          "tr": "Burun",
+          "v": "👃"
+        },
+        {
+          "id": "u7-6",
+          "en": "Teeth",
+          "tr": "Dişler",
+          "v": "svg:teeth"
+        },
+        {
+          "id": "u7-7",
+          "en": "Tooth",
+          "tr": "Diş",
+          "v": "🦷"
+        },
+        {
+          "id": "u7-8",
+          "en": "Arm",
+          "tr": "Kol",
+          "v": "💪"
+        },
+        {
+          "id": "u7-9",
+          "en": "Foot",
+          "tr": "Ayak",
+          "v": "🦶"
+        },
+        {
+          "id": "u7-10",
+          "en": "Feet",
+          "tr": "Ayaklar",
+          "v": "svg:feet"
+        },
+        {
+          "id": "u7-11",
+          "en": "Finger",
+          "tr": "Parmak",
+          "v": "☝️"
+        },
+        {
+          "id": "u7-12",
+          "en": "Hand",
+          "tr": "El",
+          "v": "✋"
+        },
+        {
+          "id": "u7-13",
+          "en": "Leg",
+          "tr": "Bacak",
+          "v": "🦵"
+        },
+        {
+          "id": "u7-14",
+          "en": "Knee",
+          "tr": "Diz",
+          "v": "svg:knee"
+        },
+        {
+          "id": "u7-15",
+          "en": "Shoulder",
+          "tr": "Omuz",
+          "v": "svg:shoulder"
+        },
+        {
+          "id": "u7-16",
+          "en": "Toes",
+          "tr": "Ayak parmakları",
+          "v": "svg:toes"
+        },
+        {
+          "id": "u7-17",
+          "en": "Hair",
+          "tr": "Saç",
+          "v": "svg:hair"
+        },
+        {
+          "id": "u7-18",
+          "en": "Fun",
+          "tr": "Eğlenceli",
+          "v": "🎉"
+        },
+        {
+          "id": "u7-19",
+          "en": "Look",
+          "tr": "Bakmak",
+          "v": "👀"
+        },
+        {
+          "id": "u7-20",
+          "en": "Touch",
+          "tr": "Dokunmak",
+          "v": "svg:touch"
+        },
+        {
+          "id": "u7-21",
+          "en": "Show",
+          "tr": "Göstermek",
+          "v": "svg:show"
+        },
+        {
+          "id": "u7-22",
+          "en": "Point",
+          "tr": "İşaret etmek",
+          "v": "👉"
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "num": 8,
+      "title": "Pets",
+      "trTitle": "Evcil Hayvanlar",
+      "icon": "🐾",
+      "color": "#d97706",
+      "grad": "linear-gradient(135deg,#fbbf24,#d97706)",
+      "words": [
+        {
+          "id": "u8-1",
+          "en": "Bird",
+          "tr": "Kuş",
+          "v": "🐦"
+        },
+        {
+          "id": "u8-2",
+          "en": "Cat",
+          "tr": "Kedi",
+          "v": "🐱"
+        },
+        {
+          "id": "u8-3",
+          "en": "Dog",
+          "tr": "Köpek",
+          "v": "🐶"
+        },
+        {
+          "id": "u8-4",
+          "en": "Duck",
+          "tr": "Ördek",
+          "v": "🦆"
+        },
+        {
+          "id": "u8-5",
+          "en": "Fish",
+          "tr": "Balık",
+          "v": "🐟"
+        },
+        {
+          "id": "u8-6",
+          "en": "Frog",
+          "tr": "Kurbağa",
+          "v": "🐸"
+        },
+        {
+          "id": "u8-7",
+          "en": "Sheep",
+          "tr": "Koyun",
+          "v": "🐑"
+        },
+        {
+          "id": "u8-8",
+          "en": "Rabbit",
+          "tr": "Tavşan",
+          "v": "🐰"
+        },
+        {
+          "id": "u8-9",
+          "en": "Horse",
+          "tr": "At",
+          "v": "🐴"
+        },
+        {
+          "id": "u8-10",
+          "en": "Chicken",
+          "tr": "Tavuk",
+          "v": "🐔"
+        },
+        {
+          "id": "u8-11",
+          "en": "Turtle",
+          "tr": "Kaplumbağa",
+          "v": "🐢"
+        },
+        {
+          "id": "u8-12",
+          "en": "Parrot",
+          "tr": "Papağan",
+          "v": "🦜"
+        },
+        {
+          "id": "u8-13",
+          "en": "Mouse",
+          "tr": "Fare",
+          "v": "🐭"
+        },
+        {
+          "id": "u8-14",
+          "en": "Monkey",
+          "tr": "Maymun",
+          "v": "🐒"
+        },
+        {
+          "id": "u8-15",
+          "en": "Tree",
+          "tr": "Ağaç",
+          "v": "🌳"
+        },
+        {
+          "id": "u8-16",
+          "en": "Hamster",
+          "tr": "Hamster",
+          "v": "🐹"
+        },
+        {
+          "id": "u8-17",
+          "en": "Cock",
+          "tr": "Horoz",
+          "v": "🐓"
+        },
+        {
+          "id": "u8-18",
+          "en": "Grass",
+          "tr": "Çimen",
+          "v": "svg:grass"
+        },
+        {
+          "id": "u8-19",
+          "en": "Where",
+          "tr": "Nerede",
+          "v": "svg:where"
+        },
+        {
+          "id": "u8-20",
+          "en": "In",
+          "tr": "İçinde",
+          "v": "svg:prep_in"
+        },
+        {
+          "id": "u8-21",
+          "en": "On",
+          "tr": "Üzerinde",
+          "v": "svg:prep_on"
+        },
+        {
+          "id": "u8-22",
+          "en": "Under",
+          "tr": "Altında",
+          "v": "svg:prep_under"
+        },
+        {
+          "id": "u8-23",
+          "en": "In front of",
+          "tr": "Önünde",
+          "v": "svg:prep_front"
+        },
+        {
+          "id": "u8-24",
+          "en": "Between",
+          "tr": "Arasında",
+          "v": "svg:prep_between"
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "num": 9,
+      "title": "Fruit",
+      "trTitle": "Meyveler",
+      "icon": "🍎",
+      "color": "#dc2626",
+      "grad": "linear-gradient(135deg,#f87171,#dc2626)",
+      "words": [
+        {
+          "id": "u9-1",
+          "en": "Cheese",
+          "tr": "Peynir",
+          "v": "🧀"
+        },
+        {
+          "id": "u9-2",
+          "en": "Chocolate",
+          "tr": "Çikolata",
+          "v": "🍫"
+        },
+        {
+          "id": "u9-3",
+          "en": "Milk",
+          "tr": "Süt",
+          "v": "🥛"
+        },
+        {
+          "id": "u9-4",
+          "en": "Pizza",
+          "tr": "Pizza",
+          "v": "🍕"
+        },
+        {
+          "id": "u9-5",
+          "en": "Water",
+          "tr": "Su",
+          "v": "💧"
+        },
+        {
+          "id": "u9-6",
+          "en": "Sandwich",
+          "tr": "Sandviç",
+          "v": "🥪"
+        },
+        {
+          "id": "u9-7",
+          "en": "Ice cream",
+          "tr": "Dondurma",
+          "v": "🍦"
+        },
+        {
+          "id": "u9-8",
+          "en": "Honey",
+          "tr": "Bal",
+          "v": "🍯"
+        },
+        {
+          "id": "u9-9",
+          "en": "Fruit",
+          "tr": "Meyve",
+          "v": "svg:fruitbasket"
+        },
+        {
+          "id": "u9-10",
+          "en": "Fruit juice",
+          "tr": "Meyve suyu",
+          "v": "🧃"
+        },
+        {
+          "id": "u9-11",
+          "en": "Apple",
+          "tr": "Elma",
+          "v": "🍎"
+        },
+        {
+          "id": "u9-12",
+          "en": "Kiwi",
+          "tr": "Kivi",
+          "v": "🥝"
+        },
+        {
+          "id": "u9-13",
+          "en": "Banana",
+          "tr": "Muz",
+          "v": "🍌"
+        },
+        {
+          "id": "u9-14",
+          "en": "Pineapple",
+          "tr": "Ananas",
+          "v": "🍍"
+        },
+        {
+          "id": "u9-15",
+          "en": "Lemon",
+          "tr": "Limon",
+          "v": "🍋"
+        },
+        {
+          "id": "u9-16",
+          "en": "Orange",
+          "tr": "Portakal",
+          "v": "🍊"
+        },
+        {
+          "id": "u9-17",
+          "en": "Grapefruit",
+          "tr": "Greyfurt",
+          "v": "svg:grapefruit"
+        },
+        {
+          "id": "u9-18",
+          "en": "Broccoli",
+          "tr": "Brokoli",
+          "v": "🥦"
+        },
+        {
+          "id": "u9-19",
+          "en": "Cherry",
+          "tr": "Kiraz",
+          "v": "🍒"
+        },
+        {
+          "id": "u9-20",
+          "en": "Grapes",
+          "tr": "Üzüm",
+          "v": "🍇"
+        },
+        {
+          "id": "u9-21",
+          "en": "Peach",
+          "tr": "Şeftali",
+          "v": "🍑"
+        },
+        {
+          "id": "u9-22",
+          "en": "Plum",
+          "tr": "Erik",
+          "v": "svg:plum"
+        },
+        {
+          "id": "u9-23",
+          "en": "Apricot",
+          "tr": "Şeftali",
+          "v": "svg:apricot"
+        },
+        {
+          "id": "u9-24",
+          "en": "Mango",
+          "tr": "Mango",
+          "v": "🥭"
+        },
+        {
+          "id": "u9-25",
+          "en": "Melon",
+          "tr": "Kavun",
+          "v": "🍈"
+        },
+        {
+          "id": "u9-26",
+          "en": "Strawberry",
+          "tr": "Çilek",
+          "v": "🍓"
+        },
+        {
+          "id": "u9-27",
+          "en": "Watermelon",
+          "tr": "Karpuz",
+          "v": "🍉"
+        },
+        {
+          "id": "u9-28",
+          "en": "Smell",
+          "tr": "Koklamak",
+          "v": "svg:smell"
+        },
+        {
+          "id": "u9-29",
+          "en": "Cut",
+          "tr": "Kesmek",
+          "v": "✂️"
+        },
+        {
+          "id": "u9-30",
+          "en": "Eat",
+          "tr": "Yemek",
+          "v": "🍽️"
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "num": 10,
+      "title": "Animals",
+      "trTitle": "Hayvanlar",
+      "icon": "🦁",
+      "color": "#4f46e5",
+      "grad": "linear-gradient(135deg,#6366f1,#4338ca)",
+      "words": [
+        {
+          "id": "u10-1",
+          "en": "Bird",
+          "tr": "Kuş",
+          "v": "🐦"
+        },
+        {
+          "id": "u10-2",
+          "en": "Duck",
+          "tr": "Ördek",
+          "v": "🦆"
+        },
+        {
+          "id": "u10-3",
+          "en": "Chicken",
+          "tr": "Tavuk",
+          "v": "🐔"
+        },
+        {
+          "id": "u10-4",
+          "en": "Elephant",
+          "tr": "Fil",
+          "v": "🐘"
+        },
+        {
+          "id": "u10-5",
+          "en": "Cow",
+          "tr": "İnek",
+          "v": "🐄"
+        },
+        {
+          "id": "u10-6",
+          "en": "Donkey",
+          "tr": "Eşek",
+          "v": "svg:donkey"
+        },
+        {
+          "id": "u10-7",
+          "en": "Giraffe",
+          "tr": "Zürafa",
+          "v": "🦒"
+        },
+        {
+          "id": "u10-8",
+          "en": "Crocodile",
+          "tr": "Timsah",
+          "v": "🐊"
+        },
+        {
+          "id": "u10-9",
+          "en": "Gorilla",
+          "tr": "Goril",
+          "v": "🦍"
+        },
+        {
+          "id": "u10-10",
+          "en": "Goat",
+          "tr": "Keçi",
+          "v": "🐐"
+        },
+        {
+          "id": "u10-11",
+          "en": "Hippo",
+          "tr": "Hipopotam",
+          "v": "🦛"
+        },
+        {
+          "id": "u10-12",
+          "en": "Kangaroo",
+          "tr": "Kanguru",
+          "v": "🦘"
+        },
+        {
+          "id": "u10-13",
+          "en": "Horse",
+          "tr": "At",
+          "v": "🐴"
+        },
+        {
+          "id": "u10-14",
+          "en": "Koala",
+          "tr": "Koala",
+          "v": "🐨"
+        },
+        {
+          "id": "u10-15",
+          "en": "Monkey",
+          "tr": "Maymun",
+          "v": "🐒"
+        },
+        {
+          "id": "u10-16",
+          "en": "Sheep",
+          "tr": "Koyun",
+          "v": "🐑"
+        },
+        {
+          "id": "u10-17",
+          "en": "Rabbit",
+          "tr": "Tavşan",
+          "v": "🐰"
+        },
+        {
+          "id": "u10-18",
+          "en": "Lion",
+          "tr": "Aslan",
+          "v": "🦁"
+        },
+        {
+          "id": "u10-19",
+          "en": "Tiger",
+          "tr": "Kaplan",
+          "v": "🐯"
+        },
+        {
+          "id": "u10-20",
+          "en": "Snake",
+          "tr": "Yılan",
+          "v": "🐍"
+        },
+        {
+          "id": "u10-21",
+          "en": "Zebra",
+          "tr": "Zebra",
+          "v": "🦓"
+        },
+        {
+          "id": "u10-22",
+          "en": "Fly",
+          "tr": "Uçmak",
+          "v": "svg:fly"
+        },
+        {
+          "id": "u10-23",
+          "en": "Jump",
+          "tr": "Zıplamak",
+          "v": "svg:jump"
+        },
+        {
+          "id": "u10-24",
+          "en": "Run",
+          "tr": "Koşmak",
+          "v": "🏃"
+        },
+        {
+          "id": "u10-25",
+          "en": "Walk",
+          "tr": "Yürümek",
+          "v": "🚶"
+        },
+        {
+          "id": "u10-26",
+          "en": "Climb",
+          "tr": "Tırmanmak",
+          "v": "svg:climb"
+        }
+      ]
+    }
+  ]
+}
