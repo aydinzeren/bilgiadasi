@@ -141,6 +141,11 @@ nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .fc-tts-status.tr{color:#fdba74!important}
 .fc-fb.ok{background:#14532d!important;color:#dcfce7!important}
 .fc-fb.no{background:#7f1d1d!important;color:#fee2e2!important}
+/* ===== SESLİ GERİ BİLDİRİM ANAHTARI ===== */
+.voice-tgl{width:100%;min-height:56px;padding:10px 14px;border-radius:18px;font-weight:700;font-size:clamp(16px,4.5vw,20px);line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--card2);border:3px solid var(--bd);color:var(--ink);box-shadow:0 4px 0 #0a1b2b}
+.voice-tgl.on{background:var(--main);border-color:var(--main-hi);color:#fff;box-shadow:0 4px 0 var(--main-dk)}
+.voice-tgl.on:hover:not(:disabled){background:var(--main-hi)}
+.voice-tgl:not(.on):hover:not(:disabled){background:#285178}
 </style>
 </head>
 <body>
@@ -148,13 +153,15 @@ nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let db={users:{},pass:'',mute:false};
+let db={users:{},pass:'',mute:false,voice:true};
 try{db=JSON.parse(localStorage.getItem('bilgiAdasi'))||db}catch(e){}
+if(typeof db.voice!=='boolean')db.voice=true;
 [['Aybüke','🐱'],['Akif','🦊'],['İkra','🐼'],['Misafir','🐨']].forEach(([n,v])=>{if(!db.users[n])db.users[n]=ensureU({av:v})});
 Object.values(db.users).forEach(ensureU);
 const CFG={url:'https://bilgi-adasi-1a3c5-default-rtdb.firebaseio.com'}; /* ← Firebase Realtime Database adresinizi tırnakların içine yapıştırın. Örnek: 'https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app' */
 let net=false;
-const save=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}if(me)push(me)};
+const saveLocal=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}};
+const save=()=>{saveLocal();if(me)push(me)};
 const api=n=>CFG.url.replace(/\/$/,'')+'/users'+(n?'/'+encodeURIComponent(n):'')+'.json';
 const push=n=>{if(CFG.url&&db.users[n])fetch(api(n),{method:'PUT',body:JSON.stringify(db.users[n])}).then(r=>{net=r.ok}).catch(()=>{net=false})};
 let pullBusy=null;
@@ -1262,7 +1269,190 @@ const diff=x=>({t:0,c:1,v:1,f:1,o:2,m:3}[x[0]]*100+x[1].length);
 const lvDone=(u,k,t)=>[...Array(10).keys()].filter(l=>u.done[`${k}-t${t}-l${l}`]).length;
 const tOpen=(k,t)=>isOpen(k,D[k].T[t]);
 function beep(ok){if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(ok?[523,659,784]:[300,220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.11)})}catch(e){}}
-function say(t,en){if(db.mute||!window.speechSynthesis)return;const c=String(t).replace(/<[^>]*>/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{2BFF}\u{FE0F}\u200D▢○■□▲●★]/gu,' ').replace(/\s+/g,' ').trim();if(!c)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
+function say(t,en){if(db.mute||!window.speechSynthesis)return;const c=String(t).replace(/<[^>]*>/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{2BFF}\u{FE0F}\u200D▢○■□▲●★]/gu,' ').replace(/\s+/g,' ').trim();if(!c)return;if(MOTIVE_STATE.timer){clearTimeout(MOTIVE_STATE.timer);MOTIVE_STATE.timer=null}MOTIVE_STATE.active=null;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c);u.lang=en?'en-GB':'tr-TR';u.rate=.85;speechSynthesis.speak(u)}
+/* ================= SESLİ MOTİVASYON GERİ BİLDİRİMİ ================= */
+const MOTIVE_POOLS={
+ doğruMotivasyon:[
+  'Aferin sana!',
+  'Harikasın!',
+  'Sen bu işi biliyorsun!',
+  'Sen bu işin profesörüsün!',
+  'Nazar değmesin!',
+  'Bilim insanı olacak çocuk!',
+  'Mükemmelsin dostum!',
+  'Süper gidiyorsun!',
+  'Çok akıllıca düşündün!',
+  'Bravo sana, devam!',
+  'Parlak bir fikir!',
+  'Gurur duydum seninle!',
+  'Yıldız gibi parladın!',
+  'Tam isabet, tebrikler!',
+  'Şahane bir cevap!',
+  'Böyle devam et, çok iyisin!'
+ ],
+ yanlışMotivasyon:[
+  'Çok yaklaştın!',
+  'Biraz daha dikkatli olmalısın.',
+  'Sana güveniyorum, doğru cevabı bulabilirsin!',
+  'Üzülme, hatalardan öğreniriz.',
+  'Bir daha deneyelim, yapabilirsin!',
+  'Soruyu bir kez daha dikkatle oku.',
+  'Pes etmek yok, sen başarırsın!',
+  'Bu sefer olmadı ama bir sonrakinde olacak!',
+  'Küçük bir fark kaçtı, tekrar bak.',
+  'Yavaş yavaş düşün, çözebilirsin.',
+  'Az kaldı, biraz daha odaklanalım!',
+  'Bir sonraki soruda yakalayacaksın!',
+  'Cevaba birlikte bakalım, aklında kalsın!',
+  'Güzel deneme, devam edelim!'
+ ],
+ destekliDoğru:[
+  'Tekrar bakıp doğru buldun, akıllıca!',
+  'Hafızanı güzel kullandın!',
+  'Aferin, doğru cevabı buldun!',
+  'Destekle doğru cevaba ulaştın, aferin!',
+  'Dikkatle kontrol edip başardın!',
+  'Bir kez daha bakmak işe yaradı!',
+  'Çok güzel toparladın, aferin!',
+  'Sabırlı davrandın ve buldun!',
+  'Harika bir geri dönüş!',
+  'Aklında güzel tutmuşsun!',
+  'İkinci bakışta tam isabet!',
+  'Tebrikler, dikkatle çözmeyi başardın!'
+ ],
+ seviyeGeçti:[
+  'Seviyeyi geçtin, harikasın!',
+  'Tebrikler, yeni seviyeye hazırsın!',
+  'Çok güzel bir seviye oldu!',
+  'Harika bir başarı, bravo sana!',
+  'Elmasları kaptın, süper gidiyorsun!',
+  'Bir seviye daha tamam, aferin!',
+  'Emeğinin karşılığını aldın, tebrikler!',
+  'Büyük bir adım daha attın!',
+  'Çok çalışkan bir öğrencisin!',
+  'Mükemmel tamamladın, devam edelim!',
+  'Yolun açık olsun, şampiyon!',
+  'Çok başarılı bir turdu, tebrikler!'
+ ],
+ seviyeGeçmedi:[
+  'Biraz daha çalışırsak olacak, sana güveniyorum!',
+  'Hiç sorun değil, tekrar deneyelim!',
+  'Her deneme bizi daha güçlü yapar!',
+  'Çok yaklaştın, bir tur daha deneyelim!',
+  'Az kaldı, bir sonraki denemede geçersin!',
+  'Güzel bir ısınma oldu, devam edelim!',
+  'Öğrenmek zaman alır, sen başarabilirsin!',
+  'Pes etmek yok, yeni deneme zamanı!',
+  'Her adımda biraz daha gelişiyorsun!',
+  'Biraz pratikle bu seviyeyi aşarsın!',
+  'Harika çaba gösterdin, tekrar bakalım!',
+  'Denemeye devam, başarı çok yakın!'
+ ]
+};
+const SERI_PREFIX={3:'Üst üste üç doğru!',5:'Üst üste beş doğru!',7:'Üst üste yedi doğru!'};
+const MOTIVE_STATE={bags:{},last:{},voices:[],active:null,timer:null};
+function loadMotiveVoices(){
+ try{if(window.speechSynthesis)MOTIVE_STATE.voices=speechSynthesis.getVoices()||[]}catch(e){}
+ return MOTIVE_STATE.voices
+}
+try{
+ if(window.speechSynthesis){
+  loadMotiveVoices();
+  if(typeof speechSynthesis.addEventListener==='function')speechSynthesis.addEventListener('voiceschanged',loadMotiveVoices);
+  else{const prev=speechSynthesis.onvoiceschanged;speechSynthesis.onvoiceschanged=e=>{if(typeof prev==='function')try{prev(e)}catch(err){}loadMotiveVoices()}}
+ }
+}catch(e){}
+function pickTurkishVoice(){
+ const list=MOTIVE_STATE.voices.length?MOTIVE_STATE.voices:loadMotiveVoices();
+ if(!list.length)return null;
+ const exact=list.filter(v=>(v.lang||'').toLowerCase()==='tr-tr');
+ const base=list.filter(v=>(v.lang||'').toLowerCase().startsWith('tr'));
+ const pool=exact.length?exact:base;
+ if(!pool.length)return null;
+ const sc=v=>{const n=(v.name||'').toLowerCase();let s=0;if(/natural|neural|enhanced|premium/.test(n))s+=6;if(/google/.test(n))s+=5;if(/yelda|emel|tolga/.test(n))s+=4;if(!v.localService)s+=1;return s};
+ return [...pool].sort((a,b)=>sc(b)-sc(a))[0]||null
+}
+function pickMotivePhrase(name,maxLen){
+ const src=MOTIVE_POOLS[name];
+ if(!src||!src.length)return'';
+ const last=MOTIVE_STATE.last[name];
+ let bag=MOTIVE_STATE.bags[name];
+ if(!bag||!bag.length){
+  bag=mix(src);
+  if(bag.length>1&&bag[bag.length-1]===last){
+   const j=Math.floor(Math.random()*(bag.length-1));
+   [bag[bag.length-1],bag[j]]=[bag[j],bag[bag.length-1]]
+  }
+  MOTIVE_STATE.bags[name]=bag
+ }
+ let idx=-1;
+ if(maxLen){
+  for(let i=bag.length-1;i>=0;i--){
+   if(bag[i].length<=maxLen&&bag[i]!==last){idx=i;break}
+  }
+  if(idx<0){
+   const short=src.filter(x=>x.length<=maxLen&&x!==last);
+   if(short.length){
+    const msg=short[Math.floor(Math.random()*short.length)];
+    MOTIVE_STATE.last[name]=msg;
+    return msg
+   }
+  }
+ }
+ if(idx<0){
+  idx=bag.length-1;
+  if(bag.length>1&&bag[idx]===last)idx=bag.length-2
+ }
+ const msg=bag.splice(idx,1)[0];
+ MOTIVE_STATE.last[name]=msg;
+ return msg
+}
+function stopMotivationVoice(){
+ if(MOTIVE_STATE.timer){clearTimeout(MOTIVE_STATE.timer);MOTIVE_STATE.timer=null}
+ MOTIVE_STATE.active=null;
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+}
+function speakMotiveText(text,queue){
+ if(db.mute||db.voice===false)return;
+ if(!text||!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function')return;
+ try{
+  const ss=window.speechSynthesis;
+  if(!queue){
+   if(MOTIVE_STATE.timer){clearTimeout(MOTIVE_STATE.timer);MOTIVE_STATE.timer=null}
+   MOTIVE_STATE.active=null;
+   ss.cancel()
+  }
+  if(ss.paused)ss.resume();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='tr-TR';
+  const v=pickTurkishVoice();
+  if(v)u.voice=v;
+  u.rate=0.95;
+  u.pitch=1.1;
+  const clearGuard=()=>{if(MOTIVE_STATE.active===u){if(MOTIVE_STATE.timer){clearTimeout(MOTIVE_STATE.timer);MOTIVE_STATE.timer=null}MOTIVE_STATE.active=null}};
+  u.onstart=()=>{
+   if(MOTIVE_STATE.timer){clearTimeout(MOTIVE_STATE.timer);MOTIVE_STATE.timer=null}
+   MOTIVE_STATE.active=u;
+   MOTIVE_STATE.timer=setTimeout(()=>{if(MOTIVE_STATE.active===u){MOTIVE_STATE.timer=null;MOTIVE_STATE.active=null;try{ss.cancel()}catch(e){}}},4200)
+  };
+  u.onend=clearGuard;
+  u.onerror=clearGuard;
+  ss.speak(u)
+ }catch(e){}
+}
+function speakResult(ok,half,streak){
+ if(db.mute||db.voice===false)return;
+ const poolName=ok?(half?'destekliDoğru':'doğruMotivasyon'):'yanlışMotivasyon';
+ const prefix=ok?SERI_PREFIX[streak]:'';
+ const phrase=pickMotivePhrase(poolName,prefix?28:0);
+ const text=prefix?`${prefix} ${phrase}`:phrase;
+ speakMotiveText(text,false)
+}
+function speakFinish(pass){
+ if(db.mute||db.voice===false)return;
+ const phrase=pickMotivePhrase(pass?'seviyeGeçti':'seviyeGeçmedi',0);
+ speakMotiveText(phrase,true)
+}
 function party(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='fly';e.textContent=mix(['🎈','⭐','🌟','🎉'])[0];e.style.left=Math.random()*90+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
 function on(sel,fn){app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i))}
 const U=()=>db.users[me];
@@ -1467,7 +1657,7 @@ function pwAsk(n,from){
  const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn)return;btn.disabled=true;await pull();if(AVIEW.screen!=='pw')return;btn.disabled=false;if(db.users[n]&&v===db.users[n].pass){me=n;db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home()}else if($('#msg'))$('#msg').textContent='Şifre yanlış. Tekrar dene.'};
  $('#in').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#pw').focus()}
 const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
-function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=board;$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';save()}}
+function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=board;$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';if(db.mute)stopMotivationVoice();save()}}
 function home(){
  setWide(false);
  app.innerHTML=bar()+`<h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
@@ -1508,7 +1698,7 @@ function start(k,t,l){
   if(P.filter(x=>!u.seen.includes(qk(x))).length<need){const pk=new Set(P.map(qk));u.seen=u.seen.filter(x=>!pk.has(x))}
   q=pickQ(P,need,new Set(u.seen))}
  const all=spread([...carry,...q]),cs=new Set(carry);
- S={k,t,l,q:all.map((x,i)=>({x,first:true,carry:cs.has(x),id:`${tk}-l${l}-q${String(i+1).padStart(2,'0')}`})),i:0,pts:0,right:0,okKeys:new Set(),wrongs:[],keys:(k=='mat'||k=='zeka')?[]:(q.keys||all.map(qk)),tm:[]};ask()}
+ S={k,t,l,q:all.map((x,i)=>({x,first:true,carry:cs.has(x),id:`${tk}-l${l}-q${String(i+1).padStart(2,'0')}`})),i:0,pts:0,right:0,streak:0,okKeys:new Set(),wrongs:[],keys:(k=='mat'||k=='zeka')?[]:(q.keys||all.map(qk)),tm:[]};ask()}
 /* ===== zeka etkileşim motorları: cmd, mem, fill ===== */
 const clr=()=>{if(S&&S.tm)S.tm.forEach(clearTimeout);if(S)S.tm=[]};
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);(S.tm=S.tm||[]).push(id);return id};
@@ -1546,7 +1736,7 @@ function ask(){
  clr();
  const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
  app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card">${pic?`<div class="${t=='d'?'pas':'pic'}" id="mp">${pic}</div>`:''}<p id="mt">${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
- $('#x').onclick=()=>{clr();path(S.k,S.t)};$('#r').onclick=()=>it.x[6]?say(it.x[6],S.k=='en'):say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
+ $('#x').onclick=()=>{clr();stopMotivationVoice();path(S.k,S.t)};$('#r').onclick=()=>it.x[6]?say(it.x[6],S.k=='en'):say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
  const z=$('#z');
  if(t=='cmd')cmdUI(z,a);if(t=='mem')memUI(z,it);if(t=='fill')fillUI(z,a);
  if(t=='c'||t=='t'||t=='v'||t=='d'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
@@ -1601,6 +1791,8 @@ function result(ok,good,half){
  const it=S.q[S.i],key=qk(it.x);
  app.querySelectorAll('#z button').forEach(b=>b.disabled=true);
  beep(ok);
+ S.streak=ok?(S.streak||0)+1:0;
+ speakResult(ok,half,S.streak);
  if(ok){party();S.pts+=it.first?(half?5:10):5;if(it.first){S.right+=half?.5:1;S.okKeys.add(key)}}
  else{S.q.push({x:it.x,first:false,again:true});if(it.first)S.wrongs.push(it.x)}
  const h=it.x[4];
@@ -1617,6 +1809,7 @@ function finish(){
  u.lastPlayed=new Date().toISOString();
  save();
  if(pass)party();
+ speakFinish(pass);
  app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${String(S.right).replace('.',',')}/${TQ} doğru</p><p>+${gain} 💎 (ilk denemedeki doğru sayısı kadar elmas)</p>${pass?'':'<p>Geçmek için en az 7 doğru gerekir.</p>'}${pass&&lvDone(u,S.k,S.t)==10?'<p>🎉 Bu temayı bitirdin! İstediğin başka bir temayı seçebilirsin.</p>':''}<button class="big" id="ok">Devam</button>`;
  $('#ok').onclick=()=>path(S.k,S.t)}
 function closeShopModal(){const m=$('#shop-ov');if(m)m.remove()}
@@ -1653,8 +1846,16 @@ function profile(sMsg='',sKind=''){
   const lock=(!own&&!isSel)?'<span class="av-lock" aria-hidden="true">🔒</span>':'';
   const aria=`${nm}, ${own?'açık':`${p} elmas`}${isSel?', seçili':(!own&&!can?', yetersiz elmas':'')}`;
   return`<button type="button" class="av-tile ${cls}" data-av="${esc(a)}" aria-label="${esc(aria)}">${lock}${badge}<span class="av-ico">${a}</span><span class="av-nm">${esc(nm)}</span></button>`}).join('');
- app.innerHTML=bar()+`<div class="pic">${esc(u.av)}</div><h2>${esc(uName(me,u))}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ikS||d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}/${d.T.filter(x=>isOpen(k,x)).length*10}</span></div>`).join('')}</div><section class="shop-card" aria-labelledby="shop-h"><div class="shop-head"><h3 id="shop-h">🛍️ Avatar Mağazası</h3><div class="shop-stats"><span class="shop-pill gem">💎 ${u.gem}</span><span class="shop-pill own">${ownedCnt}/${SHOP.length} özel açık</span>${affordCnt?`<span class="shop-pill" style="border-color:var(--sun);color:#ffe484">${affordCnt} alınabilir</span>`:''}</div></div><div id="shop-msg" class="shop-msg${sKind?' '+sKind:''}" aria-live="polite">${esc(sMsg)}</div><div class="shop-sub"><span>Ücretsiz Avatarlar</span><span class="muted">${AV.length} adet</span></div><div class="shop-grid free">${freeHtml}</div><div class="shop-sub"><span>Özel Avatarlar</span><span class="muted">${SHOP.length} adet · 10–2000 💎</span></div><div class="shop-grid paid">${paidHtml}</div></section><div class="card"><h3>🔑 Şifre değiştir</h3><input id="p0" type="password" placeholder="Mevcut şifre" ${inp}><input id="p1" type="password" placeholder="Yeni şifre (en az 3 karakter)" ${inp}><input id="p2" type="password" placeholder="Yeni şifre (tekrar)" ${inp}><button class="big" id="pc">Şifreyi kaydet</button><p id="pm"></p></div><button class="big" id="out">Oyuncu değiştir</button>`;
+ app.innerHTML=bar()+`<div class="pic">${esc(u.av)}</div><h2>${esc(uName(me,u))}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ikS||d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}/${d.T.filter(x=>isOpen(k,x)).length*10}</span></div>`).join('')}</div><div class="card"><button type="button" id="voice-tgl" class="voice-tgl${db.voice!==false?' on':''}" aria-pressed="${db.voice!==false?'true':'false'}">🗣️ Sesli geri bildirim: ${db.voice!==false?'Açık':'Kapalı'}</button></div><section class="shop-card" aria-labelledby="shop-h"><div class="shop-head"><h3 id="shop-h">🛍️ Avatar Mağazası</h3><div class="shop-stats"><span class="shop-pill gem">💎 ${u.gem}</span><span class="shop-pill own">${ownedCnt}/${SHOP.length} özel açık</span>${affordCnt?`<span class="shop-pill" style="border-color:var(--sun);color:#ffe484">${affordCnt} alınabilir</span>`:''}</div></div><div id="shop-msg" class="shop-msg${sKind?' '+sKind:''}" aria-live="polite">${esc(sMsg)}</div><div class="shop-sub"><span>Ücretsiz Avatarlar</span><span class="muted">${AV.length} adet</span></div><div class="shop-grid free">${freeHtml}</div><div class="shop-sub"><span>Özel Avatarlar</span><span class="muted">${SHOP.length} adet · 10–2000 💎</span></div><div class="shop-grid paid">${paidHtml}</div></section><div class="card"><h3>🔑 Şifre değiştir</h3><input id="p0" type="password" placeholder="Mevcut şifre" ${inp}><input id="p1" type="password" placeholder="Yeni şifre (en az 3 karakter)" ${inp}><input id="p2" type="password" placeholder="Yeni şifre (tekrar)" ${inp}><button class="big" id="pc">Şifreyi kaydet</button><p id="pm"></p></div><button class="big" id="out">Oyuncu değiştir</button>`;
  wire();
+ $('#voice-tgl').onclick=e=>{
+  db.voice=!(db.voice!==false);
+  saveLocal();
+  if(!db.voice)stopMotivationVoice();
+  const b=e.currentTarget;
+  b.classList.toggle('on',db.voice);
+  b.setAttribute('aria-pressed',db.voice?'true':'false');
+  b.textContent=`🗣️ Sesli geri bildirim: ${db.voice?'Açık':'Kapalı'}`};
  app.querySelectorAll('[data-av]').forEach(btn=>btn.onclick=()=>{
   const a=btn.dataset.av,it=SHOP_MAP[a];
   if(it&&!u.own.includes(a)){
