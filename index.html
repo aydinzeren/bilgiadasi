@@ -146,6 +146,55 @@ nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .voice-tgl.on{background:var(--main);border-color:var(--main-hi);color:#fff;box-shadow:0 4px 0 var(--main-dk)}
 .voice-tgl.on:hover:not(:disabled){background:var(--main-hi)}
 .voice-tgl:not(.on):hover:not(:disabled){background:#285178}
+/* ===== 10'LUK BOZMA VE ELDELİ TOPLAMA ATÖLYESİ ===== */
+.op-wrap{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.op-title{margin:0;font-size:clamp(18px,4.5vw,21px);font-weight:700;color:#fff;line-height:1.25}
+.op-stage{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:2px 0}
+.op-blocks{background:#0c2032;border:2px solid var(--bd);border-radius:18px;padding:8px 6px;flex:1 1 210px;min-width:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.op-blocks svg{max-width:100%;height:auto;display:block}
+.op-blbl{font-size:13px;font-weight:700;color:var(--muted);line-height:1.2}
+.op-tbl-box{background:#0c2032;border:2px solid var(--bd);border-radius:18px;padding:8px 10px;flex:0 1 154px;min-width:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.op-tbl{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 auto}
+.op-tbl th{font-size:12px;font-weight:800;padding:1px 8px;letter-spacing:.4px}
+.op-tbl th.th-o{color:#6cc2ff}
+.op-tbl th.th-b{color:#ffd166}
+.op-tbl td{font-size:28px;font-weight:800;padding:1px 8px;text-align:center;line-height:1.15;min-width:34px;position:relative}
+.op-tbl td.sgn{font-size:24px;color:var(--sun);min-width:20px;padding:0 3px 0 0}
+.op-tbl tr.op-ln td{border-bottom:3px solid #eef7ff;padding-bottom:4px}
+.op-tbl tr.op-res td{padding-top:4px;color:#9be7ff}
+.op-tbl tr.op-res td.ok-d{color:#4ade80}
+.op-tbl .op-top td{font-size:16px;padding:0 3px;height:24px;vertical-align:bottom}
+.op-carry{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:var(--sun);color:#173a5e;font-size:13px;font-weight:900;animation:opPop .35s ease}
+.op-new{display:inline-block;padding:0 6px;border-radius:8px;background:var(--sun);color:#173a5e;font-size:16px;font-weight:900;animation:opPop .35s ease}
+.op-old{position:relative;color:#9bb6cc}
+.op-old::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;background:#ff5d5d;transform:rotate(-20deg);border-radius:2px}
+.op-pill{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.25;text-align:center}
+.op-pill.warn{background:#5e1d1d;border:1.5px solid #ff6b6b;color:#ffd4d4}
+.op-pill.addw{background:#4f3a07;border:1.5px solid var(--sun);color:#ffe899}
+.op-pill.okp{background:#124b2c;border:1.5px solid #34d399;color:#d1fae5}
+.op-msg{margin:2px 0;min-height:22px;font-size:16px;font-weight:700;color:#ffe899;line-height:1.3}
+.op-msg.okm{color:#86efac}
+.op-actions{display:flex;flex-direction:column;gap:8px;margin:2px 0}
+.op-act{width:100%;min-height:54px;border-radius:18px;font-size:clamp(17px,4.4vw,20px);font-weight:800;background:linear-gradient(135deg,#e09f00,#ffc933);color:#173a5e;border:3px solid #fff1a8;box-shadow:0 4px 0 #9e7000;display:flex;align-items:center;justify-content:center;gap:8px}
+.op-act:hover:not(:disabled){background:linear-gradient(135deg,#f0b010,#ffd659)}
+.op-act:disabled{background:#174736;color:#9ef0be;border-color:#2ab866;box-shadow:none;opacity:.95;cursor:default}
+.op-act.pulse{animation:opPulse 1.5s infinite}
+.op-subbtn{width:100%;min-height:48px;border-radius:14px;font-size:16px;font-weight:700;background:var(--card2);color:var(--ink);border:2px solid var(--main-hi);box-shadow:0 3px 0 #0a1b2b;padding:6px 12px}
+.op-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
+.op-opts button{min-height:56px;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:18px;padding:8px 12px;width:100%}
+.op-opts button.pre{opacity:.58;border-style:dashed}
+.op-pop{animation:opPop .38s cubic-bezier(.2,1.3,.3,1)}
+.kc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0;text-align:left}
+.kc-box{background:#0c2032;border:1.5px solid var(--bd);border-radius:16px;padding:12px}
+.kc-box h4{margin:0 0 6px;color:#ffd166;font-size:18px}
+.kc-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.kc-row svg{max-width:100%;height:auto}
+.kc-steps{margin:6px 0 0;padding-left:20px;font-size:16px;line-height:1.45}
+.kc-steps li{margin:3px 0}
+@keyframes opPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes opPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,51,.55),0 4px 0 #9e7000}50%{box-shadow:0 0 0 8px rgba(255,201,51,0),0 4px 0 #9e7000}}
+@media(prefers-reduced-motion:reduce){.op-act.pulse,.op-pop,.op-carry,.op-new{animation:none}}
+@media(max-width:380px){.op-tbl td{font-size:24px;padding:1px 6px}.op-tbl-box{flex:1 1 130px}.op-blocks{flex:1 1 180px}}
 </style>
 </head>
 <body>
@@ -282,7 +331,7 @@ function ensureU(u){
  for(const k of Object.keys(u.wrongQueue))if(!Array.isArray(u.wrongQueue[k]))u.wrongQueue[k]=Object.values(u.wrongQueue[k]||{});
  u.seen=u.seen.slice(-600);
  return u}
-const MT=['Sayılar ve Nicelikler (1)','Sayılar ve Nicelikler (2)','İşlemlerden Cebirsel Düşünmeye','Nesnelerin Geometrisi (1)','Nesnelerin Geometrisi (2)','Eşlik ve Benzerlik','Veriye Dayalı Araştırma','Problemler'];
+const MT=['Sayılar ve Nicelikler (1)','Sayılar ve Nicelikler (2)','İşlemlerden Cebirsel Düşünmeye','Nesnelerin Geometrisi (1)','Nesnelerin Geometrisi (2)','Eşlik ve Benzerlik','Veriye Dayalı Araştırma','Problemler',"10'luk Bozma ve Eldeli Toplama"];
 const NM=[['Elif',"Elif'te"],['Can',"Can'da"],['Zeynep',"Zeynep'te"],['Mert',"Mert'te"],['Ada',"Ada'da"]],ES=['kalem','bilye','çıkartma','kitap','balon','boncuk'];
 const u_=(e,a,b)=>a+Math.round((b-a)*e/10);
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" width="${Math.min(300,w*2)}" role="img" aria-label="${l}">${b}</svg>`;
@@ -319,6 +368,203 @@ const PL=[['Okul','okulun'],['Park','parkın'],['Market','marketin'],['Kütüpha
 const AN=[['🐱','Kedinin'],['🐶','Köpeğin'],['🐰','Tavşanın'],['🐸','Kurbağanın'],['🐼','Pandanın'],['🦊','Tilkinin']];
 const FR=[['Elma','🍎'],['Muz','🍌'],['Çilek','🍓'],['Kiraz','🍒'],['Armut','🍐']];
 const dat=(e,k)=>{const f=mix(FR).slice(0,k),mx=u_(e,6,12),v=mix([...Array(mx-1).keys()].map(x=>x+2)).slice(0,k);return{n:f.map(x=>x[0]),em:f.map(x=>x[1]),v}};
+
+/* ===== GÖRSEL ONLUK BOZMA VE ELDELİ TOPLAMA YARDIMCILARI ===== */
+const beepRegroup=carry=>{if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(carry?[440,554,659]:[523,440,587]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.09);o.stop(c.currentTime+i*.09+.09)})}catch(e){}};
+const subP0=e=>{const ta=R(2,e<3.5?4:e<7?7:9),ub=R(1,9),tb=e<3.5?0:R(1,ta-1);return[ta*10,tb*10+ub]};
+const smartSubOpts=(a,b)=>{const ans=a-b,ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,cand=[ans+10,(ta-tb)*10+Math.abs(ua-ub),ans-10,ans+1,ans-1,ans+2,ans-2,ans+9];const d=[];for(const v of cand){if(v>=0&&v<=99&&v!==ans&&!d.includes(v))d.push(v);if(d.length==3)break}return[ans,...d]};
+const smartAddOpts=(a,b)=>{const ans=a+b,cand=[ans-10,ans+10,ans+1,ans-1,ans+2,ans-2,ans-9,ans+9];const d=[];for(const v of cand){if(v>=0&&v<=110&&v!==ans&&!d.includes(v))d.push(v);if(d.length==3)break}return[ans,...d]};
+function colOpSvg(a,b,op,mode='plain',shown=null){
+ const ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,isSub=op=='-',res=isSub?a-b:a+b,rt=res/10|0,ru=res%10;
+ const sT=shown!=null?(shown>=10?String(shown/10|0):''):(mode=='borrow-solved'||mode=='carry-solved'?(rt?String(rt):''):'?');
+ const sU=shown!=null?String(shown%10):(mode=='borrow-solved'||mode=='carry-solved'||mode=='carry-done'?String(ru):'?');
+ const showOldB=mode=='borrow-done'||mode=='borrow-solved';
+ const showAskB=mode=='borrow-ask',showAskC=mode=='carry-ask';
+ const showCarry=mode=='carry-done'||mode=='carry-solved';
+ let g=`<rect x="2" y="2" width="124" height="118" rx="14" fill="#0c2032" stroke="#2c5678" stroke-width="2"/>`;
+ g+=`<text x="58" y="18" font-size="11" font-weight="800" text-anchor="middle" fill="#6cc2ff">O</text><text x="96" y="18" font-size="11" font-weight="800" text-anchor="middle" fill="#ffd166">B</text>`;
+ if(showAskB){
+  g+=`<path d="M58,28 Q77,16 94,28" fill="none" stroke="#ffc933" stroke-width="2.2" marker-end="" stroke-dasharray="3 2"/><polygon points="96,30 89,29 93,23" fill="#ffc933"/>`;
+  g+=`<rect x="78" y="31" width="36" height="47" rx="6" fill="#ff5d5d24" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+ }
+ if(showAskC){
+  g+=`<rect x="78" y="30" width="36" height="48" rx="6" fill="#ffc93322" stroke="#ffc933" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+ }
+ if(showOldB){
+  g+=`<rect x="44" y="21" width="28" height="18" rx="6" fill="#ffc933"/><text x="58" y="34" font-size="13" font-weight="900" text-anchor="middle" fill="#173a5e">${ta-1}</text>`;
+  g+=`<rect x="80" y="21" width="32" height="18" rx="6" fill="#ffc933"/><text x="96" y="34" font-size="13" font-weight="900" text-anchor="middle" fill="#173a5e">${ua+10}</text>`;
+ }
+ if(showCarry){
+  g+=`<rect x="43" y="21" width="30" height="18" rx="9" fill="#ffc933"/><text x="58" y="34" font-size="12" font-weight="900" text-anchor="middle" fill="#173a5e">+1</text>`;
+ }
+ g+=`<text x="58" y="59" font-size="24" font-weight="800" text-anchor="middle" fill="${showOldB?'#8eb0cb':'#eef7ff'}">${ta}</text>`;
+ g+=`<text x="96" y="59" font-size="24" font-weight="800" text-anchor="middle" fill="${showOldB?'#8eb0cb':'#eef7ff'}">${ua}</text>`;
+ if(showOldB){
+  g+=`<line x1="48" y1="56" x2="68" y2="44" stroke="#ff5d5d" stroke-width="2.6" stroke-linecap="round"/>`;
+  g+=`<line x1="86" y1="56" x2="106" y2="44" stroke="#ff5d5d" stroke-width="2.6" stroke-linecap="round"/>`;
+ }
+ g+=`<text x="26" y="83" font-size="24" font-weight="800" text-anchor="middle" fill="#ffc933">${isSub?'−':'+'}</text>`;
+ g+=`<text x="58" y="83" font-size="24" font-weight="800" text-anchor="middle" fill="#eef7ff">${tb||''}</text>`;
+ g+=`<text x="96" y="83" font-size="24" font-weight="800" text-anchor="middle" fill="#eef7ff">${ub}</text>`;
+ g+=`<line x1="16" y1="90" x2="112" y2="90" stroke="#eef7ff" stroke-width="2.6" stroke-linecap="round"/>`;
+ const rc=shown!=null?'#9be7ff':(mode=='borrow-solved'||mode=='carry-solved'?'#4ade80':'#9be7ff');
+ g+=`<text x="58" y="112" font-size="24" font-weight="900" text-anchor="middle" fill="${rc}">${sT}</text>`;
+ g+=`<text x="96" y="112" font-size="24" font-weight="900" text-anchor="middle" fill="${mode=='carry-done'?'#ffd166':rc}">${sU}</text>`;
+ if(showAskB)g+=`<text x="96" y="16" font-size="11" font-weight="800" text-anchor="middle" fill="#ffd166">B</text>`;
+ const lbl=`${a} ${isSub?'eksi':'artı'} ${b}`;
+ return `<svg viewBox="0 0 128 122" width="144" style="max-width:100%;height:auto;vertical-align:middle" role="img" aria-label="${lbl}">${g}</svg>`;
+}
+function borrowSvg(a,b,phase='before',showCross=false,anim=false,showAns=false){
+ const ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10;
+ const barStep=14,barX=8,gap=20,ux=barX+ta*barStep+gap,uW=62,W=Math.max(ux+uW+8,160),H=phase=='split'?84:76;
+ let g='';
+ g+=`<text x="${barX+ta*barStep/2}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#6cc2ff">ONLUK</text>`;
+ g+=`<text x="${ux+27}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffd166">BİRLİK</text>`;
+ if(phase=='before'){
+  for(let i=0;i<ta;i++){
+   const isLast=i==ta-1,x=barX+i*barStep;
+   g+=`<rect x="${x}" y="16" width="11" height="44" rx="2.5" fill="#2d8fdd"${isLast?' stroke="#ffc933" stroke-width="2" stroke-dasharray="3 2"':''}/>`;
+   if(isLast)g+=`<line x1="${x+12}" y1="38" x2="${ux-5}" y2="38" stroke="#ffc933" stroke-width="2" stroke-dasharray="3 2"/><polygon points="${ux-2},38 ${ux-8},34 ${ux-8},42" fill="#ffc933"/>`;
+  }
+  if(ua==0){
+   g+=`<rect x="${ux}" y="22" width="46" height="30" rx="6" fill="none" stroke="#6d92b0" stroke-width="1.5" stroke-dasharray="3 2"/><text x="${ux+23}" y="41" font-size="11" font-weight="700" text-anchor="middle" fill="#8eb0cb">0</text>`;
+  }else{
+   for(let j=0;j<ua;j++){
+    g+=`<rect x="${ux+(j%5)*11}" y="${j<5?20:32}" width="9" height="9" rx="2" fill="#ffb02e"/>`;
+   }
+  }
+  g+=`<text x="${barX+ta*barStep/2}" y="71" font-size="10" font-weight="700" text-anchor="middle" fill="#a9c7de">${ta} onluk</text>`;
+  g+=`<text x="${ux+27}" y="71" font-size="10" font-weight="700" text-anchor="middle" fill="#a9c7de">${ua} birlik</text>`;
+ }else{
+  for(let i=0;i<ta-1;i++){
+   const x=barX+i*barStep,cr=showCross&&i<tb;
+   g+=`<rect x="${x}" y="16" width="11" height="44" rx="2.5" fill="#2d8fdd" opacity="${cr?'.32':'1'}"/>`;
+   if(cr)g+=`<line x1="${x}" y1="22" x2="${x+11}" y2="54" stroke="#ff5d5d" stroke-width="2.4" stroke-linecap="round"/><line x1="${x+11}" y1="22" x2="${x}" y2="54" stroke="#ff5d5d" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+  const gx=barX+(ta-1)*barStep;
+  g+=`<rect x="${gx}" y="16" width="11" height="44" rx="2.5" fill="#2d8fdd24" stroke="#ffc933" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+  g+=`<path d="M${gx+12},40 Q${gx+19},48 ${ux-5},50" fill="none" stroke="#ffc933" stroke-width="2"/><polygon points="${ux-2},50 ${ux-8},46 ${ux-8},54" fill="#ffc933"/>`;
+  const coords=[];
+  for(let j=0;j<ua;j++)coords.push({x:ux+(j%5)*11,y:j<5?16:27,nw:false});
+  const baseY=ua>0?41:28;
+  for(let j=0;j<10;j++)coords.push({x:ux+(j%5)*11,y:baseY+(j<5?0:11),nw:true});
+  g+=`<rect x="${ux-3}" y="${baseY-3}" width="59" height="26" rx="5" fill="#ffc93314" stroke="#ffc933" stroke-width="1" stroke-dasharray="3 2"${anim?' class="op-pop"':''}/>`;
+  if(anim)g+=`<g class="op-pop">`;
+  coords.forEach((c,idx)=>{
+   const cr=showCross&&idx<ub;
+   g+=`<rect x="${c.x}" y="${c.y}" width="9" height="9" rx="2" fill="${c.nw?'#ffd166':'#ffb02e'}" stroke="${c.nw?'#9e7000':'none'}" stroke-width="${c.nw?'.8':'0'}" opacity="${cr?'.28':'1'}"/>`;
+   if(cr)g+=`<line x1="${c.x}" y1="${c.y}" x2="${c.x+9}" y2="${c.y+9}" stroke="#ff5d5d" stroke-width="2" stroke-linecap="round"/><line x1="${c.x+9}" y1="${c.y}" x2="${c.x}" y2="${c.y+9}" stroke="#ff5d5d" stroke-width="2" stroke-linecap="round"/>`;
+  });
+  if(anim)g+=`</g>`;
+  g+=`<text x="${ux+27}" y="${baseY+32}" font-size="8.5" font-weight="800" text-anchor="middle" fill="#ffd166">+10 yeni birlik</text>`;
+  const tLbl=showCross?(showAns?`Kalan: ${ta-1-tb} onluk`:`${tb} onluk çıkarıldı`):`${ta-1} onluk`;
+  const uLbl=showCross?(showAns?`Kalan: ${ua+10-ub} birlik`:`${ub} birlik çıkarıldı`):`${ua+10} birlik`;
+  g+=`<text x="${barX+(ta-1)*barStep/2}" y="71" font-size="9.5" font-weight="700" text-anchor="middle" fill="${showCross&&showAns?'#4ade80':'#a9c7de'}">${tLbl}</text>`;
+  if(showCross&&showAns)g+=`<text x="${ux+27}" y="82" font-size="9.5" font-weight="800" text-anchor="middle" fill="#4ade80">${uLbl}</text>`;
+  else g+=`<text x="${barX+ta*barStep/2+8}" y="82" font-size="9" font-weight="700" text-anchor="middle" fill="#a9c7de">${uLbl}</text>`;
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(310,Math.round(W*1.35))}" style="max-width:100%;height:auto" role="img" aria-label="${a} için onluk ve birlik blokları">${g}</svg>`;
+}
+function carrySvg(a,b,phase='before',anim=false){
+ const ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,sumU=ua+ub,leftU=sumU-10;
+ const totalT=ta+tb+(phase=='after'?1:0),barStep=13,barX=10;
+ const maxCols=phase=='before'?Math.max(ta,tb,2):Math.max(totalT,3);
+ const sepX=barX+maxCols*barStep+16,uW=phase=='before'?(leftU>0?116:64):Math.max(60,leftU>5?60:60),W=Math.max(sepX+uW+8,185),H=86;
+ let g='';
+ g+=`<text x="${barX+maxCols*barStep/2}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#6cc2ff">ONLUK</text>`;
+ g+=`<text x="${sepX+uW/2-4}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffd166">BİRLİK</text>`;
+ if(phase=='before'){
+  for(let i=0;i<ta;i++)g+=`<rect x="${barX+i*barStep}" y="18" width="10" height="24" rx="2" fill="#2d8fdd"/>`;
+  for(let i=0;i<tb;i++)g+=`<rect x="${barX+i*barStep}" y="48" width="10" height="24" rx="2" fill="#3fa3f5"/>`;
+  g+=`<text x="${barX-2}" y="53" font-size="13" font-weight="900" fill="#ffc933" text-anchor="middle">+</text>`;
+  g+=`<rect x="${sepX-3}" y="18" width="60" height="29" rx="6" fill="#ffc93318" stroke="#ffc933" stroke-width="1.8" stroke-dasharray="3 2"/>`;
+  for(let j=0;j<10;j++){
+   const fromA=j<ua;
+   g+=`<rect x="${sepX+(j%5)*11}" y="${j<5?22:34}" width="9" height="9" rx="2" fill="${fromA?'#ffb02e':'#ffd875'}"/>`;
+  }
+  g+=`<text x="${sepX+27}" y="58" font-size="8.5" font-weight="800" text-anchor="middle" fill="#ffd166">10 birlik = 1 onluk</text>`;
+  if(leftU>0){
+   for(let j=0;j<leftU;j++)g+=`<rect x="${sepX+64+(j%5)*11}" y="${j<5?22:34}" width="9" height="9" rx="2" fill="#ffd875"/>`;
+   g+=`<text x="${sepX+64+Math.min(leftU,5)*5.5}" y="58" font-size="8.5" font-weight="700" text-anchor="middle" fill="#a9c7de">+${leftU}</text>`;
+  }
+  g+=`<text x="${barX+maxCols*barStep/2}" y="82" font-size="9.5" font-weight="700" text-anchor="middle" fill="#a9c7de">${ta}+${tb} onluk</text>`;
+  g+=`<text x="${sepX+uW/2-4}" y="82" font-size="9.5" font-weight="700" text-anchor="middle" fill="#a9c7de">${ua}+${ub}=${sumU} birlik</text>`;
+ }else{
+  const baseT=ta+tb;
+  for(let i=0;i<baseT;i++)g+=`<rect x="${barX+i*barStep}" y="20" width="10" height="44" rx="2.5" fill="#2d8fdd"/>`;
+  const nx=barX+baseT*barStep;
+  g+=`<g${anim?' class="op-pop"':''}><rect x="${nx}" y="18" width="11" height="46" rx="2.5" fill="#32a8e2" stroke="#ffc933" stroke-width="2"/><text x="${nx+5.5}" y="14" font-size="9.5" font-weight="900" text-anchor="middle" fill="#ffc933">+1</text></g>`;
+  g+=`<path d="M${sepX-4},42 L${nx+14},42" stroke="#ffc933" stroke-width="1.8" stroke-dasharray="3 2"/><polygon points="${nx+12},42 ${nx+17},38 ${nx+17},46" fill="#ffc933"/>`;
+  if(leftU==0){
+   g+=`<rect x="${sepX}" y="26" width="46" height="30" rx="6" fill="none" stroke="#6d92b0" stroke-width="1.5" stroke-dasharray="3 2"/><text x="${sepX+23}" y="45" font-size="11" font-weight="700" text-anchor="middle" fill="#8eb0cb">0</text>`;
+  }else{
+   for(let j=0;j<leftU;j++)g+=`<rect x="${sepX+(j%5)*11}" y="${j<5?28:40}" width="9" height="9" rx="2" fill="#ffd875"/>`;
+  }
+  g+=`<text x="${barX+totalT*barStep/2}" y="78" font-size="9.5" font-weight="800" text-anchor="middle" fill="#6cc2ff">${baseT}+1 onluk</text>`;
+  g+=`<text x="${sepX+24}" y="78" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffd166">${leftU} birlik</text>`;
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(310,Math.round(W*1.35))}" style="max-width:100%;height:auto" role="img" aria-label="${a} artı ${b} için onluk ve birlik blokları">${g}</svg>`;
+}
+function bondSvg(total,leftTxt,rightTxt){
+ let g=`<line x1="100" y1="36" x2="54" y2="66" stroke="#6cc2ff" stroke-width="3"/><line x1="100" y1="36" x2="146" y2="66" stroke="#ffd166" stroke-width="3"/>`;
+ g+=`<circle cx="100" cy="24" r="21" fill="#13808f" stroke="#eef7ff" stroke-width="2.5"/><text x="100" y="31" font-size="19" font-weight="900" text-anchor="middle" fill="#fff">${total}</text>`;
+ g+=`<rect x="10" y="62" width="84" height="34" rx="10" fill="${String(leftTxt).includes('?')?'#523a08':'#0c2032'}" stroke="${String(leftTxt).includes('?')?'#ffc933':'#6cc2ff'}" stroke-width="2.2"/><text x="52" y="84" font-size="13" font-weight="800" text-anchor="middle" fill="${String(leftTxt).includes('?')?'#ffe484':'#eef7ff'}">${leftTxt}</text>`;
+ g+=`<rect x="106" y="62" width="84" height="34" rx="10" fill="${String(rightTxt).includes('?')?'#523a08':'#0c2032'}" stroke="${String(rightTxt).includes('?')?'#ffc933':'#ffd166'}" stroke-width="2.2"/><text x="148" y="84" font-size="13" font-weight="800" text-anchor="middle" fill="${String(rightTxt).includes('?')?'#ffe484':'#eef7ff'}">${rightTxt}</text>`;
+ return `<svg viewBox="0 0 200 104" width="240" style="max-width:100%;height:auto" role="img" aria-label="${total} sayı bağı">${g}</svg>`;
+}
+function subvizUI(z,it){
+ const cfg=it.x[3],{a,b,ans}=cfg,ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,opts=mix(cfg.opts);
+ let borrowed=false,crossed=false;
+ const draw=()=>{
+  const topO=borrowed?`<span class="op-new">${ta-1}</span>`:'';
+  const topB=borrowed?`<span class="op-new">${ua+10}</span>`:'';
+  const dO=borrowed?`<span class="op-old">${ta}</span>`:ta;
+  const dB=borrowed?`<span class="op-old">${ua}</span>`:ua;
+  const pill=borrowed?`<span class="op-pill okp">✅ ${ua+10} ≥ ${ub} • Çıkar!</span>`:`<span class="op-pill warn">⚠ ${ua} &lt; ${ub} • Komşudan al</span>`;
+  const crossLbl=tb?`(${tb} onluk, ${ub} birlik)`:`(${ub} birlik)`;
+  z.innerHTML=`<div class="card op-wrap"><p class="op-title">${it.x[1]}</p><div class="op-stage"><div class="op-blocks">${borrowSvg(a,b,borrowed?'split':'before',crossed,borrowed)}<div class="op-blbl">${borrowed?`Şimdi: ${ta-1} onluk, ${ua+10} birlik`:`${ta} onluk ve ${ua} birlik`}</div></div><div class="op-tbl-box"><table class="op-tbl" aria-label="Alt alta çıkarma tablosu"><thead><tr><th></th><th class="th-o">O</th><th class="th-b">B</th></tr></thead><tbody><tr class="op-top"><td></td><td>${topO}</td><td>${topB}</td></tr><tr><td></td><td>${dO}</td><td>${dB}</td></tr><tr class="op-ln"><td class="sgn">−</td><td>${tb||''}</td><td>${ub}</td></tr><tr class="op-res"><td></td><td>?</td><td>?</td></tr></tbody></table>${pill}</div></div><p class="op-msg${borrowed?' okm':''}" id="op-msg" aria-live="polite">${borrowed?(crossed?`Üstü çizilmeyen blokları say ve sonucu seç!`:`Harika! 10'luk bozuldu. Şimdi ${a} − ${b} sonucunu seç!`):`Birlikler yetmiyor! Önce komşudan 10'luk al.`}</p><div class="op-actions"><button type="button" class="op-act${borrowed?'':' pulse'}" id="op-go" ${borrowed?'disabled':''}>${borrowed?"✅ Komşudan 10'luk Alındı":"🤝 Komşudan 10'luk Al"}</button>${borrowed?`<button type="button" class="op-subbtn" id="op-cr">${crossed?'↺ Çizgi İşaretini Kaldır':`✂️ Çıkarılanları İşaretle ${crossLbl}`}</button>`:''}</div><div class="op-opts">${opts.map(v=>`<button type="button" class="op-ans${borrowed?'':' pre'}" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  const go=$('#op-go'),cr=$('#op-cr');
+  if(go&&!borrowed)go.onclick=()=>{borrowed=true;beepRegroup(false);draw()};
+  if(cr)cr.onclick=()=>{crossed=!crossed;draw()};
+  z.querySelectorAll('.op-ans').forEach(bt=>bt.onclick=()=>{
+   const v=+bt.dataset.v;
+   if(!borrowed){beep(false);const gBtn=$('#op-go');gBtn.classList.remove('shake');void gBtn.offsetWidth;gBtn.classList.add('shake');$('#op-msg').textContent="Önce 'Komşudan 10'luk Al' düğmesine dokun!";return}
+   const ok=v===ans;
+   bt.className='op-ans '+(ok?'ok':'no');
+   if(!ok){
+    z.querySelectorAll('.op-ans').forEach(x=>{if(+x.dataset.v===ans)x.classList.add('ok')});
+    if(v===ans+10)it.x[4]=`Komşudan 1 onluk aldığımız için onlar basamağı 1 azalır (${ta} → ${ta-1}). Doğru cevap ${ans}!`;
+    else if(v===(ta-tb)*10+Math.abs(ua-ub))it.x[4]=`Küçük birlikten büyüğü ters çıkaramayız! Önce komşudan 10 birlik alıp ${ua+10} − ${ub} = ${ua+10-ub} yapmalıyız.`;
+   }
+   result(ok,String(ans));
+  });
+ };
+ draw();
+}
+function addvizUI(z,it){
+ const cfg=it.x[3],{a,b,ans}=cfg,ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,sumU=ua+ub,leftU=sumU-10,opts=mix(cfg.opts);
+ let bundled=false;
+ const draw=()=>{
+  const carry=bundled?`<span class="op-carry">Elde +1</span>`:'';
+  const pill=bundled?`<span class="op-pill okp">✅ 10 birlik → 1 onluk</span>`:`<span class="op-pill addw">${ua}+${ub}=${sumU} • 1 onluk yap!</span>`;
+  z.innerHTML=`<div class="card op-wrap"><p class="op-title">${it.x[1]}</p><div class="op-stage"><div class="op-blocks">${carrySvg(a,b,bundled?'after':'before',bundled)}<div class="op-blbl">${bundled?`Birlikte: ${leftU}, elde +1 onluk!`:`10 birlik bir onluk olur`}</div></div><div class="op-tbl-box"><table class="op-tbl" aria-label="Alt alta toplama tablosu"><thead><tr><th></th><th class="th-o">O</th><th class="th-b">B</th></tr></thead><tbody><tr class="op-top"><td></td><td>${carry}</td><td></td></tr><tr><td></td><td>${ta}</td><td>${ua}</td></tr><tr class="op-ln"><td class="sgn">+</td><td>${tb||''}</td><td>${ub}</td></tr><tr class="op-res"><td></td><td>?</td><td class="${bundled?'ok-d':''}">${bundled?leftU:'?'}</td></tr></tbody></table>${pill}</div></div><p class="op-msg${bundled?' okm':''}" id="op-msg" aria-live="polite">${bundled?`Süper! Elde +1 onluğu eklemeyi unutma. ${a} + ${b} kaç eder?`:`Birlikler 10'u buldu! Önce 10 birliği 1 onluk yap.`}</p><div class="op-actions"><button type="button" class="op-act${bundled?'':' pulse'}" id="op-go" ${bundled?'disabled':''}>${bundled?'✅ 10 Birlik → 1 Onluk Yapıldı (+1)':'🧲 10 Birliği 1 Onluk Yap (Elde +1)'}</button></div><div class="op-opts">${opts.map(v=>`<button type="button" class="op-ans${bundled?'':' pre'}" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  const go=$('#op-go');
+  if(go&&!bundled)go.onclick=()=>{bundled=true;beepRegroup(true);draw()};
+  z.querySelectorAll('.op-ans').forEach(bt=>bt.onclick=()=>{
+   const v=+bt.dataset.v;
+   if(!bundled){beep(false);const gBtn=$('#op-go');gBtn.classList.remove('shake');void gBtn.offsetWidth;gBtn.classList.add('shake');$('#op-msg').textContent="Önce '10 Birliği 1 Onluk Yap' düğmesine dokun!";return}
+   const ok=v===ans;
+   bt.className='op-ans '+(ok?'ok':'no');
+   if(!ok){
+    z.querySelectorAll('.op-ans').forEach(x=>{if(+x.dataset.v===ans)x.classList.add('ok')});
+    if(v===ans-10)it.x[4]=`Elde +1 onluğu onlar basamağına eklemeyi unutma! (${ta} + ${tb} + 1 = ${ta+tb+1} onluk)`;
+   }
+   result(ok,String(ans));
+  });
+ };
+ draw();
+}
+
 const MQ=[];
 MQ[0]=[
 {s:'blok',t:'v',h:'Mavi çubuklar onluk, turuncu kareler birliktir.',f:e=>{const n=R(11,u_(e,25,99));return NV('Bloklarla gösterilen sayı kaçtır?',blocks(n),n)}},
@@ -418,6 +664,23 @@ MQ[7]=[
 {s:'sinif',t:'g',h:'Eklemeyi anlatanlar toplama, eksilmeyi anlatanlar çıkarma problemidir.',f:e=>G('Problem cümlelerini işlemine göre sınıflandır.','🧺',['Toplama','Çıkarma'],[...mix(['Sepete 5 elma daha kondu.','İki torbadaki bilyeler birleştirildi.','Üzerine 8 tane daha geldi.','Toplam kaç tane olur?']).slice(0,2).map(x=>[x,0]),...mix(['3 tanesini arkadaşına verdi.','Geriye kaç tane kaldı?','4 tanesi yendi.','Aradaki fark kaçtır?']).slice(0,2).map(x=>[x,1])])},
 {s:'cozum-dy',t:'t',h:'Sonucu kendin hesaplayıp karşılaştır.',f:e=>{const a=R(15,u_(e,30,70)),b=R(5,20),ok=R(0,1)==1,w=ok?a+b:a+b+R(1,3)*(R(0,1)?1:-1);return T(`Bir sepette ${a} elma vardı. ${b} elma daha eklendi. Sepette ${w} elma olur.`,'🧺',ok)}},
 {s:'adim-sirala',t:'o',h:'Önce problemi anlamak, sonra çözmek, en sonda kontrol etmek gerekir.',f:e=>{const a=['Problemi dikkatle oku','Verilenleri ve istenenleri bul','İşlemi seç ve çöz','Sonucu kontrol et'];a.splice(R(0,3),1);return O('Problem çözme adımlarını sırala.','🧩',a)}}];
+
+MQ[8]=[
+{s:'sub-atolye',t:'subviz',h:'Birlikler yetmiyorsa komşudan 1 onluk al. Onluk 1 azalır, birlikler 10 artar.',f:e=>{const[a,b]=subP(e),ans=a-b,q=['subviz',`${a} − ${b} işlemini yap.`,'',{a,b,ans,opts:smartSubOpts(a,b)}];q[6]=`${a} eksi ${b} kaçtır? Birlikler yetmezse komşudan onluk al düğmesine dokun.`;q[7]=`<div class="kc-row">${borrowSvg(a,b,'split',true,false,true)}${colOpSvg(a,b,'-','borrow-solved')}</div>`;return q}},
+{s:'sub-sifirli',t:'subviz',h:'Birler basamağı 0 iken komşudan 1 onluk alırsan 0 yerine 10 birlik olur.',f:e=>{const[a,b]=subP0(e),ans=a-b,q=['subviz',`${a} − ${b} işlemini yap.`,'',{a,b,ans,opts:smartSubOpts(a,b)}];q[6]=`${a} eksi ${b} kaçtır? Sıfır birlikten çıkmaz, komşudan onluk al.`;q[7]=`<div class="kc-row">${borrowSvg(a,b,'split',true,false,true)}${colOpSvg(a,b,'-','borrow-solved')}</div>`;return q}},
+{s:'add-atolye',t:'addviz',h:'Birliklerin toplamı 10 veya daha büyükse 10 birliği 1 onluk yapıp eldeye gönder (+1).',f:e=>{const[a,b]=addP(e),ans=a+b,q=['addviz',`${a} + ${b} işlemini yap.`,'',{a,b,ans,opts:smartAddOpts(a,b)}];q[6]=`${a} artı ${b} kaçtır? On birliği bir onluk yapıp eldeyi eklemeyi unutma.`;q[7]=`<div class="kc-row">${carrySvg(a,b,'after',false)}${colOpSvg(a,b,'+','carry-solved')}</div>`;return q}},
+{s:'bozma-durum',t:'v',h:'Komşudan 1 onluk alınca onluk 1 azalır, birlikler 10 artar.',f:e=>{const[a,b]=subP(e),ta=a/10|0,ua=a%10,good=`${ta-1} onluk, ${ua+10} birlik`,w1=`${ta} onluk, ${ua+10} birlik`,w2=`${ta-1} onluk, ${ua} birlik`,w3=`${Math.max(0,ta-2)} onluk, ${ua+10} birlik`;const opts=[...new Set([w1,w2,w3])].filter(x=>x!==good).slice(0,2),q=V(`${a} − ${b} işleminde komşudan 1 onluk alınca üst satırda ne olur?`,`<div class="kc-row">${borrowSvg(a,b,'before')}${colOpSvg(a,b,'-','borrow-ask')}</div>`,good,opts);q[6]=`${a} eksi ${b} işleminde komşudan 1 onluk alınca üstte kaç onluk, kaç birlik olur?`;q[7]=colOpSvg(a,b,'-','borrow-done');return q}},
+{s:'bozma-blok-sonuc',t:'v',h:'Üstü çizilmeyen mavi onluk çubuklarını ve birlik küplerini say.',f:e=>{const[a,b]=subP(e),ans=a-b,opts=smartSubOpts(a,b).slice(1,3).map(String),q=V(`Bloklarda ${a} − ${b} çıkarıldı. Geriye kaç kaldı?`,borrowSvg(a,b,'split',true,false,false),String(ans),opts);q[6]=`Bloklarda ${a} eksi ${b} işlemi gösterildi. Geriye kaç kaldı?`;q[7]=borrowSvg(a,b,'split',true,false,true);return q}},
+{s:'eldeli-blok-sonuc',t:'v',h:'Çerçevedeki 10 birliği 1 mavi onluk çubuğu olarak say, sonra kalan birlikleri ekle.',f:e=>{const[a,b]=addP(e),ans=a+b,opts=smartAddOpts(a,b).slice(1,3).map(String),q=V(`10 birlik bir onluk yapıldığında ${a} + ${b} toplamı kaç olur?`,carrySvg(a,b,'before'),String(ans),opts);q[6]=`On birlik bir onluk yapıldığında ${a} artı ${b} kaç eder?`;q[7]=carrySvg(a,b,'after');return q}},
+{s:'bozma-klavye',t:'f',h:'Önce sarı yeni birlikten alt birliği çıkar, sonra kalan onluktan alt onluğu çıkar.',f:e=>{const[a,b]=subP(e),q=F(`${a} − ${b} = ▢`,colOpSvg(a,b,'-','borrow-done'),a-b);q[6]=`${a} eksi ${b} kaçtır? Onluk bozulmuş hâli ekranda.`;q[7]=colOpSvg(a,b,'-','borrow-solved');return q}},
+{s:'eldeli-klavye',t:'f',h:'Birlikler yazıldı. Elde +1 onluğu eklemeyi unutma!',f:e=>{const[a,b]=addP(e),q=F(`${a} + ${b} = ▢`,colOpSvg(a,b,'+','carry-done'),a+b);q[6]=`${a} artı ${b} kaçtır? Elde bir onluğu eklemeyi unutma.`;q[7]=colOpSvg(a,b,'+','carry-solved');return q}},
+{s:'komsu-bagi',t:'f',h:'Bir onluğu bozarsan 10 birlik kazanırsın: toplam değer hiç değişmez.',f:e=>{const n=R(21,u_(e,59,98)),t=n/10|0,u=n%10,askO=R(0,1)==1;const q=askO?F(`Sayı bağına göre ? yerine kaç yazılmalı? (${n} = ${t-1} onluk + ? birlik)`,bondSvg(n,`${t-1} onluk`,'? birlik'),u+10):F(`Sayı bağına göre ? yerine kaç yazılmalı? (${n} = ? onluk + ${u+10} birlik)`,bondSvg(n,'? onluk',`${u+10} birlik`),t-1);q[6]=askO?`${n} sayısı ${t-1} onluk ve kaç birliktir?`:`${n} sayısı kaç onluk ve ${u+10} birliktir?`;q[7]=bondSvg(n,`${t-1} onluk`,`${u+10} birlik`);return q}},
+{s:'hata-dedektifi',t:'t',h:'Onluk bozarken onluğu 1 azaltmalı, eldeli toplamada +1 onluğu eklemeliyiz.',f:e=>{const isSub=R(0,1)==1,ok=R(0,1)==1,[a,b]=isSub?subP(e):addP(e),ans=isSub?a-b:a+b,nm=one(['Efe','Ada','Can','Elif']),shown=ok?ans:(isSub?ans+10:ans-10),q=T(`${nm} bu işlemi ${shown} buldu. Sence doğru mu?`,colOpSvg(a,b,isSub?'-':'+','custom',shown),ok);q[6]=`${nm} ${a} ${isSub?'eksi':'artı'} ${b} işlemini ${shown} buldu. Sence doğru mu?`;q[7]=colOpSvg(a,b,isSub?'-':'+',isSub?'borrow-solved':'carry-solved');return q}},
+{s:'problem-viz',t:'d',h:'Önce hangi işlemi yapacağını seç; birlik yetmezse komşudan 10\'luk al, 10 olursa elde +1 ekle.',f:e=>{const isSub=R(0,1)==1,es=one(ES),n1=one(NM)[0],[a,b]=isSub?subP(e):addP(e),ans=isSub?a-b:a+b,opts=(isSub?smartSubOpts(a,b):smartAddOpts(a,b)).slice(1,3).map(String),story=isSub?`${n1} ${a} ${es} vardı. ${b} ${es} arkadaşına verdi.`:`${n1} ${a} ${es} topladı. Sonra ${b} ${es} daha buldu.`;const q=['d',isSub?`Geriye kaç ${es} kaldı?`:`Toplam kaç ${es} oldu?`,`<p style="margin:0 0 6px">${story}</p><div style="text-align:center">${colOpSvg(a,b,isSub?'-':'+',isSub?'borrow-ask':'carry-ask')}</div>`,[String(ans),...opts]];q[6]=`${story} ${q[1]}`;q[7]=isSub?colOpSvg(a,b,'-','borrow-solved'):colOpSvg(a,b,'+','carry-solved');return q}},
+{s:'islem-esles',t:'m',h:'Her işlemi tek tek çöz; komşudan 10\'luk almayı veya elde +1\'i unutma.',f:e=>{const p1=subP(e),p2=addP(e),p3=subP0(e),pairs=[[`${p1[0]} − ${p1[1]}`,String(p1[0]-p1[1])],[`${p2[0]} + ${p2[1]}`,String(p2[0]+p2[1])],[`${p3[0]} − ${p3[1]}`,String(p3[0]-p3[1])]];if(new Set(pairs.map(x=>x[1])).size<3){const q3=[p3[0]+10,p3[1]];pairs[2]=[`${q3[0]} − ${q3[1]}`,String(q3[0]-q3[1])]}const q=M('Her işlemi doğru sonucuyla eşleştir.','🔗',pairs);q[6]='Her işlemi doğru sonucuyla eşleştir.';return q}},
+{s:'bozma-sinif',t:'g',h:'Çıkarmada üst birlik küçükse onluk bozulur; toplamada birlikler 10 veya fazlaysa elde oluşur.',f:e=>{const[s1,s2]=subP(e),[a1,a2]=addP(e),d1t=R(3,8),d1u=R(5,9),d2t=R(1,d1t-1),d2u=R(1,d1u-1),n1t=R(2,6),n1u=R(1,4),n2t=R(1,2),n2u=R(1,9-n1u);const items=[[ `${s1} − ${s2}`,0],[`${a1} + ${a2}`,0],[`${d1t*10+d1u} − ${d2t*10+d2u}`,1],[`${n1t*10+n1u} + ${n2t*10+n2u}`,1]];const q=G('İşlemleri doğru gruba yerleştir.','🧺',['Bozma / Elde Gerekir','Gerekmez'],items);q[6]='İşlemleri onluk bozma ya da elde gerektirip gerektirmemesine göre sınıflandır.';return q}},
+{s:'adim-sirala',t:'o',h:'Komşudan 10\'luk alırken sırayla düşün: kontrol et, boz, birlikleri çıkar, onlukları çıkar.',f:e=>{const a=['Birliklere bak: üstteki küçük mü?','Komşudan 1 onluk al, 10 birlik yap.','Birlikleri çıkar.','Onlukları çıkar.'];const q=O('Onluk bozarak çıkarma adımlarını doğru sıraya diz.','🤝',a);q[6]='Onluk bozarak çıkarma adımlarını doğru sıraya diz.';return q}}];
+
 const CARD=[
  `<h3>Onluk ve birlik</h3>${blocks(47)}<p>47 = 4 onluk + 7 birlik. Sayıları karşılaştırırken önce onluklara bakarız.</p>`,
  `<h3>Ölçme, saat ve para</h3>${clock(3,30)}<p>Kısa ibre saati, uzun ibre dakikayı gösterir. Bu saat 3.30’dur. Cetvelde çubuğun bittiği yerdeki sayı uzunluğu verir. 10 lira ve 5 lira birlikte 15 lira eder.</p>`,
@@ -426,7 +689,29 @@ const CARD=[
  `<h3>Konum ve yön</h3>${grid(5,[[0,0,'★','#fff'],[3,0,'A'],[3,2,'B','#9be7ff']])}<p>★ noktasından 3 kare sağa gidersen A’ya ulaşırsın. Sağ, sol, ön, arka konumu; kuzey, güney, doğu, batı yönü gösterir.</p>`,
  `<h3>Eşlik ve benzerlik</h3>${pBox([{c:B4[0],u:12,lb:'Şekil'},{c:rot(B4[0]),u:12,lb:'Eş'},{c:B4[0],u:24,lb:'Benzer'}])}<p>Eş şekiller üst üste konunca tam örtüşür. Benzer şekiller aynı biçimdedir ama boyutları farklıdır.</p>`,
  `<h3>Veri toplama</h3>${bars(['Elma','Muz','Çilek'],[5,3,7],8)}<p>Çetele tutarak sayarız. En uzun sütun en çok olanı gösterir.</p>`,
- `<h3>Problem çözme</h3><div class="pic">🧩🔍</div><p>1) Problemi oku. 2) Ne verilmiş, ne isteniyor, bul. 3) Hangi işlemi yapacağına karar ver. 4) Çöz ve sonucu kontrol et. Toplam için toplama, geriye kalan ve fark için çıkarma, eşit gruplar için çarpma, eşit paylaşım için bölme kullanırız.</p>`];
+ `<h3>Problem çözme</h3><div class="pic">🧩🔍</div><p>1) Problemi oku. 2) Ne verilmiş, ne isteniyor, bul. 3) Hangi işlemi yapacağına karar ver. 4) Çöz ve sonucu kontrol et. Toplam için toplama, geriye kalan ve fark için çıkarma, eşit gruplar için çarpma, eşit paylaşım için bölme kullanırız.</p>`,
+ `<h3>10'luk bozarak çıkarma ve eldeli toplama</h3>
+ <div class="kc-grid">
+  <div class="kc-box">
+   <h4>🤝 Komşudan 10'luk Al: 42 − 17 = 25</h4>
+   <div class="kc-row">${borrowSvg(42,17,'before')}${borrowSvg(42,17,'split',true,false,true)}${colOpSvg(42,17,'-','borrow-solved')}</div>
+   <ol class="kc-steps">
+    <li>Birliklere bak: <b>2’den 7 çıkmaz!</b></li>
+    <li>Komşudan 1 onluk al: <b>4 onluk → 3 onluk</b> olur.</li>
+    <li>1 onluğu 10 birlik yap: <b>2 + 10 = 12 birlik</b>.</li>
+    <li>Çıkar: <b>12 − 7 = 5</b> ve <b>3 − 1 = 2</b>. Sonuç <b>25</b>!</li>
+   </ol>
+  </div>
+  <div class="kc-box">
+   <h4>🧲 10 Birliği 1 Onluk Yap (Elde +1): 27 + 15 = 42</h4>
+   <div class="kc-row">${carrySvg(27,15,'before')}${carrySvg(27,15,'after')}${colOpSvg(27,15,'+','carry-solved')}</div>
+   <ol class="kc-steps">
+    <li>Birlikleri topla: <b>7 + 5 = 12 birlik</b>.</li>
+    <li>10 birliği <b>1 onluk</b> yap, eldeye gönder (<b>+1</b>).</li>
+    <li>Kalan <b>2</b>’yi birliklere yaz. Onluklar: <b>2 + 1 + 1 = 4</b>. Sonuç <b>42</b>!</li>
+   </ol>
+  </div>
+ </div>`];
 const TRD=[
 {et:'Sözü söylendiği yerle eşleştir.',
 W:`kitap,okul,saygı,sevgi,dostluk,yardım,komşu,arkadaş,öğretmen,doğruluk,paylaşma,misafir,hoşgörü,sorumluluk`,
@@ -1683,8 +1968,16 @@ function pickQ(cands,need,seen){
  return out}
 function mathSet(t,l,need,carry){
  const used=new Set(carry.map(x=>x[5])),pool=MQ[t].filter(x=>!used.has(x.s));let ch=[];
- for(let n=0;n<60;n++){ch=mix(pool).slice(0,need);const ty=[...carry.map(x=>x[0]),...ch.map(x=>x.t)];
-  if(new Set(ty).size>=5&&ty.filter(x=>x=='c').length<=4)break}
+ if(t==8){
+  const must=mix(pool.filter(x=>x.t=='subviz')).slice(0,Math.min(2,need));
+  const mustA=pool.filter(x=>x.t=='addviz'&&!must.includes(x)).slice(0,need-must.length>0?1:0);
+  const base=[...must,...mustA],rest=pool.filter(x=>!base.includes(x)),rem=Math.max(0,need-base.length);
+  for(let n=0;n<60;n++){const pick=mix(rest).slice(0,rem);ch=[...base,...pick];const ty=[...carry.map(x=>x[0]),...ch.map(x=>x.t)];
+   if(new Set(ty).size>=5&&ty.filter(x=>x=='c').length<=4)break}
+ }else{
+  for(let n=0;n<60;n++){ch=mix(pool).slice(0,need);const ty=[...carry.map(x=>x[0]),...ch.map(x=>x.t)];
+   if(new Set(ty).size>=5&&ty.filter(x=>x=='c').length<=4)break}
+ }
  const lc=carry.length?carry[carry.length-1]:null;ch=arrange(ch,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
  const out=[];
  ch.forEach((x,i)=>{let q=x.f(l+(carry.length+i)/TQ,l);for(let n=0;n<6&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(l+(carry.length+i)/TQ,l);q[4]=x.h;q[5]=x.s;out.push(q)});
@@ -1734,11 +2027,11 @@ function fillUI(z,cfg){const N=cfg.rows*cfg.cols,vals=cfg.cells.slice();let sel=
 function ask(){
  if(S.i>=S.q.length)return finish();
  clr();
- const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en';
- app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}<div class="card">${pic?`<div class="${t=='d'?'pas':'pic'}" id="mp">${pic}</div>`:''}<p id="mt">${text}</p></div><div id="z"></div><div id="f" aria-live="polite"></div>`;
+ const it=S.q[S.i],[t,text,pic,a]=it.x,en=S.k=='en',isViz=t=='subviz'||t=='addviz';
+ app.innerHTML=`<nav><button id="x">✖ Çık</button><button id="r">🔊 Dinle</button></nav><progress value="${Math.min(S.i,TQ)}" max="${TQ}" style="width:100%"></progress>${it.again||it.carry?'<p>🔁 Tekrar Sorusu</p>':''}${isViz?'':`<div class="card">${pic?`<div class="${t=='d'?'pas':'pic'}" id="mp">${pic}</div>`:''}<p id="mt">${text}</p></div>`}<div id="z"></div><div id="f" aria-live="polite"></div>`;
  $('#x').onclick=()=>{clr();stopMotivationVoice();path(S.k,S.t)};$('#r').onclick=()=>it.x[6]?say(it.x[6],S.k=='en'):say(t=='d'?`${String(pic).replace(/<[^>]*>/g,' ')} ${text}`:text,en&&!/[çğışöüÇĞİÖŞÜ]|demek|dersin|cevap|hangisi|Eşleştir|sırala/i.test(text));
  const z=$('#z');
- if(t=='cmd')cmdUI(z,a);if(t=='mem')memUI(z,it);if(t=='fill')fillUI(z,a);
+ if(t=='cmd')cmdUI(z,a);if(t=='mem')memUI(z,it);if(t=='fill')fillUI(z,a);if(t=='subviz')subvizUI(z,it);if(t=='addviz')addvizUI(z,it);
  if(t=='c'||t=='t'||t=='v'||t=='d'){const opts=t=='t'?['👍 Doğru','👎 Yanlış']:mix(a),good=t=='t'?opts[a?0:1]:a[0];
   z.innerHTML=opts.map(o=>`<button class="big op">${o}</button>`).join('');
   on('.op',(b,i)=>{const ok=opts[i]===good;b.className='big '+(ok?'ok':'no');result(ok,good)})}
