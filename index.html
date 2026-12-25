@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilgi Adası</title>
 <style>
-:root{color-scheme:dark;--bg:#0f2438;--bg2:#132f4a;--card:#1b3854;--card2:#214466;--ink:#eef7ff;--muted:#a9c7de;--main:#13808f;--main-hi:#1ca2b4;--main-dk:#0a535e;--sun:#ffc933;--ok:#1f9d55;--no:#d9534f;--bd:#2c5678}
+:root{color-scheme:dark;--bg:#0f2438;--card:#1b3854;--card2:#214466;--ink:#eef7ff;--muted:#a9c7de;--main:#13808f;--main-hi:#1ca2b4;--main-dk:#0a535e;--sun:#ffc933;--ok:#1f9d55;--no:#d9534f;--bd:#2c5678}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(circle at 50% -10%,#1a4366 0%,var(--bg) 58%) fixed;background-color:var(--bg);color:var(--ink);font:20px/1.4 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;text-align:center}
 main{max-width:640px;margin:auto;padding:16px}
@@ -384,7 +384,7 @@ function colOpSvg(a,b,op,mode='plain',shown=null){
  let g=`<rect x="2" y="2" width="124" height="118" rx="14" fill="#0c2032" stroke="#2c5678" stroke-width="2"/>`;
  g+=`<text x="58" y="18" font-size="11" font-weight="800" text-anchor="middle" fill="#6cc2ff">O</text><text x="96" y="18" font-size="11" font-weight="800" text-anchor="middle" fill="#ffd166">B</text>`;
  if(showAskB){
-  g+=`<path d="M58,28 Q77,16 94,28" fill="none" stroke="#ffc933" stroke-width="2.2" marker-end="" stroke-dasharray="3 2"/><polygon points="96,30 89,29 93,23" fill="#ffc933"/>`;
+  g+=`<path d="M58,28 Q77,16 94,28" fill="none" stroke="#ffc933" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="96,30 89,29 93,23" fill="#ffc933"/>`;
   g+=`<rect x="78" y="31" width="36" height="47" rx="6" fill="#ff5d5d24" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3 2"/>`;
  }
  if(showAskC){
@@ -410,13 +410,12 @@ function colOpSvg(a,b,op,mode='plain',shown=null){
  const rc=shown!=null?'#9be7ff':(mode=='borrow-solved'||mode=='carry-solved'?'#4ade80':'#9be7ff');
  g+=`<text x="58" y="112" font-size="24" font-weight="900" text-anchor="middle" fill="${rc}">${sT}</text>`;
  g+=`<text x="96" y="112" font-size="24" font-weight="900" text-anchor="middle" fill="${mode=='carry-done'?'#ffd166':rc}">${sU}</text>`;
- if(showAskB)g+=`<text x="96" y="16" font-size="11" font-weight="800" text-anchor="middle" fill="#ffd166">B</text>`;
  const lbl=`${a} ${isSub?'eksi':'artı'} ${b}`;
  return `<svg viewBox="0 0 128 122" width="144" style="max-width:100%;height:auto;vertical-align:middle" role="img" aria-label="${lbl}">${g}</svg>`;
 }
 function borrowSvg(a,b,phase='before',showCross=false,anim=false,showAns=false){
  const ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10;
- const barStep=14,barX=8,gap=20,ux=barX+ta*barStep+gap,uW=62,W=Math.max(ux+uW+8,160),H=phase=='split'?84:76;
+ const barStep=14,barX=8,gap=20,ux=barX+ta*barStep+gap,uW=62,W=Math.max(ux+uW+8,160),H=phase=='split'?86:76;
  let g='';
  g+=`<text x="${barX+ta*barStep/2}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#6cc2ff">ONLUK</text>`;
  g+=`<text x="${ux+27}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffd166">BİRLİK</text>`;
@@ -459,9 +458,9 @@ function borrowSvg(a,b,phase='before',showCross=false,anim=false,showAns=false){
   g+=`<text x="${ux+27}" y="${baseY+32}" font-size="8.5" font-weight="800" text-anchor="middle" fill="#ffd166">+10 yeni birlik</text>`;
   const tLbl=showCross?(showAns?`Kalan: ${ta-1-tb} onluk`:`${tb} onluk çıkarıldı`):`${ta-1} onluk`;
   const uLbl=showCross?(showAns?`Kalan: ${ua+10-ub} birlik`:`${ub} birlik çıkarıldı`):`${ua+10} birlik`;
-  g+=`<text x="${barX+(ta-1)*barStep/2}" y="71" font-size="9.5" font-weight="700" text-anchor="middle" fill="${showCross&&showAns?'#4ade80':'#a9c7de'}">${tLbl}</text>`;
-  if(showCross&&showAns)g+=`<text x="${ux+27}" y="82" font-size="9.5" font-weight="800" text-anchor="middle" fill="#4ade80">${uLbl}</text>`;
-  else g+=`<text x="${barX+ta*barStep/2+8}" y="82" font-size="9" font-weight="700" text-anchor="middle" fill="#a9c7de">${uLbl}</text>`;
+  const tLblX=showCross?Math.max(barX+(ta-1)*barStep/2,44):Math.max(barX+(ta-1)*barStep/2,24);
+  g+=`<text x="${tLblX}" y="71" font-size="9.5" font-weight="700" text-anchor="middle" fill="${showCross&&showAns?'#4ade80':'#a9c7de'}">${tLbl}</text>`;
+  g+=`<text x="${ux+27}" y="82" font-size="${showCross&&showAns?'9.5':'9'}" font-weight="${showCross&&showAns?'800':'700'}" text-anchor="middle" fill="${showCross&&showAns?'#4ade80':'#a9c7de'}">${uLbl}</text>`;
  }
  return `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(310,Math.round(W*1.35))}" style="max-width:100%;height:auto" role="img" aria-label="${a} için onluk ve birlik blokları">${g}</svg>`;
 }
@@ -469,7 +468,7 @@ function carrySvg(a,b,phase='before',anim=false){
  const ta=a/10|0,ua=a%10,tb=b/10|0,ub=b%10,sumU=ua+ub,leftU=sumU-10;
  const totalT=ta+tb+(phase=='after'?1:0),barStep=13,barX=10;
  const maxCols=phase=='before'?Math.max(ta,tb,2):Math.max(totalT,3);
- const sepX=barX+maxCols*barStep+16,uW=phase=='before'?(leftU>0?116:64):Math.max(60,leftU>5?60:60),W=Math.max(sepX+uW+8,185),H=86;
+ const sepX=barX+maxCols*barStep+16,uW=phase=='before'?(leftU>0?116:64):60,W=Math.max(sepX+uW+8,185),H=86;
  let g='';
  g+=`<text x="${barX+maxCols*barStep/2}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#6cc2ff">ONLUK</text>`;
  g+=`<text x="${sepX+uW/2-4}" y="11" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffd166">BİRLİK</text>`;
@@ -1176,7 +1175,6 @@ const glyph=(sh,r,fl,pid,rt)=>{const f=fl==0?'#2d8fdd':fl==2?`url(#${pid})`:'non
  return`<polygon points="0,${-r*1.15} ${r*1.15},0 0,${r*1.15} ${-r*1.15},0" ${at}/>`};
 const zcell=(sp,x,y,sz,pid)=>{const n=sp.n||1,r=n==1?sz*.28:n==2?sz*.2:sz*.15;let g='';for(let i=0;i<n;i++)g+=`<g transform="translate(${x+(n==1?sz/2:(i+.5)*sz/n)},${y+sz/2})">${glyph(sp.sh,r,sp.fl,pid,sp.rt)}</g>`;return g};
 const SP=o=>({sh:0,fl:0,n:1,rt:0,...o});
-const sameSp=(a,b)=>a.sh==b.sh&&a.fl==b.fl&&a.n==b.n&&a.rt==b.rt;
 const varSp=(sp,at)=>{const v={...sp};v[at]=at=='n'?((sp.n-1+R(1,2))%3)+1:(sp[at]+R(1,2))%ZV[at];return v};
 const ZL='ABCD';
 const matSvg=(m,hi)=>{const [pid,df]=HP();let g=df;for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=c*62+4,y=r*62+4,sp=m[r*3+c];g+=`<rect x="${x}" y="${y}" width="58" height="58" rx="6" fill="none" stroke="currentColor" ${sp?'':'stroke-dasharray="4"'}/>`;g+=sp?zcell(sp,x,y,58,pid):`<text x="${x+29}" y="${y+38}" font-size="28" text-anchor="middle" fill="currentColor">?</text>`}
@@ -1247,8 +1245,6 @@ function checkFill(cfg,vals){const bad=new Set(),N=cfg.rows*cfg.cols;
 const fillSvg=(cfg,vals,axis)=>{let g='';const u=36;for(let r=0;r<cfg.rows;r++)for(let c=0;c<cfg.cols;c++){const i=r*cfg.cols+c;g+=`<rect x="${c*u+2}" y="${r*u+2}" width="${u}" height="${u}" fill="${cfg.fixed&&cfg.fixed[i]?'#9be7ff55':'none'}" stroke="currentColor"/><text x="${c*u+2+u/2}" y="${r*u+2+u/2+8}" font-size="22" text-anchor="middle" fill="currentColor">${vals[i]??''}</text>`}
  if(axis=='v')g+=`<line x1="${cfg.cols*u/2+2}" y1="0" x2="${cfg.cols*u/2+2}" y2="${cfg.rows*u+4}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;if(axis=='h')g+=`<line x1="0" y1="${cfg.rows*u/2+2}" x2="${cfg.cols*u+4}" y2="${cfg.rows*u/2+2}" stroke="#d9534f" stroke-width="3" stroke-dasharray="5"/>`;return zs(cfg.cols*u+4,cfg.rows*u+4,g,'Izgara')};
 /* ===== çok biçimli yardımcılar ===== */
-const FQ=(q,p,c,o,tts,hs)=>{const x=['c',q,p,[c,...o]];x[6]=tts;x[7]=hs;return x};
-const zlet=(ans,i)=>({ans:ZL[i],oth:[...ZL].filter((_,k)=>k!=i)});
 const shuf4=(sps,ai)=>{const ix=mix(sps.map((_,i)=>i));return{out:ix.map(i=>sps[i]),ans:ZL[ix.indexOf(ai)]}};
 const mkOpts=(cor,ats)=>{const o=[cor,...ats.map(a=>varSp(cor,a))];return o};
 const ZT=(x,tts,hs)=>{x[6]=tts;x[7]=hs;return x};
@@ -1430,15 +1426,6 @@ function zekaSet(t,l,need,carry){
  const out=[];ch.forEach((x,i)=>{let q=x.f(l+(carry.length+i)/TQ,l);for(let n=0;n<6&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(l+(carry.length+i)/TQ,l);q[4]=x.h;q[5]=x.s;out.push(q)});return out}
 /* ---------- TEMA 3: ŞİFRELEME VE MANTIK ---------- */
 const TR_ALF='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
-const svgScaleZ=(L,R_)=>{const lb=L.length>R_.length?'left':L.length<R_.length?'right':'eq';
- const tilt=lb=='left'?8:lb=='right'?-8:0;
- const drawSide=(items,cx,cy)=>items.map((it,i)=>{const ox=cx+(i-(items.length-1)/2)*24;return`<text x="${ox}" y="${cy}" font-size="20" text-anchor="middle">${it}</text>`}).join('');
- let g=`<line x1="140" y1="30" x2="140" y2="92" stroke="currentColor" stroke-width="4"/><rect x="115" y="92" width="50" height="8" rx="3" fill="currentColor"/>`;
- g+=`<g transform="rotate(${tilt},140,36)"><line x1="36" y1="36" x2="244" y2="36" stroke="currentColor" stroke-width="4"/>`;
- g+=`<line x1="56" y1="36" x2="56" y2="62" stroke="currentColor" stroke-width="2"/><path d="M22,62 Q56,74 90,62" fill="none" stroke="currentColor" stroke-width="3"/>`;
- g+=`<line x1="224" y1="36" x2="224" y2="62" stroke="currentColor" stroke-width="2"/><path d="M190,62 Q224,74 258,62" fill="none" stroke="currentColor" stroke-width="3"/>`;
- g+=drawSide(L,56,56)+drawSide(R_,224,56)+`</g>`;
- return zs(280,104,g,'İki kefeli terazi')};
 const svgPixelZ=(g2)=>{const n=g2.length,u=26;let s='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)s+=`<rect x="${c*u+4}" y="${r*u+4}" width="${u-2}" height="${u-2}" rx="3" fill="${g2[r][c]?'#173a5e':'#fff'}" stroke="currentColor" stroke-width="1.5"/>`;return zs(n*u+8,n*u+8,s,'Piksel desen')};
 const codeMap=(syms,nums)=>syms.map((s,i)=>`<span style="display:inline-block;margin:4px 8px;padding:4px 10px;border:2px solid currentColor;border-radius:10px;font-size:20px">${s} = <b>${nums[i]}</b></span>`).join('');
 function sifreRakamQ(e){const syms=mix(['▲','●','■','★','◆','♥']).slice(0,e<4?3:4),nums=mix([1,2,3,4,5,6,7,8,9]).slice(0,syms.length);
@@ -1550,7 +1537,6 @@ const CARDZ=[
 D.zeka={ad:'Akıl, Zeka ve Algoritma',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map(n=>({n,q:[],ready:true}))};
 const isOpen=(k,x)=>k!='zeka'||!!x.ready;
 const TOT=Object.keys(D).reduce((a,k)=>a+D[k].T.filter(x=>isOpen(k,x)).length*10,0);
-const diff=x=>({t:0,c:1,v:1,f:1,o:2,m:3}[x[0]]*100+x[1].length);
 const lvDone=(u,k,t)=>[...Array(10).keys()].filter(l=>u.done[`${k}-t${t}-l${l}`]).length;
 const tOpen=(k,t)=>isOpen(k,D[k].T[t]);
 function beep(ok){if(db.mute)return;try{const c=beep.c||(beep.c=new AudioContext());(ok?[523,659,784]:[300,220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.11)})}catch(e){}}
@@ -1942,7 +1928,7 @@ function pwAsk(n,from){
  const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn)return;btn.disabled=true;await pull();if(AVIEW.screen!=='pw')return;btn.disabled=false;if(db.users[n]&&v===db.users[n].pass){me=n;db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home()}else if($('#msg'))$('#msg').textContent='Şifre yanlış. Tekrar dene.'};
  $('#in').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#pw').focus()}
 const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
-function wire(){$('#h').onclick=home;$('#p').onclick=profile;$('#s').onclick=board;$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';if(db.mute)stopMotivationVoice();save()}}
+function wire(){$('#h').onclick=()=>{clr();stopMotivationVoice();home()};$('#p').onclick=()=>{clr();stopMotivationVoice();profile()};$('#s').onclick=()=>{clr();stopMotivationVoice();board()};$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';if(db.mute)stopMotivationVoice();save()}}
 function home(){
  setWide(false);
  app.innerHTML=bar()+`<h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
@@ -2105,7 +2091,8 @@ function finish(){
  speakFinish(pass);
  app.innerHTML=`<div class="pic">${pass?'🏆':'🌱'}</div><h2>${pass?'Seviyeyi geçtin!':'Biraz daha çalışalım!'}</h2><p>İlk denemede ${String(S.right).replace('.',',')}/${TQ} doğru</p><p>+${gain} 💎 (ilk denemedeki doğru sayısı kadar elmas)</p>${pass?'':'<p>Geçmek için en az 7 doğru gerekir.</p>'}${pass&&lvDone(u,S.k,S.t)==10?'<p>🎉 Bu temayı bitirdin! İstediğin başka bir temayı seçebilirsin.</p>':''}<button class="big" id="ok">Devam</button>`;
  $('#ok').onclick=()=>path(S.k,S.t)}
-function closeShopModal(){const m=$('#shop-ov');if(m)m.remove()}
+let shopKeyHandler=null;
+function closeShopModal(){const m=$('#shop-ov');if(m)m.remove();if(shopKeyHandler){removeEventListener('keydown',shopKeyHandler);shopKeyHandler=null}}
 function askBuyAvatar(a){
  closeShopModal();
  const u=U(),it=SHOP_MAP[a];if(!it||u.own.includes(a)||u.gem<it.p)return;
@@ -2113,13 +2100,12 @@ function askBuyAvatar(a){
  ov.className='shop-ov';ov.id='shop-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
  ov.innerHTML=`<div class="shop-dlg"><div class="pic">${esc(a)}</div><h3>${esc(it.nm)}</h3><p style="margin:4px 0">Bu özel avatarı <b>${it.p} 💎</b> karşılığında açmak istiyor musun?</p><div class="shop-bal">💎 ${u.gem} → <b>${u.gem-it.p}</b> elmas kalır</div><div class="shop-btns"><button type="button" id="shop-no">Vazgeç</button><button type="button" class="ok" id="shop-yes">✅ Satın Al</button></div></div>`;
  document.body.append(ov);
- const onKey=e=>{if(e.key==='Escape'){closeShopModal();removeEventListener('keydown',onKey)}};
- addEventListener('keydown',onKey);
- const done=()=>{closeShopModal();removeEventListener('keydown',onKey)};
- ov.onclick=e=>{if(e.target===ov)done()};
- $('#shop-no').onclick=done;
+ shopKeyHandler=e=>{if(e.key==='Escape')closeShopModal()};
+ addEventListener('keydown',shopKeyHandler);
+ ov.onclick=e=>{if(e.target===ov)closeShopModal()};
+ $('#shop-no').onclick=closeShopModal;
  $('#shop-yes').onclick=()=>{
-  done();
+  closeShopModal();
   if(!u.own.includes(a)&&u.gem>=it.p){
    u.gem-=it.p;u.own.push(a);u.av=a;save();beep(true);party();
    profile(`🎉 ${a} ${it.nm} senin oldu ve seçildi!`,'ok')}};}
@@ -2214,10 +2200,8 @@ location.hash=='#ogretmen'?teacher():login();
 </script>
 <script>
 /* =========================================================================
- * Bilgi Adası — İngilizce Kelime Kartları Modülü (kelime_kartlari.js)
- * 10 Ünite · 239 Kelime (inilizce kelime kartları.docx kaynağından eksiksiz)
- * Tek dosya gömülü sürüm: kelime_verisi.json verisi (10 ünite · 239 kelime)
- * ve tüm SVG görseller doğrudan index.html içine gömülmüştür.
+ * Bilgi Adası — İngilizce Kelime Kartları Modülü (gömülü sürüm)
+ * 10 Ünite · 239 Kelime ve 76 SVG görsel doğrudan tek dosya içine gömülmüştür.
  * ========================================================================= */
 (function () {
   'use strict';
@@ -2252,7 +2236,6 @@ location.hash=='#ogretmen'?teacher():login();
   ];
 
   let DATA = FC_EMBEDDED;
-  let dataLoaded = false;
   let ttsTimer = null;
   let activeTtsBtn = null;
   let cachedVoices = [];
@@ -2425,12 +2408,6 @@ location.hash=='#ogretmen'?teacher():login();
     document.head.appendChild(st);
   }
 
-  /* -------------------- VERİ YÜKLEME -------------------- */
-  async function loadExternalData() {
-    dataLoaded = true;
-    return DATA;
-  }
-
   /* -------------------- KULLANICI İLERLEME -------------------- */
   function ensureFC(raw) {
     const fc = raw && typeof raw === 'object' ? raw : {};
@@ -2470,14 +2447,6 @@ location.hash=='#ogretmen'?teacher():login();
       for (const w of u.words) out.push({ ...w, unitNum: u.num, unitTitle: u.title });
     }
     return out;
-  }
-
-  function findWord(id) {
-    for (const u of DATA.units) {
-      const w = u.words.find(x => x.id === id);
-      if (w) return { word: w, unit: u };
-    }
-    return null;
   }
 
   function unitByNum(num) {
@@ -3501,10 +3470,12 @@ location.hash=='#ogretmen'?teacher():login();
   /* -------------------- DIŞA AÇILAN API -------------------- */
   window.FC = {
     open() {
+      if (typeof stopMotivationVoice === 'function') stopMotivationVoice();
       injectCSS();
       renderHub();
     },
     unit(num) {
+      if (typeof stopMotivationVoice === 'function') stopMotivationVoice();
       injectCSS();
       renderUnit(num);
     },
