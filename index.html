@@ -4002,7 +4002,7 @@ for(const [i,v] of Object.entries({"30": ["Aşağı doğru uzun yol! Döngü kul
 const MSG={hosgeldin:'Haydi bakalım küçük yazılımcı, robotumuza bir yol çizelim!',ok:'Süper! Algoritman çalışıyor!',usta:'Vay canına! Gerçek bir algoritma ustasına dönüşüyorsun!',
 yanlis:'Bir dakika! Robotumuz yanlış yöne gidiyor. Kodlarımızı birlikte kontrol edelim!',tekrar:'Hata yapmak öğrenmenin en güzel yollarından biri. Bir kez daha deneyelim!',
 dongu:'Bir döngü kullanarak daha az blokla çözebilir misin?',ziplama:'Burada zıplanacak bir engel yok. Kodunu birlikte kontrol edelim!',eksik:'Az kaldı! Yıldıza ulaşmak için birkaç blok daha ekle.',bos:'Önce kod alanına blok ekleyelim.'};
-const id=i=>`${(i/10|0)+1}-${i%10+1}`,veri=u=>{u.kod=u.kod||{s:{},d:{},h:{},c:{}};return u.kod};
+const id=i=>`${(i/10|0)+1}-${i%10+1}`,veri=u=>{const K=u.kod||(u.kod={});for(const a of ['s','d','h','c'])K[a]=K[a]||{};return K};
 const coz=s=>{let i=0;const oku=()=>{const out=[];while(i<s.length&&s[i]!==')'){const t=s[i++];if(s[i]==='('){i++;out.push({t,k:oku()});i++}else out.push({t})}return out};return oku()};
 const say_=list=>list.reduce((a,b)=>a+1+(b.k?say_(b.k):0),0),KAP='235?GU';
 /* ---------- benzetim: ekrandan bağımsız ---------- */
@@ -4100,7 +4100,7 @@ const kart=()=>{if(!A.querySelector('.mod')||A.querySelector('#kd-kart'))return;
  b.innerHTML='<div class="pic">🤖</div>KODLAMA ATÖLYESİ<br><small>Blokları birleştir, robotunu programla, hedefe ulaş!</small>';b.onclick=harita;A.querySelector('.grid').append(b)};
 new MutationObserver(kart).observe(A,{childList:true});kart();
 /* karne bölümü (ekran ve PDF) */
-window.kodKarne=(r,p,t,h)=>{const K=r.u.kod;if(!K)return;h('Kodlama Atölyesi');
+window.kodKarne=(r,p,t,h)=>{const K=r.u.kod&&veri(r.u);if(!K)return;h('Kodlama Atölyesi');
  const gec=b=>[...Array(10).keys()].filter(j=>K.s[`${b+1}-${j+1}`]).length,tum=Object.keys(K.s).length,dene=Object.values(K.d).reduce((a,b)=>a+b,0);
  p(`Tamamlanan görev: ${tum} / 60. Yıldız: ${Object.values(K.s).reduce((a,b)=>a+b,0)} / 180. Çalıştırma sayısı: ${dene}. Döngü bölümü: ${gec(3)}/10. Koşul bölümü: ${gec(4)}/10. Algoritma ustası: ${gec(5)}/10.`);
  const S=LV.map((_,i)=>id(i)).filter(k=>K.d[k]);t(['Görev','Sonuç','Deneme','Hatalı'],S.map(k=>[`${k} ${BOLUM[k[0]-1]}`,K.s[k]?`Başarılı, ${K.s[k]} yıldız`:'Henüz tamamlanmadı',K.d[k],K.h[k]||0]),[3,2,1,1]);
