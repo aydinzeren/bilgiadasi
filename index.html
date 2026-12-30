@@ -195,6 +195,15 @@ nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes opPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,51,.55),0 4px 0 #9e7000}50%{box-shadow:0 0 0 8px rgba(255,201,51,0),0 4px 0 #9e7000}}
 @media(prefers-reduced-motion:reduce){.op-act.pulse,.op-pop,.op-carry,.op-new{animation:none}}
 @media(max-width:380px){.op-tbl td{font-size:24px;padding:1px 6px}.op-tbl-box{flex:1 1 130px}.op-blocks{flex:1 1 180px}}
+.onay-etiket{font-size:14px;font-weight:700;background:#fff3c4;color:#5c4300;border:2px solid #f2c230;border-radius:12px;padding:6px 10px;margin:8px 0;line-height:1.35}
+.ob-ov{position:fixed;inset:0;background:#061320cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.ob-box{background:#fff;color:#173a5e;border-radius:20px;border:4px solid #22b8a5;padding:18px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center;font-size:18px;box-sizing:border-box}
+.ob-box .pic{font-size:54px}.ob-box input{width:100%;box-sizing:border-box}.ob-box .ob-btns button{width:100%;margin:6px 0 0;min-height:48px}
+.ob-kart{background:#fff3c4;color:#3d2c00;border:4px solid #e8a400;border-radius:18px;padding:10px 12px;margin:0 0 14px;text-align:left}
+.ob-kart h3{margin:0 0 8px;font-size:18px}.ob-rozet{display:inline-block;background:#d92d20;color:#fff;border-radius:99px;min-width:26px;padding:2px 8px;text-align:center;font-size:15px}
+.ob-satir{background:#fff;border-radius:12px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}.ob-satir .ob-islem{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kr .ob-islem button{width:auto;flex:1 1 130px;margin:0;font-size:15px}
+.ob-bos,.ob-mesaj{font-size:14px;margin:0 0 10px;text-align:left}.ob-mesaj{font-weight:700}
 </style>
 </head>
 <body>
@@ -214,14 +223,122 @@ let net=false;
 const saveLocal=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}};
 const save=()=>{saveLocal();if(me)push(me)};
 const api=n=>CFG.url.replace(/\/$/,'')+'/users'+(n?'/'+encodeURIComponent(n):'')+'.json';
-const push=n=>{if(CFG.url&&db.users[n]){const{sureler,sureAta,...g}=db.users[n];/* süre alanları yalnızca süre modülünce yazılır */fetch(api(n),{method:'PATCH',body:JSON.stringify(g)}).then(r=>{net=r.ok}).catch(()=>{net=false})}};
+/* ===== ÖĞRETMEN ONAYI: "hemen başla, sonra onaylan" =====
+   approvalStatus alanı olmayan bütün eski kayıtlar onaylı sayılır; hiçbir eski kayda toplu yazma yapılmaz.
+   db.benim: bu cihazda kullanılan profiller · db.yeni: burada açılıp sunucuya henüz ulaşmayanlar · db.red: gösterilecek ret bildirimi */
+for(const k of ['benim','yeni','red'])if(!db[k]||typeof db[k]!=='object')db[k]={};
+const OGR_ALAN=['approvalStatus','approvalNotice','name'];
+const bekliyor=u=>!!u&&u.approvalStatus==='pending';
+const gorunur=(n,u)=>!bekliyor(u)||n===me||!!db.benim[n];
+const gorunenler=()=>Object.entries(db.users).filter(([n,u])=>gorunur(n,u));
+/* kayıt sunucuda yoksa null döner (createdAt alanı olmayan eski kayıtlar için shallow sorgusu) */
+const sunucuKaydi=async n=>{const r=await fetch(api(n)+'?shallow=true',{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+const sunucuTarihi=async n=>{const r=await fetch(api(n).replace(/\.json$/,'/createdAt.json'),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+const push=(n,tam)=>{if(!CFG.url||!db.users[n])return;
+ const gonder=()=>{const u=db.users[n];if(!u)return;
+  const{sureler,sureAta,/* süre alanları yalnızca süre modülünce yazılır */approvalStatus,approvalNotice,name,/* onay alanlarını öğretmen ekranı yazar */...g}=u;
+  if(db.yeni[n])g.approvalStatus='pending';
+  else if(tam){if(approvalStatus)g.approvalStatus=approvalStatus;if(name)g.name=name}
+  fetch(api(n),{method:'PATCH',body:JSON.stringify(g)}).then(r=>{net=r.ok;if(r.ok&&db.yeni[n]){delete db.yeni[n];saveLocal()}}).catch(()=>{net=false})};
+ if(tam||!(db.yeni[n]||bekliyor(db.users[n])))return gonder();
+ /* bekleyen kayıt: reddedilmiş bir kayıt yeniden oluşmasın, başka çocuğun aynı adlı kaydı da ezilmesin */
+ sunucuTarihi(n).then(t=>{const u=db.users[n];if(!u)return;
+  if(db.yeni[n]){if(t&&t!==u.createdAt)return reddedildi(n,'ayni')}
+  else if(t===null)return reddedildi(n,'red');
+  gonder()}).catch(()=>{net=false})};
 let pullBusy=null;
 async function pull(){if(!CFG.url)return;if(pullBusy)return pullBusy;
  pullBusy=(async()=>{try{const r=await fetch(api());if(!r.ok)throw 0;const R=(await r.json())||{};net=true;
+  for(const n in db.yeni)if(db.users[n]&&R[n]){if(R[n].createdAt===db.users[n].createdAt)delete db.yeni[n];else reddedildi(n,'ayni')}
+  /* bekleyen bir kayıt listede yoksa, silindiği tek kayıt sorgusuyla doğrulanır */
+  for(const n in db.users)if(bekliyor(db.users[n])&&!db.yeni[n]&&!(n in R)&&await sunucuKaydi(n)===null&&db.users[n]&&!db.yeni[n])reddedildi(n,'red');
+  if(me&&R[me])uygula(me,R[me]);
   for(const n in R)if(n!=me){const u=R[n],np=!u.pass||u.mv!==2;db.users[n]=ensureU(u);if(np)push(n)}
-  if(!Object.keys(R).length)Object.keys(db.users).forEach(push);else{for(const n in db.users)if(n!=me&&!(n in R))delete db.users[n];if(me&&!(me in R))push(me)}
-  try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}}catch(e){net=false}finally{pullBusy=null}})();
+  if(!Object.keys(R).length)Object.keys(db.users).forEach(n=>push(n,true));else{for(const n in db.users)if(n!=me&&!(n in R)&&!db.yeni[n]&&!bekliyor(db.users[n]))delete db.users[n];for(const n in db.yeni)if(n!=me&&!(n in R))push(n);if(me&&!(me in R))push(me)}
+  try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}setTimeout(bildir)}catch(e){net=false}finally{pullBusy=null}})();
  return pullBusy}
+/* sunucudaki öğretmen alanlarını oynayan çocuğun yerel kaydına işler (diğer alanlara dokunmaz) */
+function uygula(n,s){const u=db.users[n];if(!u||db.yeni[n])return;
+ if(bekliyor(u)&&s.approvalStatus===undefined&&s.createdAt===u.createdAt){/* silinen kaydı eski bir istek yeniden oluşturmuş: yine beklemeye al */
+  fetch(api(n),{method:'PATCH',body:JSON.stringify({approvalStatus:'pending'})}).catch(()=>{});return}
+ const once=bekliyor(u)+'|'+(u.name||'');
+ for(const k of OGR_ALAN)if(s[k]===undefined)delete u[k];else u[k]=s[k];
+ if(once!==bekliyor(u)+'|'+(u.name||''))setTimeout(yenile)}
+function yenile(){if(!me||!db.users[me])return;
+ if($('.mod'))home();else if($('.shop-card'))profile();else if($('#lb'))drawBoard();else if(!bekliyor(db.users[me]))document.querySelectorAll('.onay-etiket').forEach(e=>e.remove())}
+function reddedildi(n,neden){
+ const benimdi=db.benim[n]||n===me;
+ delete db.users[n];delete db.benim[n];delete db.yeni[n];
+ if(benimdi)db.red[n]=neden;
+ saveLocal();
+ if(n===me){clr();stopMotivationVoice();me=null;if(!$('.kr,#tlist,#tad'))login()}
+ else if(AVIEW.screen==='pw'&&!$('.kr,#tlist,#tad'))login();
+ setTimeout(bildir)}
+async function durumBak(){const n=me;if(!CFG.url||!n||!db.users[n])return;
+ if(db.yeni[n])return push(n);
+ try{const r=await fetch(api(n),{cache:'no-store'});if(!r.ok)return;const s=await r.json();if(n!==me||!db.users[n])return;
+  if(s===null){if(bekliyor(db.users[n]))reddedildi(n,'red')}else uygula(n,s);saveLocal();bildir()}catch(e){}}
+function kutu(icerik,dugmeler){
+ const o=document.createElement('div');o.className='ob-ov';
+ o.innerHTML=`<div class="ob-box" role="dialog" aria-modal="true">${icerik}<div class="ob-btns"></div></div>`;
+ for(const [yazi,sinif,is] of dugmeler){const b=document.createElement('button');b.type='button';b.className=sinif;b.textContent=yazi;b.onclick=()=>is(o,b);o.querySelector('.ob-btns').append(b)}
+ document.body.append(o);return o}
+const gorulenBildirim={};
+/* çocuğa bildirim: soru çözerken ve öğretmen ekranlarında gösterilmez, sonraya bırakılır */
+function bildir(){
+ if($('.ob-ov')||$('.kr,#tlist,#tad,#z,.kd-oyun'))return;
+ const r=Object.keys(db.red)[0];
+ if(r)return void kutu(`<div class="pic">🙂</div><p><small>“${esc(r)}”</small></p><p><b>${db.red[r]==='ayni'?'Bu kullanıcı adı başka bir oyuncuda var. Lütfen yeni bir isimle kayıt ol.':'Bu kullanıcı adı öğretmen tarafından onaylanmadı. Lütfen yeni bir isimle kayıt ol.'}</b></p>`,
+  [['Tamam','big',o=>{delete db.red[r];saveLocal();o.remove();bildir()}]]);
+ const n=me,u=n&&db.users[n];
+ if(!u||!u.approvalNotice||$('.auth-head,#in,#np-back,#all-back'))return;
+ const iz=u.approvalNotice+'|'+(u.name||'');if(gorulenBildirim[n]===iz)return;
+ kutu(`<div class="pic">🎉</div><p><b>${u.approvalNotice==='renamed'?`Öğretmenin kullanıcı adını <u>${esc(uName(n,u))}</u> olarak güncelledi ve onayladı!`:'Tebrikler! Öğretmenin profilini onayladı. Artık liderlik tablosunda görünebilirsin!'}</b></p>`,
+  [['Tamam','big',o=>{gorulenBildirim[n]=iz;if(db.users[n])delete db.users[n].approvalNotice;saveLocal();o.remove();
+    fetch(api(n),{method:'PATCH',body:JSON.stringify({approvalNotice:null})}).catch(()=>{delete gorulenBildirim[n]})}]]);
+ party()}
+const onayEtiketi=()=>bekliyor(U())?'<p class="onay-etiket">⏳ Profilin öğretmen onayı bekliyor; onaylanınca sıralamada görüneceksin.</p>':'';
+/* ---------- öğretmen: onay bekleyenler ---------- */
+const tarihSaat=iso=>{const d=new Date(iso);return iso&&!isNaN(d)?d.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'tarih yok'};
+let onayMesaji='';
+function onayBolumu(){const h=$('#ob-liste');if(!h)return;
+ const L=Object.entries(db.users).filter(([,u])=>bekliyor(u)).sort(([,a],[,b])=>String(a.createdAt).localeCompare(String(b.createdAt)));
+ const ic=(onayMesaji?`<p class="ob-mesaj" role="status">${esc(onayMesaji)}</p>`:'')+(L.length?`<section class="ob-kart"><h3>🔔 Onay Bekleyen Yeni Oyuncular <span class="ob-rozet">${L.length}</span></h3>${L.map(([n,u])=>`<div class="ob-satir" data-ob="${esc(n)}"><b>${esc(u.av)} ${esc(uName(n,u))}</b><br><small>Kayıt: ${esc(tarihSaat(u.createdAt))} · ⭐${score(u)}</small><div class="ob-islem"><button type="button" data-is="onay">✅ Onayla</button><button type="button" data-is="ad">✏️ İsmi Düzenle ve Onayla</button><button type="button" data-is="sil">🗑️ Sil / Reddet</button></div></div>`).join('')}</section>`:'<p class="ob-bos">✅ Onay bekleyen yeni oyuncu yok.</p>');
+ if(h.dataset.ic===ic)return;h.dataset.ic=ic;h.innerHTML=ic;
+ h.onclick=e=>{const b=e.target.closest('[data-is]');if(!b)return;const n=b.closest('[data-ob]').dataset.ob,u=db.users[n];if(!u)return;
+  if(b.dataset.is==='onay')onayla(n);else if(b.dataset.is==='ad')adDuzenle(n);else reddet(n)}}
+function onaySonu(mesaj){onayMesaji=mesaj;saveLocal();if($('#ob-liste'))window.ogretmenRapor.liste()}
+/* yalnızca onay alanları yazılır; puan ve ilerlemeye dokunulmaz */
+async function onayla(n,yeniAd){
+ const ek={approvalStatus:'approved',approvalNotice:yeniAd?'renamed':'approved'};if(yeniAd)ek.name=yeniAd;
+ try{if(await sunucuKaydi(n)===null)return onaySonu(`⚠️ ${n}: kayıt henüz sunucuda yok ya da silinmiş. Biraz sonra yeniden deneyin.`);
+  const r=await fetch(api(n),{method:'PATCH',body:JSON.stringify(ek)});if(!r.ok)throw 0;
+  if(db.users[n])Object.assign(db.users[n],ek);delete db.yeni[n];
+  onaySonu(yeniAd?`✅ ${n} → ${yeniAd} olarak onaylandı.`:`✅ ${n} onaylandı.`)}
+ catch(e){onaySonu('⚠️ İşlem yapılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.')}}
+function adDuzenle(n){
+ const eski=uName(n,db.users[n]);
+ const o=kutu(`<h3>İsmi Düzenle</h3><p>Şimdiki ad: <b>${esc(eski)}</b></p><input id="ob-ad" maxlength="20" spellcheck="false" autocomplete="off" value="${esc(eski)}"><p class="msg-err" id="ob-hata" aria-live="polite"></p>`,
+  [['Kaydet ve Onayla','big',o=>{const ad=o.querySelector('#ob-ad').value.trim().replace(/\s+/g,' '),h=o.querySelector('#ob-hata');
+     if(!/^[\p{L}\d .'’-]{2,20}$/u.test(ad))return h.textContent='2–20 karakter yazın (harf, rakam, boşluk, nokta).';
+     if(Object.entries(db.users).some(([i,u])=>i!==n&&(trFold(i)===trFold(ad)||trFold(uName(i,u))===trFold(ad))))return h.textContent='Bu adda başka bir oyuncu var.';
+     o.remove();onayla(n,ad===eski?'':ad)}],
+   ['Vazgeç','btn-sec',o=>o.remove()]]);
+ o.querySelector('#ob-ad').focus()}
+function reddet(n){
+ kutu(`<div class="pic">🗑️</div><p><b>“${esc(uName(n,db.users[n]))}” reddedilip silinsin mi?</b></p><p>Bu yeni kaydın puan ve ilerlemesi de silinir. Geri alınamaz.</p>`,
+  [['Evet, sil','big',async o=>{o.remove();
+     try{const r=await fetch(api(n),{cache:'no-store'});if(!r.ok)throw 0;const s=await r.json();
+      if(s&&s.approvalStatus!=='pending'){db.users[n]=ensureU(s);return onaySonu(`⚠️ ${n} zaten onaylanmış; silinmedi.`)}
+      if(s&&!(await fetch(api(n),{method:'DELETE'})).ok)throw 0;
+      if(db.benim[n])db.red[n]='red';delete db.users[n];delete db.benim[n];delete db.yeni[n];if(n===me)me=null;
+      onaySonu(`🗑️ ${n} silindi.`)}
+     catch(e){onaySonu('⚠️ Silinemedi. İnternet bağlantısını kontrol edip yeniden deneyin.')}}],
+   ['Vazgeç','btn-sec',o=>o.remove()]])}
+setInterval(bildir,2000);
+setInterval(()=>{if(document.visibilityState==='visible'&&me&&bekliyor(db.users[me]))durumBak()},12000);
+setInterval(()=>{if($('#ob-liste')&&!$('.ob-ov'))pull().then(onayBolumu)},10000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&me&&bekliyor(db.users[me]))durumBak()});
 const st=()=>CFG.url?(net?'🌐 Ortak sıralama açık':'📴 İnternet bağlantısı yok'):'📱 Yalnızca bu cihaz';
 let me,S;
 /* SORU HAVUZU: c=seçmeli (ilk şık doğru), t=doğru/yanlış (1/0), o=sırala, m=eşleştir */
@@ -2117,25 +2234,25 @@ const sortPlayers=(entries,mode)=>{
  return[...entries].sort(([ia,a],[ib,b])=>{const d=uName(ia,a).localeCompare(uName(ib,b),'tr');return d!==0?d*dir:ia.localeCompare(ib,'tr')*dir})};
 const buildDupMap=()=>{
  const map={},out={};
- Object.entries(db.users).forEach(([id,u])=>{const k=trFold(uName(id,u));(map[k]=map[k]||[]).push(id)});
+ gorunenler().forEach(([id,u])=>{const k=trFold(uName(id,u));(map[k]=map[k]||[]).push(id)});
  Object.values(map).forEach(ids=>{if(ids.length>1)ids.sort((a,b)=>a.localeCompare(b,'tr')).forEach((id,idx)=>{out[id]={idx:idx+1,total:ids.length}})});
  return out};
 const playerCard=(id,u,dup,showPts)=>{
  const nm=uName(id,u),isDup=!!dup[id],meta=[];
  if(isDup){
-  const tag=id.toLocaleLowerCase('tr')!==nm.toLocaleLowerCase('tr')?id:`#${dup[id].idx}`;
+  const tag=!u.name&&id.toLocaleLowerCase('tr')!==nm.toLocaleLowerCase('tr')?id:`#${dup[id].idx}`;
   meta.push(`<span class="badge dup">${esc(tag)}</span>`);
   const dt=fmtDate(u.createdAt);if(dt)meta.push(`<span class="badge pts">${esc(dt)}</span>`)}
  if(showPts||isDup){
   const lv=Object.keys(u.done||{}).length;
   meta.push(`<span class="badge pts">⭐${score(u)}${isDup?` · ${lv}s`:''}</span>`)}
- const aria=`${nm}${isDup?' '+id:''}`;
+ const aria=`${nm}${isDup&&!u.name?' '+id:''}`;
  return`<button type="button" class="pcard" data-uid="${esc(id)}" aria-label="${esc(aria)}"><span class="pav">${esc(u.av||'🐱')}</span><span class="pnm">${esc(nm)}</span>${meta.length?`<span class="pmeta">${meta.join('')}</span>`:''}</button>`};
-const filterPlayers=q=>{
+const filterPlayers=(q,hepsi)=>{
  const qt=trLow(q),qf=trFold(q),list=[];
- for(const [id,u] of Object.entries(db.users)){
+ for(const [id,u] of hepsi?Object.entries(db.users):gorunenler()){
   if(!qt){list.push([id,u,0]);continue}
-  const nm=uName(id,u),nl=trLow(nm),nf=trFold(nm),il=trLow(id);
+  const nm=uName(id,u),nl=trLow(nm),nf=trFold(nm),il=u.name&&!hepsi?'':trLow(id);
   let rank=9;
   if(nl.startsWith(qt))rank=0;
   else if(nf.startsWith(qf))rank=1;
@@ -2148,13 +2265,13 @@ function login(keepQ){
  AVIEW.screen='login';AVIEW.back='login';
  if(keepQ!==true)AVIEW.q='';
  setWide(true);
- const total=Object.keys(db.users).length;
+ const total=gorunenler().length;
  app.innerHTML=`<header class="auth-head"><div class="auth-logo" aria-hidden="true">🏝️🦜</div><h1>Bilgi Adası</h1></header><section class="auth-card" aria-labelledby="ret-h"><h2 class="auth-title" id="ret-h">🎮 Kayıtlı Oyuncu Girişi</h2><p class="sub" id="rec-sub">Son oynayanlar · Dokun ve başla</p><div class="pgrid recent" id="recent-grid"></div><div class="srch-wrap"><span class="srch-ico" aria-hidden="true">🔍</span><input id="srch" class="srch-inp" type="search" enterkeyhint="search" spellcheck="false" placeholder="Oyuncu Ara (takma ad yaz)" autocomplete="off" value="${esc(AVIEW.q)}" aria-label="Oyuncu ara"><button type="button" class="srch-clr" id="srch-clr" aria-label="Aramayı temizle"${AVIEW.q?'':' hidden'}>✕</button></div><div id="srch-box" aria-live="polite"></div><button type="button" class="big" id="see-all">👥 Tüm Oyuncuları Gör (<span id="all-cnt">${total}</span>)</button></section><button type="button" class="btn-sec" id="new-open">➕ Yeni Oyuncu Oluştur</button><p class="st-pill" id="stt">${st()}</p><p class="st-pill">🔑 Varsayılan şifre <b>123</b>’tür. Profilinden değiştirebilirsin.</p>`;
  const bind=el=>{if(el)el.onclick=e=>{const b=e.target.closest('[data-uid]');if(b)pwAsk(b.dataset.uid,'login')}};
  const paint=()=>{
   const grid=$('#recent-grid'),sbox=$('#srch-box'),rsub=$('#rec-sub'),cnt=$('#all-cnt'),stt=$('#stt'),clrB=$('#srch-clr');
   if(!grid)return;
-  const entries=Object.entries(db.users),dup=buildDupMap(),q=AVIEW.q.trim();
+  const entries=gorunenler(),dup=buildDupMap(),q=AVIEW.q.trim();
   if(cnt)cnt.textContent=entries.length;
   if(stt)stt.textContent=st();
   if(clrB)clrB.hidden=!q;
@@ -2197,7 +2314,7 @@ function allPlayers(){
   if(!grid)return;
   if(stt)stt.textContent=st();
   if(clrB)clrB.hidden=!AVIEW.q.trim();
-  const dup=buildDupMap(),total=Object.keys(db.users).length;
+  const dup=buildDupMap(),total=gorunenler().length;
   const raw=filterPlayers(AVIEW.q);
   const sorted=AVIEW.q.trim()&&AVIEW.sort==='az'
    ?raw.sort((a,b)=>a[2]-b[2]||uName(a[0],a[1]).localeCompare(uName(b[0],b[1]),'tr')||a[0].localeCompare(b[0],'tr'))
@@ -2235,21 +2352,25 @@ function newPlayer(prefill=''){
  $('#np-back').onclick=()=>AVIEW.back==='all'?allPlayers():login(true);
  on('.av',(b,i)=>{av=AV[i];app.querySelectorAll('.av').forEach(x=>x.classList.toggle('sel',x==b))});
  const freeSug=base=>{
-  const keys=new Set(Object.keys(db.users).map(k=>trLow(k)));
+  const keys=new Set(Object.entries(db.users).flatMap(([k,u])=>[trLow(k),trLow(uName(k,u))]));
   for(let k=2;k<100;k++){const c=`${base} ${k}`.slice(0,15).trim();if(/^[\p{L}\d ]{3,15}$/u.test(c)&&!keys.has(trLow(c)))return c}
   return''};
- const submit=()=>{
-  const n=$('#n').value.trim().replace(/\s+/g,' '),msg=$('#msg');
+ const submit=async()=>{
+  const n=$('#n').value.trim().replace(/\s+/g,' '),msg=$('#msg'),btn=$('#go');
+  if(btn.disabled)return;
   if(!/^[\p{L}\d ]{3,15}$/u.test(n)){msg.textContent='3–15 harf veya rakam yaz.';return}
-  const exKey=Object.keys(db.users).find(k=>trLow(k)===trLow(n));
+  /* ad kontrolü güncel listeyle yapılır; internet yavaşsa en çok 4 sn beklenir */
+  btn.disabled=true;await Promise.race([pull(),new Promise(ok=>setTimeout(ok,4000))]);btn.disabled=false;
+  if(AVIEW.screen!=='new'||!btn.isConnected)return;
+  const exKey=Object.keys(db.users).find(k=>trLow(k)===trLow(n)||trLow(uName(k,db.users[k]))===trLow(n));
   if(exKey){
    const sug=freeSug(n);
-   msg.innerHTML=`“<b>${esc(n)}</b>” adıyla kayıtlı bir oyuncu var.<div class="chips" style="margin-top:8px"><button type="button" class="chip-btn sel" id="use-ex">${esc(db.users[exKey].av||'🐱')} ${esc(exKey)} olarak gir</button>${sug?`<button type="button" class="chip-btn" id="use-sug">“${esc(sug)}” kullan</button>`:''}</div>`;
+   msg.innerHTML=`“<b>${esc(n)}</b>” adıyla kayıtlı bir oyuncu var.<div class="chips" style="margin-top:8px"><button type="button" class="chip-btn sel" id="use-ex">${esc(db.users[exKey].av||'🐱')} ${esc(uName(exKey,db.users[exKey]))} olarak gir</button>${sug?`<button type="button" class="chip-btn" id="use-sug">“${esc(sug)}” kullan</button>`:''}</div>`;
    $('#use-ex').onclick=()=>pwAsk(exKey,'new');
    const us=$('#use-sug');if(us)us.onclick=()=>{$('#n').value=sug;msg.innerHTML='';$('#n').focus()};
    return}
-  const now=new Date().toISOString(),obj={av,createdAt:now,lastPlayed:now,sureYeni:1};
-  db.users[n]=ensureU(obj);me=n;window.ayroLogin={n,isNew:true,done:0};setWide(false);save();home()};
+  const now=new Date().toISOString(),obj={av,createdAt:now,lastPlayed:now,sureYeni:1,approvalStatus:'pending'};
+  db.users[n]=ensureU(obj);db.benim[n]=1;db.yeni[n]=1;delete db.red[n];me=n;window.ayroLogin={n,isNew:true,done:0};setWide(false);save();home()};
  $('#go').onclick=submit;
  $('#n').onkeydown=e=>{if(e.key==='Enter')submit()};
  if(!pf)$('#n').focus()}
@@ -2259,16 +2380,16 @@ function pwAsk(n,from){
  if(from&&from!=='new')AVIEW.back=from;
  setWide(false);
  const nm=uName(n,u),dup=buildDupMap(),isDup=!!dup[n];
- app.innerHTML=`<section class="auth-card" style="margin-top:16px"><div class="pic">${esc(u.av||'🐱')}</div><h2 style="margin:4px 0">${esc(nm)}</h2><div class="pmeta" style="margin-bottom:12px">${isDup?`<span class="badge dup">${esc(n!==nm?n:'#'+dup[n].idx)}</span>`:''}<span class="badge pts">⭐ ${score(u)} puan</span></div><div style="display:flex;gap:8px;align-items:center"><input id="pw" type="password" placeholder="Şifre" style="flex:1;margin:0" autocomplete="current-password"><button type="button" id="eye" aria-label="Göster veya gizle" style="min-width:56px;padding:8px">👁️</button></div><p id="msg" class="msg-err" aria-live="polite"></p><button type="button" class="big" id="in">Giriş</button><p class="st-pill" style="margin-top:12px">Şifreni unuttuysan öğretmeninden hatırlatmasını veya <b>123</b>’e sıfırlamasını iste.</p><button type="button" class="btn-sec" id="back" style="min-height:50px;margin-top:10px">← Geri</button></section>`;
+ app.innerHTML=`<section class="auth-card" style="margin-top:16px"><div class="pic">${esc(u.av||'🐱')}</div><h2 style="margin:4px 0">${esc(nm)}</h2><div class="pmeta" style="margin-bottom:12px">${isDup?`<span class="badge dup">${esc(n!==nm&&!u.name?n:'#'+dup[n].idx)}</span>`:''}<span class="badge pts">⭐ ${score(u)} puan</span></div><div style="display:flex;gap:8px;align-items:center"><input id="pw" type="password" placeholder="Şifre" style="flex:1;margin:0" autocomplete="current-password"><button type="button" id="eye" aria-label="Göster veya gizle" style="min-width:56px;padding:8px">👁️</button></div><p id="msg" class="msg-err" aria-live="polite"></p><button type="button" class="big" id="in">Giriş</button><p class="st-pill" style="margin-top:12px">Şifreni unuttuysan öğretmeninden hatırlatmasını veya <b>123</b>’e sıfırlamasını iste.</p><button type="button" class="btn-sec" id="back" style="min-height:50px;margin-top:10px">← Geri</button></section>`;
  $('#eye').onclick=()=>{const p=$('#pw');p.type=p.type=='password'?'text':'password'};
  $('#back').onclick=()=>AVIEW.back==='all'?allPlayers():login(true);
- const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn)return;btn.disabled=true;await pull();if(AVIEW.screen!=='pw')return;btn.disabled=false;if(db.users[n]&&v===db.users[n].pass){me=n;window.ayroLogin={n,prev:db.users[n].lastPlayed,done:Object.keys(db.users[n].done||{}).length};db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home()}else if($('#msg'))$('#msg').textContent='Şifre yanlış. Tekrar dene.'};
+ const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn)return;btn.disabled=true;await pull();if(AVIEW.screen!=='pw')return;btn.disabled=false;if(!db.users[n])return login();if(v===db.users[n].pass){me=n;db.benim[n]=1;window.ayroLogin={n:uName(n,db.users[n]),prev:db.users[n].lastPlayed,done:Object.keys(db.users[n].done||{}).length};db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home();durumBak()}else if($('#msg'))$('#msg').textContent='Şifre yanlış. Tekrar dene.'};
  $('#in').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#pw').focus()}
 const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
 function wire(){$('#h').onclick=()=>{clr();stopMotivationVoice();home()};$('#p').onclick=()=>{clr();stopMotivationVoice();profile()};$('#s').onclick=()=>{clr();stopMotivationVoice();board()};$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';if(db.mute)stopMotivationVoice();save()}}
 function home(){
  setWide(false);
- app.innerHTML=bar()+`<h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p><div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
+ app.innerHTML=bar()+`<h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p>${onayEtiketi()}<div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
  wire();on('.mod',(b,i)=>path(Object.keys(D)[i]))}
 const CD={mat:CARD,tr:CARDTR,hb:CARDHB,en:CARDEN,zeka:CARDZ};
 function path(k,t){
@@ -2459,7 +2580,7 @@ function profile(sMsg='',sKind=''){
   const lock=(!own&&!isSel)?'<span class="av-lock" aria-hidden="true">🔒</span>':'';
   const aria=`${nm}, ${own?'açık':`${p} elmas`}${isSel?', seçili':(!own&&!can?', yetersiz elmas':'')}`;
   return`<button type="button" class="av-tile ${cls}" data-av="${esc(a)}" aria-label="${esc(aria)}">${lock}${badge}<span class="av-ico">${a}</span><span class="av-nm">${esc(nm)}</span></button>`}).join('');
- app.innerHTML=bar()+`<div class="pic">${esc(u.av)}</div><h2>${esc(uName(me,u))}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p><div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ikS||d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}/${d.T.filter(x=>isOpen(k,x)).length*LVS(k)}</span></div>`).join('')}</div><div class="card"><button type="button" id="voice-tgl" class="voice-tgl${db.voice!==false?' on':''}" aria-pressed="${db.voice!==false?'true':'false'}">🗣️ Sesli geri bildirim: ${db.voice!==false?'Açık':'Kapalı'}</button></div><section class="shop-card" aria-labelledby="shop-h"><div class="shop-head"><h3 id="shop-h">🛍️ Avatar Mağazası</h3><div class="shop-stats"><span class="shop-pill gem">💎 ${u.gem}</span><span class="shop-pill own">${ownedCnt}/${SHOP.length} özel açık</span>${affordCnt?`<span class="shop-pill" style="border-color:var(--sun);color:#ffe484">${affordCnt} alınabilir</span>`:''}</div></div><div id="shop-msg" class="shop-msg${sKind?' '+sKind:''}" aria-live="polite">${esc(sMsg)}</div><div class="shop-sub"><span>Ücretsiz Avatarlar</span><span class="muted">${AV.length} adet</span></div><div class="shop-grid free">${freeHtml}</div><div class="shop-sub"><span>Özel Avatarlar</span><span class="muted">${SHOP.length} adet · 10–2000 💎</span></div><div class="shop-grid paid">${paidHtml}</div></section><div class="card"><h3>🔑 Şifre değiştir</h3><input id="p0" type="password" placeholder="Mevcut şifre" ${inp}><input id="p1" type="password" placeholder="Yeni şifre (en az 3 karakter)" ${inp}><input id="p2" type="password" placeholder="Yeni şifre (tekrar)" ${inp}><button class="big" id="pc">Şifreyi kaydet</button><p id="pm"></p></div><button class="big" id="out">Oyuncu değiştir</button>`;
+ app.innerHTML=bar()+`<div class="pic">${esc(u.av)}</div><h2>${esc(uName(me,u))}</h2><p>⭐ ${score(u)} puan · 💎 ${u.gem} elmas</p>${onayEtiketi()}<div class="card">${Object.entries(D).map(([k,d])=>`<div class="row"><span>${d.ikS||d.ik} ${d.ad}</span><span>${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}/${d.T.filter(x=>isOpen(k,x)).length*LVS(k)}</span></div>`).join('')}</div><div class="card"><button type="button" id="voice-tgl" class="voice-tgl${db.voice!==false?' on':''}" aria-pressed="${db.voice!==false?'true':'false'}">🗣️ Sesli geri bildirim: ${db.voice!==false?'Açık':'Kapalı'}</button></div><section class="shop-card" aria-labelledby="shop-h"><div class="shop-head"><h3 id="shop-h">🛍️ Avatar Mağazası</h3><div class="shop-stats"><span class="shop-pill gem">💎 ${u.gem}</span><span class="shop-pill own">${ownedCnt}/${SHOP.length} özel açık</span>${affordCnt?`<span class="shop-pill" style="border-color:var(--sun);color:#ffe484">${affordCnt} alınabilir</span>`:''}</div></div><div id="shop-msg" class="shop-msg${sKind?' '+sKind:''}" aria-live="polite">${esc(sMsg)}</div><div class="shop-sub"><span>Ücretsiz Avatarlar</span><span class="muted">${AV.length} adet</span></div><div class="shop-grid free">${freeHtml}</div><div class="shop-sub"><span>Özel Avatarlar</span><span class="muted">${SHOP.length} adet · 10–2000 💎</span></div><div class="shop-grid paid">${paidHtml}</div></section><div class="card"><h3>🔑 Şifre değiştir</h3><input id="p0" type="password" placeholder="Mevcut şifre" ${inp}><input id="p1" type="password" placeholder="Yeni şifre (en az 3 karakter)" ${inp}><input id="p2" type="password" placeholder="Yeni şifre (tekrar)" ${inp}><button class="big" id="pc">Şifreyi kaydet</button><p id="pm"></p></div><button class="big" id="out">Oyuncu değiştir</button>`;
  wire();
  $('#voice-tgl').onclick=e=>{
   db.voice=!(db.voice!==false);
@@ -2502,31 +2623,31 @@ function panel(msg=''){
  const two=(b,fn)=>{if(b.dataset.s!='1'){b.dataset.s='1';return b.textContent='Emin misin? Tekrar dokun'}fn()};
  app.innerHTML=`<button id="kr-don" onclick="ogretmenRapor.liste()">← Gelişim takibi ve karneler</button><h2>Öğrenci ilerlemesi</h2>${msg?`<p class="card sel" style="font-weight:700">${esc(msg)}</p>`:''}<div class="auth-card"><div class="srch-wrap" style="margin:0"><span class="srch-ico" aria-hidden="true">🔍</span><input id="tsrch" class="srch-inp" type="search" enterkeyhint="search" spellcheck="false" placeholder="Öğrenci ara..." value="${esc(TV.q)}" autocomplete="off"></div><p class="sub" id="tmeta" style="margin:8px 0 0"></p></div><div id="tlist"></div><div class="pager" id="tpager"></div><button class="big" id="rs">Puanları sıfırla</button><button class="big" id="back">Geri</button>`;
  const paint=()=>{
-  const raw=filterPlayers(TV.q).map(x=>[x[0],x[1]]).sort(([ia,a],[ib,b])=>uName(ia,a).localeCompare(uName(ib,b),'tr')||ia.localeCompare(ib,'tr'));
+  const raw=filterPlayers(TV.q,true).map(x=>[x[0],x[1]]).sort(([ia,a],[ib,b])=>uName(ia,a).localeCompare(uName(ib,b),'tr')||ia.localeCompare(ib,'tr'));
   const total=Object.keys(db.users).length,n=raw.length,pages=Math.max(1,Math.ceil(n/TPAGE_SZ));
   if(TV.page>pages)TV.page=pages;if(TV.page<1)TV.page=1;
   const start=(TV.page-1)*TPAGE_SZ,slice=raw.slice(start,start+TPAGE_SZ);
   $('#tmeta').textContent=`${n} öğrenci gösteriliyor (toplam ${total})`;
   $('#tlist').innerHTML=slice.length?slice.map(([id,u])=>{
    const lp=fmtDate(u.lastPlayed);
-   return`<div class="card" data-card="${esc(id)}" style="text-align:left;font-size:17px"><b>${esc(u.av)} ${esc(uName(id,u))}</b>${id!==uName(id,u)?` <span class="badge dup">${esc(id)}</span>`:''}${lp?` <span class="muted">· Son: ${esc(lp)}</span>`:''}<br>⭐ ${score(u)} · 💎 ${u.gem} · Seviye: ${Object.keys(u.done).length}/${TOT}<br>${Object.keys(D).map(k=>`${D[k].ad}: ${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}`).join(' · ')}<br>Tekrar bekleyen soru: ${wqn(u)}${window.FC?(()=>{const p=window.FC.progress(u);return`<br>🃏 Kelime Kartları: ${p.learned}/${p.total} (%${p.pct}) · ⭐ ${p.stars}/${p.maxStars} · Başarı %${p.acc} (${p.ok}/${p.ok+p.no})${p.wrongCount?` · Tekrar: ${p.wrongCount}`:''}`})():''}<div class="t-row"><span>Şifre: <span class="pv">••••</span></span><button type="button" class="eye">👁️</button><button type="button" class="cp">📋 Kopyala</button></div><div class="t-row"><input class="np" placeholder="Yeni şifre" style="flex:1;min-width:120px"><button type="button" class="sv">Kaydet</button><button type="button" class="r1">123'e sıfırla</button><button type="button" class="del">🗑 Sil</button></div></div>`}).join(''):'<div class="empty-box">Eşleşen öğrenci yok.</div>';
+   return`<div class="card" data-card="${esc(id)}" style="text-align:left;font-size:17px"><b>${esc(u.av)} ${esc(uName(id,u))}</b>${bekliyor(u)?' <span class="badge dup">⏳ Onay bekliyor</span>':''}${id!==uName(id,u)?` <span class="badge dup">${esc(id)}</span>`:''}${lp?` <span class="muted">· Son: ${esc(lp)}</span>`:''}<br>⭐ ${score(u)} · 💎 ${u.gem} · Seviye: ${Object.keys(u.done).length}/${TOT}<br>${Object.keys(D).map(k=>`${D[k].ad}: ${Object.keys(u.done).filter(x=>x.startsWith(k+'-')).length}`).join(' · ')}<br>Tekrar bekleyen soru: ${wqn(u)}${window.FC?(()=>{const p=window.FC.progress(u);return`<br>🃏 Kelime Kartları: ${p.learned}/${p.total} (%${p.pct}) · ⭐ ${p.stars}/${p.maxStars} · Başarı %${p.acc} (${p.ok}/${p.ok+p.no})${p.wrongCount?` · Tekrar: ${p.wrongCount}`:''}`})():''}<div class="t-row"><span>Şifre: <span class="pv">••••</span></span><button type="button" class="eye">👁️</button><button type="button" class="cp">📋 Kopyala</button></div><div class="t-row"><input class="np" placeholder="Yeni şifre" style="flex:1;min-width:120px"><button type="button" class="sv">Kaydet</button><button type="button" class="r1">123'e sıfırla</button><button type="button" class="del">🗑 Sil</button></div></div>`}).join(''):'<div class="empty-box">Eşleşen öğrenci yok.</div>';
   $('#tpager').innerHTML=pages>1?`<button type="button" data-pg="${TV.page-1}"${TV.page<=1?' disabled':''}>‹ Önceki</button><span class="pg-info">${TV.page} / ${pages}</span><button type="button" data-pg="${TV.page+1}"${TV.page>=pages?' disabled':''}>Sonraki ›</button>`:'';
   const listEl=$('#tlist');
   listEl.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const c=b.closest('[data-card]'),id=c.dataset.card,s=c.querySelector('.pv');s.textContent=s.textContent=='••••'?db.users[id].pass:'••••'});
   listEl.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const id=b.closest('[data-card]').dataset.card;try{navigator.clipboard.writeText(db.users[id].pass).then(()=>{b.textContent='✅ Kopyalandı'})}catch(e){}});
   listEl.querySelectorAll('.sv').forEach(b=>b.onclick=()=>{const c=b.closest('[data-card]'),id=c.dataset.card,v=c.querySelector('.np').value;if(v.length<3)return panel('Şifre en az 3 karakter olmalı.');db.users[id].pass=v;save();push(id);panel(`✅ ${id} için şifre değiştirildi.`)});
   listEl.querySelectorAll('.r1').forEach(b=>b.onclick=()=>two(b,()=>{const id=b.closest('[data-card]').dataset.card;db.users[id].pass='123';save();push(id);panel(`✅ ${id} için şifre 123 yapıldı.`)}));
-  listEl.querySelectorAll('.del').forEach(b=>b.onclick=()=>two(b,()=>{const id=b.closest('[data-card]').dataset.card;delete db.users[id];if(id==me)me=null;if(CFG.url)fetch(api(id),{method:'DELETE'}).catch(()=>{});save();panel(`${id} profili silindi.`)}))};
+  listEl.querySelectorAll('.del').forEach(b=>b.onclick=()=>two(b,()=>{const id=b.closest('[data-card]').dataset.card;if(bekliyor(db.users[id])&&db.benim[id])db.red[id]='red';delete db.users[id];delete db.yeni[id];delete db.benim[id];if(id==me)me=null;if(CFG.url)fetch(api(id),{method:'DELETE'}).catch(()=>{});save();panel(`${id} profili silindi.`)}))};
  paint();
  $('#tsrch').oninput=e=>{TV.q=e.target.value;TV.page=1;paint()};
  $('#tpager').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;TV.page=+b.dataset.pg;paint()};
  $('#back').onclick=leave;
- $('#rs').onclick=e=>two(e.target,()=>{Object.values(db.users).forEach(u=>{u.best={};u.gb={}});save();Object.keys(db.users).forEach(push);panel('✅ Puanlar sıfırlandı.')})}
+ $('#rs').onclick=e=>two(e.target,()=>{Object.values(db.users).forEach(u=>{u.best={};u.gb={}});save();Object.keys(db.users).forEach(n=>push(n));panel('✅ Puanlar sıfırlandı.')})}
 function board(){drawBoard();pull().then(()=>{if($('#lb'))drawBoard()})}
 function drawBoard(){
  setWide(false);
- const list=Object.entries(db.users).sort(([,a],[,b])=>score(b)-score(a)||b.gem-a.gem),dup=buildDupMap();
- app.innerHTML=bar()+`<h2>🏆 Sıralama</h2><p class="st-pill">${st()}</p><div class="card" id="lb">${list.map(([n,u],i)=>{const nm=uName(n,u);return`<div class="row ${n==me?'sel':''}"><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${esc(u.av)} ${esc(nm)}${dup[n]?` <span class="badge dup">#${dup[n].idx}</span>`:''}</span><span>⭐${score(u)} 💎${u.gem}</span></div>`}).join('')}</div>`;
+ const list=gorunenler().sort(([,a],[,b])=>score(b)-score(a)||b.gem-a.gem),dup=buildDupMap();
+ app.innerHTML=bar()+`<h2>🏆 Sıralama</h2><p class="st-pill">${st()}</p>${onayEtiketi()}<div class="card" id="lb">${list.map(([n,u],i)=>{const nm=uName(n,u);return`<div class="row ${n==me?'sel':''}"><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${esc(u.av)} ${esc(nm)}${dup[n]?` <span class="badge dup">#${dup[n].idx}</span>`:''}</span><span>⭐${score(u)} 💎${u.gem}</span></div>`}).join('')}</div>`;
  wire()}
 setInterval(()=>{if(CFG.url&&$('#lb'))pull().then(()=>{if($('#lb'))drawBoard()})},6000);
 addEventListener('hashchange',()=>{if(location.hash=='#ogretmen')teacher()});
@@ -4188,7 +4309,7 @@ function analiz(n){
  for(const y of u.yanlisArsiv||[])if(D[y[0]]&&D[y[0]].T[y[1]])ekleOrnek(y[0],y[1],y[2]);
  for(const [tk,q] of Object.entries(u.wrongQueue||{}))for(const w of q||[]){const x=w.qData;if(!x)continue;const ad=TIP[x[0]]||'Diğer';hata[ad]=(hata[ad]||0)+1;
   const m=/^(\w+)-t(\d+)$/.exec(tk);if(m&&D[m[1]]&&D[m[1]].T[m[2]])ekleOrnek(m[1],+m[2],x[1])}
- return{n,u,dersler,gec,top,basari:pct(dogru,deneme),puan:score({best:u.best||{}}),elmas:u.gem||0,
+ return{n,ad:uName(n,u),u,dersler,gec,top,basari:pct(dogru,deneme),puan:score({best:u.best||{}}),elmas:u.gem||0,
   kartlar:Object.entries((u.fc&&u.fc.units)||{}).map(([k,v])=>[k.replace(/^u(nit)?/i,''),Object.values((v&&v.modes)||{}).filter(Boolean).length,+v.ok||0,+v.no||0]).filter(x=>x[1]+x[2]+x[3]),
   get kart(){return this.kartlar.reduce((a,x)=>a+x[1],0)},hata,ornek}}
 /* yalnızca oynanan konulardan kısa genel değerlendirme */
@@ -4271,11 +4392,12 @@ const ciz=html=>{setWide(true);A.innerHTML=`<div class="kr">${html}</div>`;scrol
 const tablo=(bas,sat,w)=>{const tw=w&&w.reduce((a,x)=>a+x,0),O=ortaSut(bas,sat);return`<div class="x"><table${bas.length>4?' class="genis"':''}>${w?`<colgroup>${w.map(x=>`<col style="width:${(100*x/tw).toFixed(1)}%">`).join('')}</colgroup>`:''}<thead><tr>${bas.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${sat.map(r=>`<tr>${r.map((x,j)=>`<td${O[j]?' class="o"':''}>${E(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
 function liste(){
  if(!giris)return teacher();
- const R=Object.keys(db.users).map(analiz).sort((a,b)=>sira==='ad'?a.n.localeCompare(b.n,'tr'):sira==='puan'?b.puan-a.puan:(b.basari??-1)-(a.basari??-1));
- ciz(`<h2>Gelişim takibi</h2><p>${R.length} öğrenci</p><select id="kr-s">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select>
- ${R.map((r,i)=>`<button class="big" data-i="${i}">${E(r.n)} · ${yuzde(r.basari)} · ${r.gec} seviye · ⭐${r.puan} · 💎${r.elmas}<br><small>⏱ Bugün: ${window.sure.yazi(window.sure.ozet(r.n).gun)} · Hafta: ${window.sure.yazi(window.sure.ozet(r.n).hafta)} · Toplam: ${window.sure.yazi(window.sure.ozet(r.n).toplam)}</small><br><small>Tamamlanan ders: ${E(r.dersler.filter(d=>d.p===d.top).map(d=>d.ad).join(', ')||'yok')} · Kalan konu: ${r.dersler.flatMap(d=>d.temalar).filter(x=>x.p<x.lv).length}</small><div class="cub" style="width:${r.basari||0}%"></div></button>`).join('')}
- <h3>Derslere göre karşılaştırma</h3>${tablo(['Öğrenci',...Object.keys(D).map(k=>D[k].ad)],R.map(r=>[r.n,...r.dersler.map(d=>d.y===null?'–':(d.y<70?'⚠️ ':'')+'%'+d.y)]))}
+ const R=Object.keys(db.users).map(analiz).sort((a,b)=>sira==='ad'?a.ad.localeCompare(b.ad,'tr'):sira==='puan'?b.puan-a.puan:(b.basari??-1)-(a.basari??-1));
+ ciz(`<div id="ob-liste"></div><h2>Gelişim takibi</h2><p>${R.length} öğrenci</p><select id="kr-s">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select>
+ ${R.map((r,i)=>`<button class="big" data-i="${i}">${bekliyor(r.u)?'⏳ ':''}${E(r.ad)} · ${yuzde(r.basari)} · ${r.gec} seviye · ⭐${r.puan} · 💎${r.elmas}<br><small>⏱ Bugün: ${window.sure.yazi(window.sure.ozet(r.n).gun)} · Hafta: ${window.sure.yazi(window.sure.ozet(r.n).hafta)} · Toplam: ${window.sure.yazi(window.sure.ozet(r.n).toplam)}</small><br><small>Tamamlanan ders: ${E(r.dersler.filter(d=>d.p===d.top).map(d=>d.ad).join(', ')||'yok')} · Kalan konu: ${r.dersler.flatMap(d=>d.temalar).filter(x=>x.p<x.lv).length}</small><div class="cub" style="width:${r.basari||0}%"></div></button>`).join('')}
+ <h3>Derslere göre karşılaştırma</h3>${tablo(['Öğrenci',...Object.keys(D).map(k=>D[k].ad)],R.map(r=>[r.ad,...r.dersler.map(d=>d.y===null?'–':(d.y<70?'⚠️ ':'')+'%'+d.y)]))}
  <button id="kr-y">⚙️ Öğrenci yönetimi (şifre, silme, yedek)</button><button id="kr-c">Çıkış</button>`);
+ onayBolumu();
  A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>karne(R[b.dataset.i].n));
  A.querySelector('#kr-s').onchange=e=>{sira=e.target.value;liste()};
  A.querySelector('#kr-y').onclick=()=>panel();A.querySelector('#kr-c').onclick=()=>{giris=false;leave()}}
@@ -4285,22 +4407,22 @@ function karne(n){
   x.ic+=b[0]==='p'?`<p class="kr-ac">${E(b[1])}</p>`:b[0]==='i'?`<div class="kr-imza"><b>${E(IMZA[0])}</b><br>${E(IMZA[1])}</div>`:tablo(b[1],b[2],b[3])}}
  const d=bolumler.find(x=>x.k==='not');d.ic=`<textarea id="kr-n" rows="4" maxlength="800" placeholder="Öğretmen notunuzu yazın">${E(not)}</textarea><div id="kr-notp">${tablo(['Öğretmen notu'],[[not||'Not yazılmadı.']],[1])}</div>`;
  bolumler.splice(bolumler.indexOf(d),0,{k:'zaman',ad:'Zaman içinde ilerleme (yalnızca ekranda)',d:2,ic:gc.length?gc.map(x=>`<div>${tarih(x.z)} · ${E(D[x.k]?D[x.k].ad:x.k)} · ${x.d}/10<div class="cub" style="width:${x.d*10}%"></div></div>`).join(''):'<p class="kr-ac">Geçmiş kaydı yok. Kayıt bu güncellemeden sonra oynanan seviyelerle başlar.</p>'});
- ciz(`<button id="kr-g">← Öğrenci listesi</button><h2>${E(n)} · Gelişim Karnesi</h2><p class="kr-bilgi">Karnede görünmesini istemediğiniz bölümün işaretini kaldırın.</p>
+ ciz(`<button id="kr-g">← Öğrenci listesi</button><h2>${E(r.ad)} · Gelişim Karnesi</h2><p class="kr-bilgi">Karnede görünmesini istemediğiniz bölümün işaretini kaldırın.</p>
  ${bolumler.map(x=>`<section class="kr-b kr-b-${x.k}" data-s="${x.k}"><label class="kr-h"><input type="checkbox" checked><h${x.d}>${E(x.ad)}</h${x.d}></label><div class="kr-ic">${x.ic}</div></section>`).join('')}
  <button class="big" id="kr-pdf">📄 PDF Karnesini İndir</button><button class="big" id="kr-yaz">🖨️ Yazdır</button><p id="kr-m" role="status"></p>`);
  const q=s=>A.querySelector(s);q('#kr-g').onclick=liste;
  A.querySelectorAll('.kr-b input[type=checkbox]').forEach(c=>c.onchange=()=>{const s=c.closest('.kr-b');s.classList.toggle('kapali',!c.checked);c.checked?kapali.delete(s.dataset.s):kapali.add(s.dataset.s)});
  q('#kr-n').oninput=e=>{q('#kr-notp td').textContent=e.target.value||'Not yazılmadı.';const o=notlar();o[n]=e.target.value;try{localStorage.setItem(NK,JSON.stringify(o))}catch(x){q('#kr-m').textContent='Not bu cihaza kaydedilemedi.'}};
- const uret=()=>sayfalar(n,secili(bloklar(analiz(n),q('#kr-n').value.trim()),kapali));
+ const uret=()=>sayfalar(r.ad,secili(bloklar(analiz(n),q('#kr-n').value.trim()),kapali));
  q('#kr-pdf').onclick=async()=>{try{const blob=pdfYap(await uret()),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=`karne-${n.replace(/[\\/:*?"<>|]/g,'-')}.pdf`;document.body.append(a);a.click();a.remove();q('#kr-m').textContent='PDF hazırlandı. İndirilenler klasörüne bakın.'}
+  a.href=URL.createObjectURL(blob);a.download=`karne-${r.ad.replace(/[\\/:*?"<>|]/g,'-')}.pdf`;document.body.append(a);a.click();a.remove();q('#kr-m').textContent='PDF hazırlandı. İndirilenler klasörüne bakın.'}
   catch(e){q('#kr-m').textContent='PDF oluşturulamadı: '+e.message}};
  q('#kr-yaz').onclick=async()=>{try{const S=await uret(),kutu=document.createElement('div');kutu.id='kr-baski';document.getElementById('kr-baski')?.remove();
    for(const c of S){const i=new Image();i.src=c.toDataURL('image/jpeg',.92);kutu.append(i)}
    kutu.insertAdjacentHTML('beforeend','<style>@page{size:A4;margin:0}</style>');document.body.append(kutu);await Promise.all([...kutu.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
    document.body.classList.add('kr-bas');addEventListener('afterprint',()=>{document.body.classList.remove('kr-bas');kutu.remove()},{once:true});window.print()}
   catch(e){q('#kr-m').textContent='Yazdırılamadı: '+e.message}}}
-window.ogretmenRapor={ac(){giris=true;liste();window.sure.cek().then(()=>{if(giris&&A.querySelector('#kr-s'))liste()})},liste,analiz};
+window.ogretmenRapor={ac(){giris=true;onayMesaji='';liste();window.sure.cek().then(()=>{if(giris&&A.querySelector('#kr-s'))liste()})},liste,analiz};
 /* her tamamlanan denemeyi tarihle sakla (eski kayıtlara dokunmayan yeni, isteğe bağlı alan) */
 const _bitir=finish;finish=function(){const u=U();if(u){
  /* yanlış sorular ayrıca arşivlenir; oyunun yanlış listesi aynen çalışır */
