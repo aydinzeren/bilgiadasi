@@ -4314,7 +4314,7 @@ main:has(.og){max-width:1080px}
 .og{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
 .og-ust{position:sticky;top:0;z-index:20;margin:-16px -16px 14px;padding:12px 16px 10px;background:#0c1d2f;border-bottom:1px solid var(--bd)}
 .og-bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.og-bas b{font-size:19px}.og-bas small{color:var(--muted);font-size:13px}
-.og-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
+.og-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}
 .og button{font-size:15px;border-width:1.5px;border-radius:12px;box-shadow:none;padding:8px 14px;width:auto;margin:0;min-height:48px}
 .og .og-nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:58px;padding:5px 3px;font-size:12px;font-weight:600;line-height:1.15;background:var(--card);border-color:transparent;text-align:center}
 .og .og-nav button span{font-size:19px;line-height:1.2}.og .og-nav button.sec{background:var(--main);border-color:var(--main-hi);color:#fff}
@@ -4324,7 +4324,7 @@ main:has(.og){max-width:1080px}
 .og-not{font-size:14px;color:var(--muted);margin:0 0 10px}.og-not b{color:var(--ink)}.og-bos{font-size:15px;color:var(--muted);margin:6px 0}
 .og-mesaj{background:#12463a;border:1.5px solid #22b8a5;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:600}
 .og-blok{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 14px}
-.og-kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:0 0 14px}
+.og-kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:0 0 14px}
 .og .og-kutu{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;background:var(--card);border-color:var(--bd);text-align:left}.og-kutu span{font-size:20px}.og-kutu b{font-size:22px;line-height:1.15}.og-kutu small{color:var(--muted);font-size:13px}
 .og-satir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;border-top:1px solid var(--bd);padding:10px 2px;text-align:left}
 .og button.og-satir{width:100%;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;padding:10px 2px}.og-satir span{font-size:14px;flex:1 1 190px}.og-satir .kotu{color:#ffb4a8;font-style:normal;font-weight:700}
@@ -4346,6 +4346,12 @@ main:has(.og){max-width:1080px}
 #og-test button{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:10px;box-shadow:none;padding:6px 10px;background:#fff;color:#123;width:100%;margin:5px 0 0;text-align:left}
 #og-test .og-tt{order:2;width:auto;margin:0;background:#ffc933;color:#3d2c00;border-radius:12px 0 0 12px;writing-mode:vertical-rl;padding:12px 6px;opacity:.92;min-width:40px}
 .og-tp{width:min(240px,72vw);max-height:60vh;overflow:auto;background:#123b57;color:#fff;border:2px solid #ffc933;border-radius:14px 0 0 14px;padding:10px}.og-tp[hidden]{display:none}.og-tp small{display:block;color:#cfe6f1}.og-tp p:empty{display:none}.og-tp p{margin:8px 0 0;background:#0c2a40;border-radius:8px;padding:8px;font-weight:700;overflow-wrap:anywhere}.og-tp p b{display:inline-block;padding:3px}#og-test .og-bit{background:#ffc933}
+.og-tab{display:grid;gap:8px}.og .og-sat{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 14px;text-align:left;background:var(--card);border-color:var(--bd);font-weight:400}.og .og-sat[hidden]{display:none}
+.og-sad{flex:1 1 auto;min-width:0}.og-sad b{display:block;font-size:17px;overflow-wrap:anywhere}.og-sad small,.og-say small{display:block;font-size:13px;color:var(--muted)}.og-say{flex:none;text-align:right}.og-say b{font-size:15px;white-space:nowrap}.og em.yeni{background:#d92d20;color:#fff;font-weight:700;white-space:nowrap}
+.og-oz{text-align:left}.og-oz h3{text-align:center;font-size:22px;margin:0 0 8px}.og-oz p{font-size:16px;line-height:1.4;margin:6px 0}.og-bil{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.og-bil div{background:#e9f4f7;border-radius:10px;padding:7px 8px;text-align:center}.og-bil small{display:block;font-size:12px;color:#44607a}.og-bil b{font-size:15px}
+.og-oz textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid #22b8a5;background:#fff;color:#173a5e}.og-oz .big{width:100%;margin:6px 0 0;min-height:48px}.og-oz [hidden],.ob-btns [hidden]{display:none!important}
+.og-secim{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:0 12px}.og-alici{margin:4px 0 12px}
+@media(min-width:900px){.og-nav{grid-template-columns:repeat(6,1fr)}.og-tab{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.og .og-nav button{font-size:11px}.og-bas b{font-size:17px}}
 @media(max-width:899px),(max-height:480px){.og-ust{position:static}}
 .og #yedek{margin:0 0 12px!important}
@@ -4477,15 +4483,15 @@ function pdfYap(S){
  const x=len,n=of.length;yaz(`xref\n0 ${n}\n0000000000 65535 f \n${of.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
  return new Blob(P,{type:'application/pdf'})}
 /* ---------- ekranlar ---------- */
-let giris=false,sira='basari',aktifSekme='karne',secilen=null,arama='',yonArama='',acikKart=null;
-const SEKMELER=[['karne','📄','Karne'],['mesaj','💬','Gelen Mesaj'],['onay','🔔','Onay Bekleyen'],['yonetim','⚙️','Şifre ve Ayarlar']],SAYAC={onay:()=>bekleyenSay(),mesaj:()=>mesajSay()};
+let giris=false,sira='basari',aktifSekme='ogrenci',secilen=null,arama='',yonArama='',acikKart=null;
+const SEKMELER=[['ogrenci','👥','Öğrencilerim'],['karne','📄','Karne'],['mesaj','💬','Gelen Mesaj'],['toplu','📢','Toplu Mesaj'],['onay','🔔','Onay Bekleyen'],['yonetim','⚙️','Şifre ve Ayarlar']],SAYAC={onay:()=>bekleyenSay(),mesaj:()=>mesajSay()};
 const bekleyenSay=()=>Object.values(db.users).filter(bekliyor).length;
 /* bütün öğretmen ekranları aynı çerçevede: üstte sekmeler, altta seçilen alan */
 const ciz=html=>{setWide(true);
  A.innerHTML=`<div class="kr og"><header class="og-ust"><div class="og-bas"><div><b>🏝️ Öğretmen Paneli</b><br><small>${Object.keys(db.users).length} öğrenci · ${tarih(Date.now())}</small></div><div class="og-ust-sag">${[['test','🧪','Test Alanı'],['cikis','🚪','Çıkış']].map(([k,i,a])=>`<button type="button" data-sek="${k}" aria-label="${a}"${k===aktifSekme?' class="sec"':''}>${i} <span>${a}</span></button>`).join('')}</div></div><nav class="og-nav" aria-label="Öğretmen paneli bölümleri">${SEKMELER.map(([k,i,a])=>{const n=SAYAC[k]?SAYAC[k]():0;return`<button type="button" data-sek="${k}"${k===aktifSekme?' class="sec" aria-current="page"':''}><span aria-hidden="true">${i}</span>${a}${SAYAC[k]?`<em class="og-rozet" data-r="${k}"${n?'':' hidden'}>${n}</em>`:''}</button>`}).join('')}</nav></header><div class="og-ic">${html}</div></div>`;
  A.querySelector('.og-ust').onclick=e=>{const b=e.target.closest('[data-sek]');if(b)sekmeAc(b.dataset.sek)};scrollTo(0,0)};
 const tablo=(bas,sat,w)=>{const tw=w&&w.reduce((a,x)=>a+x,0),O=ortaSut(bas,sat);return`<div class="x"><table${bas.length>4?' class="genis"':''}>${w?`<colgroup>${w.map(x=>`<col style="width:${(100*x/tw).toFixed(1)}%">`).join('')}</colgroup>`:''}<thead><tr>${bas.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${sat.map(r=>`<tr>${r.map((x,j)=>`<td${O[j]?' class="o"':''}>${E(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
-const EKRAN={karne:liste,mesaj:()=>{msjDurum='';mesajEkrani()},onay:onayEkrani,test:testEkrani,yonetim:()=>yonetim(),cikis(){giris=false;aktifSekme='karne';leave()}};
+const EKRAN={ogrenci:ogrencilerEkrani,toplu:()=>{topluDurum='';topluEkrani()},karne:liste,mesaj:()=>{msjDurum='';mesajEkrani()},onay:onayEkrani,test:testEkrani,yonetim:()=>yonetim(),cikis(){giris=false;aktifSekme='ogrenci';leave()}};
 function sekmeAc(k){if(!giris)return teacher();aktifSekme=k;EKRAN[k]()}
 const hepsi=()=>Object.keys(db.users).map(analiz),sureSay=(n,k)=>window.sure.ozet(n)[k],bosYazi=m=>`<p class="og-bos">${m}</p>`;
 const bagla=()=>A.querySelectorAll('[data-karne]').forEach(b=>b.onclick=()=>{aktifSekme='karne';karne(b.dataset.karne)});
@@ -4504,7 +4510,7 @@ function liste(){
  if(!giris)return teacher();aktifSekme='karne';
  const R=hepsi().sort((a,b)=>sira==='ad'?a.ad.localeCompare(b.ad,'tr'):sira==='puan'?b.puan-a.puan:sira==='son'?String(b.u.lastPlayed||'').localeCompare(String(a.u.lastPlayed||'')):(b.basari??-1)-(a.basari??-1));
  const O_=ozetler(R);
- ciz(`<div id="gecis"></div><h2>Karne</h2><p class="og-not">Karnesini açmak için öğrenciye dokunun.</p>${O_.ust}<div class="og-arac"><input id="og-ara" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(arama)}"><select id="kr-s" aria-label="Sıralama">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre'],['son','Son oynayana göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select></div>
+ ciz(`<div id="gecis"></div><h2>Karne</h2><p class="og-not">Karnesini açmak için öğrenciye dokunun.</p><div class="og-arac"><input id="og-ara" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(arama)}"><select id="kr-s" aria-label="Sıralama">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre'],['son','Son oynayana göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select></div>
  <div class="og-liste">${R.map((r,i)=>`<button type="button" class="og-ogr" data-i="${i}" data-ad="${E(trFold(r.ad+' '+r.n))}"><span class="og-ad"><span class="av">${E(r.u.av)}</span><b>${E(r.ad)}</b>${bekliyor(r.u)?'<em>⏳ onay bekliyor</em>':''}<strong>${r.basari===null?'–':'%'+r.basari}</strong></span><span class="cubuk"><i style="width:${r.basari||0}%"></i></span><small>⭐ ${r.puan} · 💎 ${r.elmas} · ${r.gec} seviye · Son: ${tarih(r.u.lastPlayed)}</small><small>⏱ Bugün: ${window.sure.yazi(sureSay(r.n,'gun'))} · Hafta: ${window.sure.yazi(sureSay(r.n,'hafta'))} · Toplam: ${window.sure.yazi(sureSay(r.n,'toplam'))}</small><small>Tamamlanan ders: ${E(r.dersler.filter(d=>d.p===d.top).map(d=>d.ad).join(', ')||'yok')} · Kalan konu: ${r.dersler.flatMap(d=>d.temalar).filter(x=>x.p<x.lv).length}</small></button>`).join('')}</div><p class="og-bos" id="og-yok" hidden>Eşleşen öğrenci yok.</p>
  ${O_.alt}<details class="og-blok og-acilir"><summary>Derslere göre sınıf karşılaştırması</summary>${tablo(['Öğrenci',...Object.keys(D).map(k=>D[k].ad),'Mahalle Oyunu'],R.map(r=>[r.ad,...[...r.dersler.map(d=>d.y),r.mahalle.toplam.b].map(y=>y===null?'–':(y<70?'⚠️ ':'')+'%'+y)]))}</details>${oyunOzeti(R)}`);bagla();gecisBolumu();
  A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{aktifSekme='karne';karne(R[b.dataset.i].n)});
@@ -4521,7 +4527,7 @@ function oyunOzeti(R0){
  return`<details class="og-blok og-acilir"><summary>🏘️ Mahalle oyunu sonuçları</summary>${M.length?tablo(['Öğrenci','Puan','Elmas','Bugün (hedef 100)','Doğru','Yanlış','Başarı'],M.map(({ad,mahalle:m})=>[ad,m.puan,m.elmas,`${Math.min(m.bugunP,m.bugunE)} / 100`,m.toplam.d,m.toplam.y,m.toplam.n?yuzde(m.toplam.b):'–']),[2.4,1,1,1.5,1,1,1.1]):bosYazi('Henüz Mahallede Macera oynayan öğrenci yok.')}${Y.length?`<h3>İstasyonlara göre sınıf başarısı</h3>${tablo(['İstasyon','Soru','Doğru','Yanlış','Başarı'],Y,[2.4,1,1,1,1.1])}`:''}</details>
  <details class="og-blok og-acilir"><summary>🤖 Kodlama Atölyesi sonuçları</summary>${K.length?tablo(['Öğrenci','Tamamlanan','Yıldız','Doğru','Yanlış','Başarı'],K.map(([r,k])=>[r.ad,`${k.gecilen} / 60`,`${k.yildiz} / 180`,k.dogru,k.yanlis,yuzde(pct(k.dogru,k.denenen))]),[2.4,1.3,1.2,1,1,1.1]):bosYazi('Henüz Kodlama Atölyesi oynayan öğrenci yok.')}</details>`}
 /* ---------- gelen mesajlar ---------- */
-const acikMsj=new Set();let msjDurum='';
+const acikMsj=new Set();let msjDurum='',gidenAcik=false;
 const mesajSay=()=>Object.values(db.users).reduce((a,u)=>a+window.mesaj.yeni(u,'o').length,0);
 const CEVAP=['Rica ederim, kolay gelsin! 💙','Teşekkür ederim, soruyu kontrol edeceğim.','Harikasın, böyle devam et!'];
 function mesajEkrani(){ciz(`<h2>Gelen Mesajlar</h2><p class="og-not">Bir öğrenciye dokununca konuşma açılır. Cevabınızı öğrencinin ekranında AYRO haber verir ve okur. Liste 10 saniyede bir yenilenir.</p><p class="og-mesaj" id="og-md" role="status" hidden></p><div id="og-msj"></div>`);mesajBolumu(true)}
@@ -4529,15 +4535,62 @@ function mesajBolumu(zorla){
  const h=A.querySelector('#og-msj');if(!h)return;if(!zorla&&[...h.querySelectorAll('textarea')].some(t=>t.value.trim()||t===document.activeElement))return;
  const d=A.querySelector('#og-md');d.hidden=!msjDurum;d.textContent=msjDurum;
  const L=Object.entries(db.users).map(([n,u])=>({n,u,L:window.mesaj.liste(u),y:window.mesaj.yeni(u,'o').length})).filter(x=>x.L.length).sort((a,b)=>!!b.y-!!a.y||b.L.at(-1).z-a.L.at(-1).z);
- const ic=L.length?L.map(({n,u,L,y})=>`<details class="og-kart" data-m="${E(n)}"${acikMsj.has(n)?' open':''}><summary><span class="av">${E(u.av)}</span><b>${E(uName(n,u))}</b>${y?`<em>${y} yeni</em>`:''}<small>${E(window.mesaj.saat(L.at(-1).z))}</small></summary><div class="og-islem"><div class="ms-akis" tabindex="0" role="log" aria-label="Konuşma">${L.map(m=>window.mesaj.balon(m,true)).join('')}</div><div class="ms-hazir">${CEVAP.map(c=>`<button type="button" data-c="${E(c)}">${E(c)}</button>`).join('')}</div><textarea rows="3" maxlength="${window.mesaj.UZUN_T}" placeholder="Cevabınızı yazın" aria-label="${E(uName(n,u))} için cevap"></textarea><p class="og-durum" role="status"></p><div class="og-sira"><button type="button" class="big" data-gon>📨 Cevabı gönder</button><button type="button" class="del" data-msil>🗑 Konuşmayı sil</button></div></div></details>`).join(''):bosYazi('Henüz mesaj gelmedi. Öğrenciler ana ekrandaki “Öğretmenine Mesaj Yaz” düğmesinden yazabilir.');
+ const kart=({n,u,L,y})=>`<details class="og-kart" data-m="${E(n)}"${acikMsj.has(n)?' open':''}><summary><span class="av">${E(u.av)}</span><b>${E(uName(n,u))}</b>${y?`<em>${y} yeni</em>`:''}<small>${E(window.mesaj.saat(L.at(-1).z))}</small></summary><div class="og-islem"><div class="ms-akis" tabindex="0" role="log" aria-label="Konuşma">${L.map(m=>window.mesaj.balon(m,true)).join('')}</div><div class="ms-hazir">${CEVAP.map(c=>`<button type="button" data-c="${E(c)}">${E(c)}</button>`).join('')}</div><textarea rows="3" maxlength="${window.mesaj.UZUN_T}" placeholder="Cevabınızı yazın" aria-label="${E(uName(n,u))} için cevap"></textarea><p class="og-durum" role="status"></p><div class="og-sira"><button type="button" class="big" data-gon>📨 Cevabı gönder</button><button type="button" class="del" data-msil>🗑 Konuşmayı sil</button></div></div></details>`,gelen=L.filter(x=>x.L.some(m=>m.g==='o')),giden=L.filter(x=>!gelen.includes(x));
+ const ic=(gelen.length?gelen.map(kart).join(''):bosYazi('Henüz mesaj gelmedi. Öğrenciler ana ekrandaki “Öğretmenine Mesaj Yaz” düğmesinden yazabilir.'))+(giden.length?`<details class="og-blok og-acilir" id="og-giden"${gidenAcik?' open':''}><summary>Henüz cevap yazmayanlar (${giden.length})</summary>${giden.map(kart).join('')}</details>`:'');
  if(!zorla&&h.dataset.ic===ic)return;h.innerHTML=ic;h.dataset.ic=ic;
  const gor=c=>{const n=c.dataset.m;window.mesaj.okundu(n,'o');window.ogretmenRapor.rozet();const a=c.querySelector('.ms-akis');a.scrollTop=a.scrollHeight};
- h.querySelectorAll('details').forEach(c=>{if(c.open)gor(c);c.ontoggle=()=>{if(c.open){acikMsj.add(c.dataset.m);gor(c)}else acikMsj.delete(c.dataset.m)}});
+ {const g=h.querySelector('#og-giden');if(g)g.ontoggle=e=>{if(e.target===g)gidenAcik=g.open}}
+ h.querySelectorAll('details[data-m]').forEach(c=>{if(c.open)gor(c);c.ontoggle=()=>{if(c.open){acikMsj.add(c.dataset.m);gor(c)}else acikMsj.delete(c.dataset.m)}});
  h.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('[data-m]'),n=c.dataset.m,t=c.querySelector('textarea'),p=c.querySelector('.og-durum'),ad=uName(n,db.users[n]||{});
   if(b.dataset.c){t.value=b.dataset.c;t.focus()}
   else if('gon' in b.dataset){const m=t.value.trim();if(!m)return p.textContent='Önce cevabınızı yazın.';b.disabled=true;p.textContent='Gönderiliyor…';
-   try{await window.mesaj.yaz(n,m,'t');msjDurum=`✅ Cevabınız gönderildi: ${ad}`;mesajBolumu(true);window.ogretmenRapor.rozet()}catch(x){b.disabled=false;p.textContent='Cevap gönderilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'}}
+   try{await window.mesaj.yaz(n,m,'t','',{oku:true});msjDurum=`✅ Cevabınız gönderildi: ${ad}`;mesajBolumu(true);window.ogretmenRapor.rozet()}catch(x){b.disabled=false;p.textContent='Cevap gönderilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'}}
   else if('msil' in b.dataset)kutu(`<div class="pic">🗑️</div><h3>${E(ad)} ile konuşma silinecek</h3><p>Bütün mesajlar hem sizden hem öğrenciden silinir, geri alınamaz. Puan ve ilerleme değişmez.</p><p><b>Emin misiniz?</b></p><p class="msg-err" role="alert"></p>`,[['Evet, konuşmayı sil','big og-tehlike',async(o,k)=>{k.disabled=true;try{await window.mesaj.sil(n);o.remove();acikMsj.delete(n);msjDurum=`🗑️ Konuşma silindi: ${ad}`;mesajBolumu(true);window.ogretmenRapor.rozet()}catch(x){k.disabled=false;o.querySelector('.msg-err').textContent='Silinemedi. İnternet bağlantısını kontrol edin.'}}],['Vazgeç','btn-sec',o=>o.remove()]])}}
+/* ---------- öğrenciler: kontrol paneli ---------- */
+let ogrArama='';
+const sonYazi=z=>{if(!z)return'hiç oynamadı';const g=Math.floor((new Date().setHours(0,0,0,0)-new Date(z).setHours(0,0,0,0))/864e5);return g<=0?'bugün':g===1?'dün':g<7?g+' gün önce':tarih(z)};
+function ogrencilerEkrani(){
+ const R=hepsi().sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+ ciz(`<div id="gecis"></div><h2>Öğrencilerim</h2>${ozetler(R).ust}<div class="og-arac"><input id="og-oara" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(ogrArama)}"><button type="button" id="og-top">📢 Bütün sınıfa mesaj yaz</button></div><p class="og-not">Özetini görmek veya mesaj yazmak için öğrenciye dokunun.</p>
+ <div class="og-tab">${R.map(r=>{const y=window.mesaj.yeni(r.u,'o').length;return`<button type="button" class="og-sat" data-o="${E(r.n)}" data-ad="${E(trFold(r.ad+' '+r.n))}"><span class="av">${E(r.u.av)}</span><span class="og-sad"><b>${E(r.ad)}</b><small>${sonYazi(r.u.lastPlayed)==='bugün'?'🟢 ':''}Son oynama: ${E(sonYazi(r.u.lastPlayed))}</small></span>${bekliyor(r.u)?'<em>⏳ onay bekliyor</em>':''}${y?`<em class="yeni">💬 ${y} yeni</em>`:''}<span class="og-say"><b>⭐ ${r.puan}</b><small>Başarı ${r.basari===null?'–':'%'+r.basari}</small></span></button>`}).join('')}</div><p class="og-bos" id="og-yok" hidden>Eşleşen öğrenci yok.</p>`);
+ const suz=()=>{const q=trFold(ogrArama);let n=0;A.querySelectorAll('.og-sat').forEach(b=>{b.hidden=!b.dataset.ad.includes(q);n+=!b.hidden});A.querySelector('#og-yok').hidden=!!n};suz();
+ A.querySelector('#og-oara').oninput=e=>{ogrArama=e.target.value;suz()};A.querySelector('#og-top').onclick=()=>sekmeAc('toplu');
+ A.querySelector('.og-tab').onclick=e=>{const b=e.target.closest('[data-o]');if(b)ogrenciOzeti(b.dataset.o)};gecisBolumu()}
+function ogrenciOzeti(n){
+ const u0=db.users[n];if(!u0)return ogrencilerEkrani();
+ const r=analiz(n),T=r.dersler.flatMap(d=>d.temalar.filter(x=>x.c).map(x=>({ad:`${d.ad}: ${x.ad}`,y:x.y}))),zor=T.filter(x=>x.y<70).sort((a,b)=>a.y-b.y).slice(0,3),iyi=r.dersler.filter(d=>d.y!==null&&d.y>=80).sort((a,b)=>b.y-a.y).slice(0,2),L=window.mesaj.liste(r.u),son=L.filter(m=>m.g==='o').at(-1),y=window.mesaj.yeni(r.u,'o').length;
+ const bil=(a,v)=>`<div><small>${a}</small><b>${E(v)}</b></div>`;
+ const o=kutu(`<div class="og-oz"><h3><span aria-hidden="true">${E(r.u.av)}</span> ${E(r.ad)}</h3>${bekliyor(r.u)?'<p>⏳ Öğretmen onayı bekliyor</p>':''}<div class="og-bil">${bil('Puan','⭐ '+r.puan)}${bil('Elmas','💎 '+r.elmas)}${bil('Başarı',r.basari===null?'–':'%'+r.basari)}${bil('Geçilen seviye',r.gec)}${bil('Bugün',window.sure.yazi(sureSay(n,'gun')))}${bil('Bu hafta',window.sure.yazi(sureSay(n,'hafta')))}</div>
+ <p><b>Son oynama:</b> ${E(sonYazi(r.u.lastPlayed))}</p><p><b>İyi olduğu dersler:</b> ${iyi.length?iyi.map(d=>`${E(d.ad)} (%${d.y})`).join(', '):'henüz belli değil'}</p><p><b>Destek gereken konular:</b> ${zor.length?zor.map(x=>`${E(x.ad)} (%${x.y})`).join(', '):'yok'}</p>${son?`<p><b>Son mesajı${y?` (${y} yeni)`:''}:</b> “${E(son.y)}”</p>`:''}
+ <div class="og-yaz" hidden><textarea rows="3" maxlength="${window.mesaj.UZUN_T}" placeholder="Mesajınızı yazın" aria-label="${E(r.ad)} için mesaj"></textarea><button type="button" class="big" data-ogon>📨 Gönder</button></div><p class="og-durum" role="status"></p></div>`,
+  [['✉️ Mesaj yaz','big',(o,b)=>{b.hidden=true;o.querySelector('.og-yaz').hidden=false;o.querySelector('.og-durum').textContent='';o.querySelector('textarea').focus()}],['📄 Karnesini aç','btn-sec',o=>{o.remove();aktifSekme='karne';karne(n)}],['⚙️ Şifre ve ayarlar','btn-sec',o=>{o.remove();acikKart=n;sekmeAc('yonetim');[...A.querySelectorAll('.og-kart')].find(k=>k.dataset.card===n)?.scrollIntoView({block:'center'})}],['Kapat','btn-sec',o=>o.remove()]]);
+ const t=o.querySelector('textarea'),p=o.querySelector('.og-durum'),g=o.querySelector('[data-ogon]');
+ g.onclick=async()=>{if(!t.value.trim())return p.textContent='Önce mesajınızı yazın.';g.disabled=true;p.textContent='Gönderiliyor…';
+  try{await window.mesaj.yaz(n,t.value,'t');t.value='';p.textContent=`✅ Mesajınız gönderildi: ${r.ad}`;o.querySelector('.og-yaz').hidden=true;o.querySelector('.ob-btns .big').hidden=false}catch(e){p.textContent='Mesaj gönderilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'}g.disabled=false}}
+/* ---------- toplu mesaj ---------- */
+const topluHazir=['Bugün çok güzel çalıştınız, hepinizi kutluyorum! 🌟','Yeni bölümler eklendi, hemen deneyin!','Bugün 10 dakika tekrar yapmayı unutmayın.','Hafta sonunuz güzel geçsin çocuklar! 💙'];
+let topluYazi='',topluKapali=new Set(),topluDurum='';
+function topluEkrani(){
+ const L=Object.entries(db.users).sort(([a,x],[b,y])=>uName(a,x).localeCompare(uName(b,y),'tr')),G={};
+ for(const [,u] of L)for(const m of window.mesaj.liste(u))if(m.k){const g=G[m.i]??={y:m.y,z:m.z,n:0,o:0};g.n++;if(m.o)g.o++}
+ const once=Object.values(G).sort((a,b)=>b.z-a.z).slice(0,10);
+ ciz(`<h2>Toplu Mesaj</h2><p class="og-not">Yazdığınız mesaj seçili öğrencilerin hepsine gider. Her öğrenci oyuna girince AYRO haber verir ve okur. Gelen cevaplar “Gelen Mesaj” bölümüne düşer.</p>${topluDurum?`<p class="og-mesaj" role="status">${E(topluDurum)}</p>`:''}
+ <section class="og-blok"><div class="ms-hazir">${topluHazir.map(c=>`<button type="button" data-c="${E(c)}">${E(c)}</button>`).join('')}</div><textarea id="og-ty" rows="4" maxlength="${window.mesaj.UZUN_T}" placeholder="Sınıfınıza mesajınızı yazın" aria-label="Toplu mesaj">${E(topluYazi)}</textarea><p class="og-not" id="og-ts"></p>
+ <details class="og-acilir og-alici"><summary><span id="og-ta"></span></summary><div class="og-sira"><button type="button" data-hep="1">Hepsini seç</button><button type="button" data-hep="0">Hepsini kaldır</button></div><div class="og-secim">${L.map(([n,u])=>`<label class="og-onay"><input type="checkbox" value="${E(n)}"${topluKapali.has(n)?'':' checked'}> ${E(u.av)} ${E(uName(n,u))}</label>`).join('')}</div></details>
+ <button type="button" class="big" id="og-tg"></button><p class="og-durum" id="og-td" role="status"></p></section>
+ ${once.length?`<section class="og-blok"><h3>Gönderdiğiniz toplu mesajlar</h3>${once.map(g=>`<div class="og-satir"><span><b>${E(g.y)}</b><br><small>${E(window.mesaj.saat(g.z))}</small></span><small>${g.n} öğrenciden ${g.o} tanesi okudu</small></div>`).join('')}</section>`:''}`);
+ const q=s=>A.querySelector(s),y=q('#og-ty'),sec=()=>[...A.querySelectorAll('.og-secim input')].filter(c=>c.checked).map(c=>c.value);
+ const yenile=()=>{topluYazi=y.value;const n=sec().length;q('#og-ts').textContent=`${y.value.length} / ${window.mesaj.UZUN_T}`;q('#og-ta').textContent=n===L.length?`Alıcılar: bütün öğrenciler (${n})`:`Alıcılar: ${L.length} öğrenciden ${n} tanesi`;q('#og-tg').textContent=`📢 ${n} öğrenciye gönder`;q('#og-tg').disabled=!n};yenile();
+ y.oninput=yenile;q('.ms-hazir').onclick=e=>{const b=e.target.closest('[data-c]');if(b){y.value=b.dataset.c;yenile();y.focus()}};
+ q('.og-secim').onchange=e=>{e.target.checked?topluKapali.delete(e.target.value):topluKapali.add(e.target.value);yenile()};
+ A.querySelectorAll('[data-hep]').forEach(b=>b.onclick=()=>{topluKapali=new Set(+b.dataset.hep?[]:L.map(x=>x[0]));A.querySelectorAll('.og-secim input').forEach(c=>c.checked=!!+b.dataset.hep);yenile()});
+ q('#og-tg').onclick=()=>{const t=y.value.trim(),S_=sec();if(!t)return q('#og-td').textContent='Önce mesajınızı yazın.';q('#og-td').textContent='';
+  kutu(`<div class="pic">📢</div><h3>${S_.length} öğrenciye gönderilecek</h3><p class="ms-gelen">${E(t)}</p><p><b>Emin misiniz?</b></p><p class="og-durum" role="status"></p>`,[['Evet, gönder','big',async(o,b)=>{const p=o.querySelector('.og-durum'),i=window.mesaj.no(),olmadi=[];let tamam=0;o.querySelectorAll('.ob-btns button').forEach(x=>x.disabled=true);
+    for(let j=0;j<S_.length;j+=5){await Promise.all(S_.slice(j,j+5).map(n=>window.mesaj.yaz(n,t,'t','',{i,k:1}).then(()=>tamam++).catch(()=>olmadi.push(n))));p.textContent=`Gönderiliyor… ${Math.min(j+5,S_.length)} / ${S_.length}`}
+    o.remove();
+    if(olmadi.length){topluKapali=new Set(L.map(x=>x[0]).filter(n=>!olmadi.includes(n)));topluDurum=`⚠️ ${tamam} öğrenciye gönderildi. Gönderilemeyen: ${olmadi.map(n=>uName(n,db.users[n]||{})).join(', ')}. Bu öğrenciler seçili bırakıldı, yeniden gönderebilirsiniz.`}
+    else{topluYazi='';topluKapali=new Set();topluDurum=`✅ Mesajınız ${tamam} öğrenciye gönderildi.`}
+    topluEkrani()}],['Vazgeç','btn-sec',o=>o.remove()]]).classList.add('ms-ov')}}
 /* ---------- güvenli işlem: önce "Emin misiniz?", sonra öğretmen şifresi ---------- */
 let yanlisSifre=0,kilitBitis=0;
 function guvenli({ikon='⚠️',baslik,metin,dugme},is){
@@ -4699,7 +4752,7 @@ function karne(n){
    kutu.insertAdjacentHTML('beforeend','<style>@page{size:A4;margin:0}</style>');document.body.append(kutu);await Promise.all([...kutu.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
    document.body.classList.add('kr-bas');addEventListener('afterprint',()=>{document.body.classList.remove('kr-bas');kutu.remove()},{once:true});window.print()}
   catch(e){q('#kr-m').textContent='Yazdırılamadı: '+e.message}}}
-window.ogretmenRapor={ac(){giris=true;onayMesaji='';sekmeAc('karne');window.sure.cek().then(()=>{if(giris&&!TEST.acik&&A.querySelector('.og')&&A.querySelector('#kr-s')&&!arama)liste()})},liste,analiz,yonetim,sekme:sekmeAc,
+window.ogretmenRapor={ac(){giris=true;onayMesaji='';sekmeAc('ogrenci');window.sure.cek().then(()=>{if(!giris||TEST.acik||document.querySelector('.ob-ov'))return;if(A.querySelector('#kr-s')&&!arama)liste();else if(A.querySelector('#og-oara')&&!ogrArama)ogrencilerEkrani()})},liste,analiz,yonetim,sekme:sekmeAc,
  rozet(){A.querySelectorAll('.og-rozet').forEach(r=>{const n=SAYAC[r.dataset.r]();r.textContent=n;r.hidden=!n})},mesajlar:()=>mesajBolumu(),yenile(){if(giris&&A.querySelector('.og'))EKRAN[aktifSekme]()}};
 /* her tamamlanan denemeyi tarihle sakla (eski kayıtlara dokunmayan yeni, isteğe bağlı alan) */
 const _bitir=finish;finish=function(){const u=U();if(u){
@@ -6089,17 +6142,18 @@ window.oyunAlani={secim,harita,mekan,gorevler,BANKA,turkce,hayat,ingilizce,OZEL,
    Yalnızca bu dosya ve öğretmen paneli yazar; puan, elmas ve ilerleme kaydı bu alana, mesajlar da onlara dokunmaz. */
 (()=>{
 const A=document.getElementById('app'),q=s=>A.querySelector(s),UZUN=200,UZUN_T=300,SAKLA=60,GUNLUK=20;
-const liste=u=>Object.entries((u&&u.msj)||{}).filter(([,m])=>m&&typeof m==='object'&&typeof m.y==='string'&&(m.g==='o'||m.g==='t')).map(([i,m])=>({i,g:m.g,y:m.y,z:+m.z||0,o:+m.o||0,b:typeof m.b==='string'?m.b:''})).sort((a,b)=>a.z-b.z||(a.i<b.i?-1:1));
+const liste=u=>Object.entries((u&&u.msj)||{}).filter(([,m])=>m&&typeof m==='object'&&typeof m.y==='string'&&(m.g==='o'||m.g==='t')).map(([i,m])=>({i,g:m.g,y:m.y,z:+m.z||0,o:+m.o||0,b:typeof m.b==='string'?m.b:'',k:m.k?1:0})).sort((a,b)=>a.z-b.z||(a.i<b.i?-1:1));
 const yeni=(u,g)=>liste(u).filter(m=>m.g===g&&!m.o);
 const gonder=async(n,alan)=>{if(n===TEST.k)return;if(!yetki(n))throw 0;const r=await vt(api(n),n,{method:'PATCH',body:JSON.stringify(alan)});if(!r.ok)throw 0};
 const no=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* önce sunucuya yazılır; yazılamazsa yerelde de görünmez, yazı kutuda kalır */
-async function yaz(n,yazi,g,b){
- const u=db.users[n];if(!u)throw 0;const m={g,y:String(yazi).trim().slice(0,g==='t'?UZUN_T:UZUN),z:Date.now()};if(b)m.b=b;const i=no(),alan={['msj/'+i]:m},L=liste(u),eski=L.slice(0,Math.max(0,L.length+1-SAKLA));
+/* ek.oku: cevap yazılan mesajlar okundu sayılır · ek.i/ek.k: bütün sınıfa giden ortak mesaj */
+async function yaz(n,yazi,g,b,ek={}){
+ const u=db.users[n];if(!u)throw 0;const m={g,y:String(yazi).trim().slice(0,g==='t'?UZUN_T:UZUN),z:Date.now()};if(b)m.b=b;if(ek.k)m.k=1;const i=ek.i||no(),alan={['msj/'+i]:m},L=liste(u),eski=L.slice(0,Math.max(0,L.length+1-SAKLA));
  for(const x of eski)alan['msj/'+x.i]=null;
- if(g==='t')for(const x of L)if(x.g==='o'&&!x.o&&!eski.includes(x))alan['msj/'+x.i+'/o']=m.z;
+ if(ek.oku)for(const x of L)if(x.g==='o'&&!x.o&&!eski.includes(x))alan['msj/'+x.i+'/o']=m.z;
  await gonder(n,alan);const v=db.users[n];if(!v)return;v.msj={...(v.msj||{}),[i]:m};for(const x of eski)delete v.msj[x.i];
- if(g==='t')for(const k in v.msj)if(v.msj[k].g==='o'&&!v.msj[k].o)v.msj[k].o=m.z;saveLocal()}
+ if(ek.oku)for(const k in v.msj)if(v.msj[k].g==='o'&&!v.msj[k].o)v.msj[k].o=m.z;saveLocal()}
 function okundu(n,g){const u=db.users[n],L=yeni(u,g);if(!L.length)return;const z=Date.now(),alan={};for(const m of L){u.msj[m.i].o=z;alan['msj/'+m.i+'/o']=z}saveLocal();gonder(n,alan).catch(()=>{})}
 async function sil(n){await gonder(n,{msj:null});if(db.users[n])delete db.users[n].msj;saveLocal()}
 /* sunucudan gelen mesajları oynayan çocuğun kaydına işler */
@@ -6125,7 +6179,7 @@ function uyar(){
  o.classList.add('ms-ov');oku(s)}
 const rozet=()=>{const r=q('#ms-ac .ms-rozet');if(!r||!me)return;const n=yeni(db.users[me],'t').length;r.textContent=n;r.hidden=!n};
 const saat=z=>z?new Date(z).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
-const balon=(m,ogretmen)=>`<div class="ms-b ${(m.g==='t')===!!ogretmen?'ben':'o'}"><small>${ogretmen?(m.g==='t'?'Siz':'Öğrenci'):(m.g==='t'?'👩‍🏫 Öğretmenin':'Sen')} · ${esc(saat(m.z))}</small><p>${esc(m.y)}</p>${m.b&&ogretmen?`<small>📍 ${esc(m.b)}</small>`:''}${ogretmen&&m.g==='t'?`<small>${m.o?'✓ Öğrenci okudu':'Henüz okunmadı'}</small>`:''}${!ogretmen&&m.g==='t'?`<button type="button" class="ms-oku" data-oku="${esc(m.i)}" aria-label="Mesajı AYRO okusun">🔊 Dinle</button>`:''}</div>`;
+const balon=(m,ogretmen)=>`<div class="ms-b ${(m.g==='t')===!!ogretmen?'ben':'o'}"><small>${ogretmen?(m.g==='t'?'Siz':'Öğrenci'):(m.g==='t'?'👩‍🏫 Öğretmenin':'Sen')}${m.k?' · 📢 Bütün sınıfa':''} · ${esc(saat(m.z))}</small><p>${esc(m.y)}</p>${m.b&&ogretmen?`<small>📍 ${esc(m.b)}</small>`:''}${ogretmen&&m.g==='t'?`<small>${m.o?'✓ Öğrenci okudu':'Henüz okunmadı'}</small>`:''}${!ogretmen&&m.g==='t'?`<button type="button" class="ms-oku" data-oku="${esc(m.i)}" aria-label="Mesajı AYRO okusun">🔊 Dinle</button>`:''}</div>`;
 const akis=()=>{const L=liste(U());return L.length?L.map(m=>balon(m)).join(''):`<div class="ms-bos"><div class="ms-ayro">${window.AYRO_PIC||'🤖'}</div><p>Öğretmenine ne söylemek istersin? Mesajını yaz, ben ona ulaştırayım!</p></div>`};
 function guncelle(){rozet();const a=q('.ms-akis');if(a){a.innerHTML=akis();a.scrollTop=a.scrollHeight}}
 /* "soru hatalı" gibi mesajlarda öğretmen hangi soru olduğunu bulabilsin */
@@ -6146,7 +6200,7 @@ function ac(){
   b.disabled=false};
  if(L.length){okundu(me,'t');oku(sozu(L))}}
 const _home=home;home=function(...a){const r=_home.apply(this,a);setTimeout(()=>{if(q('.mod'))uyar()},2200);/* önce karşılama görünsün */setTimeout(()=>yokla(true),200);return r};
-window.mesaj={liste,yeni,yaz,okundu,sil,al,uyar,ac,balon,rozet,yokla,saat,UZUN_T}})();
+window.mesaj={no,liste,yeni,yaz,okundu,sil,al,uyar,ac,balon,rozet,yokla,saat,UZUN_T}})();
 </script>
 </body>
 </html>
