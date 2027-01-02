@@ -217,12 +217,7 @@ button{overflow-wrap:break-word}@media(max-width:380px){.ses-y{display:none}.ma-
 .insta{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;min-height:52px;margin:18px auto 6px;padding:8px 20px;box-sizing:border-box;border-radius:18px;background:linear-gradient(90deg,#7b3fc4,#b5378f,#c2452d);color:#fff;text-decoration:none;font-weight:800;line-height:1.2}
 .insta svg{width:36px;height:30px;flex:none}.insta small{display:block;font-size:14px;font-weight:600}.insta:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* ===== ÖĞRETMENE MESAJ ===== */
-#ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
-#ikili>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;margin:0;padding:10px 8px;min-height:112px;border-radius:20px;border:3px solid #fff3b0;color:#fff;font:inherit;font-weight:800;text-align:center;box-shadow:0 5px 0 #7a2f66}
-#ikili>button b{display:block;font-size:18px;line-height:1.15;margin-bottom:3px}#ikili>button small{display:block;font-size:14px;line-height:1.25}#ikili>button i{font-size:36px;line-height:1.1;font-style:normal}
-#ikili>#ms-ac{background:linear-gradient(100deg,#0a7f78,#2563b8 60%,#5b46c9);border-color:#bff3ee;box-shadow:0 5px 0 #17406f}
 .ms-rozet{position:absolute;top:-8px;right:-6px;background:#d92d20;color:#fff;border:2px solid #fff;border-radius:99px;min-width:30px;padding:2px 7px;font-size:16px;font-style:normal;box-sizing:border-box}.ms-rozet[hidden]{display:none}
-@media(min-width:560px){#ikili>button{flex-direction:row;gap:14px;text-align:left;min-height:84px}#ikili>button b{font-size:19px}}
 .ms-akis{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;margin:0 0 12px;border-radius:18px;background:var(--card);border:2px solid var(--bd);text-align:left}
 .ms-b{max-width:86%;border-radius:16px;padding:8px 12px;overflow-wrap:anywhere}.ms-b p{margin:2px 0;font-size:18px;line-height:1.4;white-space:pre-wrap}.ms-b small{display:block;font-size:13px;line-height:1.35}
 .ms-b.ben{align-self:flex-end;background:#d5f5ee;color:#0d3b36;border-bottom-right-radius:4px}.ms-b.o{align-self:flex-start;background:#fff3c4;color:#3d2c00;border-bottom-left-radius:4px}
@@ -2121,7 +2116,7 @@ const CARDZ=[
  `<h3>Şifreleme ve mantık</h3>${codeMap(['▲','●'],[3,5])}<p>Önce verilen tablodan veya teraziden ipuçlarını bul. Şifrelerde her sembolün yerine rakamını yaz. Sezar şifresinde harfleri kural kadar geri kaydır.</p>`,
  `<h3>Mini Sudoku ve sıralama</h3>${fillSvg({rows:4,cols:4,fixed:Array(16).fill(false)},[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1])}<p>4×4 Sudoku’da her satır, her sütun ve her 2×2 kutuda her sayı/renk yalnızca bir kez bulunur. Boş kareye dokunup alttan seçim yap.</p>`,
  `<h3>Görsel hafıza ve dikkat</h3>${memGridSvg(3,[{r:0,c:0,s:'⭐'},{r:1,c:2,s:'🍎'},{r:2,c:1,s:'🎈'}])}<p>Süre dolmadan şekilleri yerleriyle birlikte aklında tut. Dilersen <b>👀 Tekrar Bak</b> tuşuyla yeniden bakabilirsin (bu durumda yarım puan alırsın).</p>`];
-D.zeka={ad:'Akıl, Zeka ve Algoritma',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map(n=>({n,q:[],ready:true}))};
+D.zeka={ad:'Akıl ve Zeka',ik:'🧠',q:[],T:['Matris ve Örüntü','Uzamsal Düşünme ve 3B','Algoritma ve Robot Rota','Şifreleme ve Mantık','Mini Sudoku ve Sıralama','Görsel Hafıza ve Dikkat'].map(n=>({n,q:[],ready:true}))};
 ZQ[5].push(
  {s:'say',t:'c',a:0,b:9,h:'Teker teker parmağınla sayarak ilerle.',f:e=>{const [x,y]=mix(['🐟','🌸','🎈','🚀','🐸','⭐']),n=R(3,u_(e,6,11)),m=R(2,u_(e,4,8));return['c','Resimde ilk sıradaki şekilden kaç tane vardır?',x.repeat(n)+' | '+y.repeat(m),[n,n+1,n-1].map(String)]}},
  {s:'farkli',t:'c',a:0,b:9,h:'Satırı soldan sağa dikkatle tara.',f:e=>{const [x,y]=one([['🍎','🍅'],['🌕','🌝'],['🐶','🐺'],['🔵','🟣'],['😀','😃']]),n=u_(e,5,11),p=R(0,n-1);return['c','Diğerlerinden farklı olan kaçıncı sıradadır?',[...Array(n)].map((_,i)=>i==p?y:x).join(' '),[p+1,(p+1)%n+1,(p+2)%n+1].map(String)]}});
@@ -2549,7 +2544,7 @@ function pwAsk(n,from){
   else if(sonuc==='yok')login();
   else if($('#msg'))$('#msg').textContent={yanlis:'Şifre yanlış. Tekrar dene.',cok:'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.',agyok:'İnternet bağlantısı yok. Bağlanıp tekrar dene.'}[sonuc]||'Giriş şu an yapılamıyor. Öğretmenine söyle.'};
  $('#in').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#pw').focus()}
-const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
+const bar=()=>`<nav class="ust"><button id="h" aria-label="Ana ekran">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m" aria-label="Sesi aç ya da kapat">${db.mute?'🔇':'🔊'}</button></nav>`;
 /* her ekranda aynı ses anahtarı: ses kapanınca bütün konuşma ve efektler durur */
 window.sesDugmesi=yazili=>`<button type="button" class="ses-dgm" data-yazili="${yazili?1:''}" aria-label="${db.mute?'Sesi aç':'Sesi kapat'}">${sesYazi(yazili)}</button>`;
 const sesYazi=y=>(db.mute?'🔇':'🔈')+(y?`<span class="ses-y"> Ses ${db.mute?'kapalı':'açık'}</span>`:'');
@@ -2559,7 +2554,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function wire(){$('#h').onclick=()=>{clr();stopMotivationVoice();home()};$('#p').onclick=()=>{clr();stopMotivationVoice();profile()};$('#s').onclick=()=>{clr();stopMotivationVoice();board()};$('#m').onclick=e=>{db.mute=!db.mute;e.target.textContent=db.mute?'🔇':'🔊';if(db.mute)stopMotivationVoice();save()}}
 function home(){
  setWide(false);
- app.innerHTML=bar()+`<h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p>${onayEtiketi()}<div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}${k=='zeka'?'<br><small>BİLSEM tarzı akıl ve mantık oyunları</small>':''}</button>`).join('')}</div>`;
+ app.innerHTML=bar()+`<div class="selam"><h2>Merhaba ${esc(uName(me,U()))}!</h2><p>⭐ ${score(U())} puan · 💎 ${U().gem} elmas</p></div>${onayEtiketi()}<div class="grid">${Object.entries(D).map(([k,d])=>`<button class="mod${k=='zeka'?' zk':''}"><div class="pic">${d.ik}</div>${d.ad}</button>`).join('')}</div>`;
  wire();on('.mod',(b,i)=>path(Object.keys(D)[i]))}
 const CD={mat:CARD,tr:CARDTR,hb:CARDHB,en:CARDEN,zeka:CARDZ};
 function path(k,t){
@@ -4425,12 +4420,12 @@ function bloklar(r,not){
  p(z.ek>=60?`Toplam süreye, ölçüm öncesi için puana göre eklenen ${window.sure.yazi(z.ek)} tahminî süre dahildir.`:z.ilk?`Süre takibi ${z.ilk} tarihinden itibaren yapılmaktadır.`:'Henüz süre kaydı yok.');
  bolum('ders','B. Ders bazlı başarı');
  const oynanan=x=>x.c||x.p,acilan=r.dersler.filter(d=>d.temalar.some(oynanan));
- t(['Ders','Seviye / Görev','Başarı'],[...acilan.map(d=>[d.ad,`${d.p} / ${d.top}`,yuzde(d.y)]),...(r.mahalle.toplam.n?[['Mahalle Oyunu',`${r.mahalle.toplam.d} doğru / ${r.mahalle.toplam.n} soru`,yuzde(r.mahalle.toplam.b)]]:[]),...(kod?[['Kodlama Atölyesi',`${kod.gecilen} / 60`,yuzde(pct(kod.dogru,kod.denenen))]]:[])],[3,1.4,1]);
+ t(['Ders','Seviye / Görev','Başarı'],[...acilan.map(d=>[d.ad,`${d.p} / ${d.top}`,yuzde(d.y)]),...(r.mahalle.toplam.n?[['Mahalle Oyunu',`${r.mahalle.toplam.d} doğru / ${r.mahalle.toplam.n} soru`,yuzde(r.mahalle.toplam.b)]]:[]),...(kod?[['Kodlama',`${kod.gecilen} / 60`,yuzde(pct(kod.dogru,kod.denenen))]]:[])],[3,1.4,1]);
  if(tum.some(oynanan)){bolum('konu','Konu ayrıntısı',3);t(['Ders / Konu','Geçilen','Doğru','Yanlış','Başarı'],tum.filter(oynanan).map(x=>[`${x.ders}: ${x.ad}`,`${x.p} / ${x.lv}`,x.s,x.c*10-x.s,yuzde(x.y)]),[4.6,1.4,1.1,1.1,1.2])}
  bolum('alan','C. Geliştirilmesi gereken alanlar');
  t(['Genel değerlendirme'],[[degerlendir(r,acilan,tum)]],[1]);
  {const o=[...r.ornek,...r.mahalle.yanlis];if(o.length)t(['Ders','Konu','Yanlış yapılan soru'],o,[1.3,1.5,3])}
- if(kod){bolum('kod','Kodlama Atölyesi');
+ if(kod){bolum('kod','Kodlama');
   t(['Tema / Konu','Görev Adedi','Doğru','Yanlış','Hatalı Çalıştırma','Yıldız','Başarı (%)'],[...kod.temalar.map(x=>[x.ad,x.adet,x.dogru,x.yanlis,x.hata,`${x.yildiz} / 30`,x.denenen?yuzde(pct(x.dogru,x.denenen)):'–']),['Toplam',60,kod.dogru,kod.yanlis,kod.hata,`${kod.yildiz} / 180`,yuzde(pct(kod.dogru,kod.denenen))]],[2.9,1,.9,.9,1.3,1.2,1.1]);
   t(['Özet','Bilgi'],[['Tamamlanan görev',`${kod.gecilen} / 60`],['Yanlış sayılan görevler (3’ten fazla çalıştırma)',kod.yanlisGorevler],['Çalıştırma sayısı',kod.calisma],['Kullandığı bloklar (başarılı çözümler)',kod.bloklar],['En çok hata yaptığı görevler',kod.zor]],[2,3]);
   p('Başarı: denenen görevler içinde doğru sayılanların oranıdır. 3’ten fazla çalıştırma gereken görev, geçilse de yanlış sayılır. Deneme düğmesi sayılmaz.')}
@@ -4525,7 +4520,7 @@ function oyunOzeti(R0){
  const yer={};for(const r of M)for(const y of r.mahalle.yerler){const t=yer[y.ad]??=[0,0];t[0]+=y.d;t[1]+=y.y}
  const Y=Object.entries(yer).map(([a,[d,y]])=>[a,d+y,d,y,yuzde(pct(d,d+y))]);
  return`<details class="og-blok og-acilir"><summary>🏘️ Mahalle oyunu sonuçları</summary>${M.length?tablo(['Öğrenci','Puan','Elmas','Bugün (hedef 100)','Doğru','Yanlış','Başarı'],M.map(({ad,mahalle:m})=>[ad,m.puan,m.elmas,`${Math.min(m.bugunP,m.bugunE)} / 100`,m.toplam.d,m.toplam.y,m.toplam.n?yuzde(m.toplam.b):'–']),[2.4,1,1,1.5,1,1,1.1]):bosYazi('Henüz Mahallede Macera oynayan öğrenci yok.')}${Y.length?`<h3>İstasyonlara göre sınıf başarısı</h3>${tablo(['İstasyon','Soru','Doğru','Yanlış','Başarı'],Y,[2.4,1,1,1,1.1])}`:''}</details>
- <details class="og-blok og-acilir"><summary>🤖 Kodlama Atölyesi sonuçları</summary>${K.length?tablo(['Öğrenci','Tamamlanan','Yıldız','Doğru','Yanlış','Başarı'],K.map(([r,k])=>[r.ad,`${k.gecilen} / 60`,`${k.yildiz} / 180`,k.dogru,k.yanlis,yuzde(pct(k.dogru,k.denenen))]),[2.4,1.3,1.2,1,1,1.1]):bosYazi('Henüz Kodlama Atölyesi oynayan öğrenci yok.')}</details>`}
+ <details class="og-blok og-acilir"><summary>🤖 Kodlama sonuçları</summary>${K.length?tablo(['Öğrenci','Tamamlanan','Yıldız','Doğru','Yanlış','Başarı'],K.map(([r,k])=>[r.ad,`${k.gecilen} / 60`,`${k.yildiz} / 180`,k.dogru,k.yanlis,yuzde(pct(k.dogru,k.denenen))]),[2.4,1.3,1.2,1,1,1.1]):bosYazi('Henüz Kodlama oynayan öğrenci yok.')}</details>`}
 /* ---------- gelen mesajlar ---------- */
 const acikMsj=new Set();let msjDurum='',gidenAcik=false;
 const mesajSay=()=>Object.values(db.users).reduce((a,u)=>a+window.mesaj.yeni(u,'o').length,0);
@@ -4536,7 +4531,7 @@ function mesajBolumu(zorla){
  const d=A.querySelector('#og-md');d.hidden=!msjDurum;d.textContent=msjDurum;
  const L=Object.entries(db.users).map(([n,u])=>({n,u,L:window.mesaj.liste(u),y:window.mesaj.yeni(u,'o').length})).filter(x=>x.L.length).sort((a,b)=>!!b.y-!!a.y||b.L.at(-1).z-a.L.at(-1).z);
  const kart=({n,u,L,y})=>`<details class="og-kart" data-m="${E(n)}"${acikMsj.has(n)?' open':''}><summary><span class="av">${E(u.av)}</span><b>${E(uName(n,u))}</b>${y?`<em>${y} yeni</em>`:''}<small>${E(window.mesaj.saat(L.at(-1).z))}</small></summary><div class="og-islem"><div class="ms-akis" tabindex="0" role="log" aria-label="Konuşma">${L.map(m=>window.mesaj.balon(m,true)).join('')}</div><div class="ms-hazir">${CEVAP.map(c=>`<button type="button" data-c="${E(c)}">${E(c)}</button>`).join('')}</div><textarea rows="3" maxlength="${window.mesaj.UZUN_T}" placeholder="Cevabınızı yazın" aria-label="${E(uName(n,u))} için cevap"></textarea><p class="og-durum" role="status"></p><div class="og-sira"><button type="button" class="big" data-gon>📨 Cevabı gönder</button><button type="button" class="del" data-msil>🗑 Konuşmayı sil</button></div></div></details>`,gelen=L.filter(x=>x.L.some(m=>m.g==='o')),giden=L.filter(x=>!gelen.includes(x));
- const ic=(gelen.length?gelen.map(kart).join(''):bosYazi('Henüz mesaj gelmedi. Öğrenciler ana ekrandaki “Öğretmenine Mesaj Yaz” düğmesinden yazabilir.'))+(giden.length?`<details class="og-blok og-acilir" id="og-giden"${gidenAcik?' open':''}><summary>Henüz cevap yazmayanlar (${giden.length})</summary>${giden.map(kart).join('')}</details>`:'');
+ const ic=(gelen.length?gelen.map(kart).join(''):bosYazi('Henüz mesaj gelmedi. Öğrenciler ana ekrandaki “Öğretmenine Yaz” düğmesinden yazabilir.'))+(giden.length?`<details class="og-blok og-acilir" id="og-giden"${gidenAcik?' open':''}><summary>Henüz cevap yazmayanlar (${giden.length})</summary>${giden.map(kart).join('')}</details>`:'');
  if(!zorla&&h.dataset.ic===ic)return;h.innerHTML=ic;h.dataset.ic=ic;
  const gor=c=>{const n=c.dataset.m;window.mesaj.okundu(n,'o');window.ogretmenRapor.rozet();const a=c.querySelector('.ms-akis');a.scrollTop=a.scrollHeight};
  {const g=h.querySelector('#og-giden');if(g)g.ontoggle=e=>{if(e.target===g)gidenAcik=g.open}}
@@ -4876,7 +4871,7 @@ let zaman=null;const dur=()=>{clearInterval(zaman);zaman=null};
 const kafa=m=>`<div class="kd-say"><img src="${ayro()}" alt="AYRO"><p role="status">${m}</p></div>`;
 function harita(){
  dur();setWide(true);const K=veri(U());const acikMi=(b,j)=>TEST.acik&&TEST.kilitsiz?true:j?!!K.s[id(b*10+j-1)]:!b||!!K.s[id((b-1)*10+2)];
- A.innerHTML=`<div class="kd"><button data-a="ev">🏠 Ana menü</button><h2>🤖 Kodlama Atölyesi</h2>${kafa(MSG.hosgeldin)}${BOLUM.map((ad,b)=>`<h3>${b+1}. ${ad}</h3><div class="kd-gorevler">${[...Array(10).keys()].map(j=>{const i=b*10+j,s=K.s[id(i)]||0,a=acikMi(b,j);return`<button data-l="${i}"${a||s?'':' disabled'}><b>${a||s?j+1:'🔒'}</b><small>${'⭐'.repeat(s)||'Görev '+(j+1)}</small></button>`}).join('')}</div>`).join('')}</div>`;
+ A.innerHTML=`<div class="kd"><button data-a="ev">🏠 Ana menü</button><h2>🤖 Kodlama</h2>${kafa(MSG.hosgeldin)}${BOLUM.map((ad,b)=>`<h3>${b+1}. ${ad}</h3><div class="kd-gorevler">${[...Array(10).keys()].map(j=>{const i=b*10+j,s=K.s[id(i)]||0,a=acikMi(b,j);return`<button data-l="${i}"${a||s?'':' disabled'}><b>${a||s?j+1:'🔒'}</b><small>${'⭐'.repeat(s)||'Görev '+(j+1)}</small></button>`}).join('')}</div>`).join('')}</div>`;
  A.querySelector('[data-a=ev]').onclick=()=>home();A.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>seviye(+b.dataset.l));scrollTo(0,0);konus(MSG.hosgeldin)}
 function seviye(i){
  dur();setWide(true);const [gorev,G,izin,par,sinir,ipucu,cozum]=LV[i],prog=[];let aktif=prog,w,st,it,son,hataSay=0,bitti=false,denendi=false,kayit=null,bekle=false;
@@ -4964,7 +4959,7 @@ function seviye(i){
  const yeniden=()=>{if(!root.isConnected)return removeEventListener('resize',yeniden);boyutla();bot()};addEventListener('resize',yeniden)}
 /* ana menü kartı */
 const kart=()=>{if(!A.querySelector('.mod')||A.querySelector('#kd-kart'))return;const b=document.createElement('button');b.id='kd-kart';b.className='mod zk';
- b.innerHTML='<div class="pic">🤖</div>KODLAMA ATÖLYESİ<br><small>Blokları birleştir, robotunu programla, hedefe ulaş!</small>';b.onclick=harita;A.querySelector('.grid').append(b)};
+ b.innerHTML='<div class="pic">🤖</div>Kodlama';b.onclick=harita;A.querySelector('.grid').append(b)};
 new MutationObserver(kart).observe(A,{childList:true});kart();
 /* karne bölümü (ekran, PDF ve yazdırma): 60 görev yerine tema bazlı özet */
 window.kodOzet=u=>{const K=u.kod&&veri(u);if(!K||!(Object.keys(K.d).length||Object.keys(K.s).length))return null;
@@ -4977,9 +4972,18 @@ window.kodAtolye={LV,MSG,coz,say_,kos,harita,seviye};
 })();
 </script>
 <style id="ders-yerlesim">
-/* yalnızca ders seçim ekranı: altı eşit kart (her ekranda 2 sütun, 3 satır) */
-.grid:has(>#kd-kart){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
-.grid:has(>#kd-kart)>.mod{grid-column:auto!important;width:100%;height:100%;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+/* ===== ANA EKRAN: tek satır üst menü, kısa selam, sekiz eşit düğme ===== */
+nav.ust{flex-wrap:nowrap;gap:6px}nav.ust button{min-width:0;min-height:48px;padding:4px 12px;font-size:17px;line-height:1.1;border-width:2.5px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.ust #h,nav.ust #m{flex:0 0 48px;width:48px;padding:0;font-size:20px}
+@media(max-width:480px){nav.ust button{font-size:15px;padding:4px 6px}nav.ust #p,nav.ust #s{flex:1 1 auto}.selam{gap:0 8px}.selam h2{font-size:16px}.selam p{font-size:14px}}
+@media(max-width:350px){nav.ust{gap:5px}nav.ust button{font-size:13px;padding:2px 3px}nav.ust #h,nav.ust #m{flex-basis:44px;width:44px}}
+.selam{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;margin:10px 0 0;line-height:1.3}.selam h2{margin:0;font-size:18px}.selam p{margin:0;font-size:16px}
+#ikili,.grid:has(>#kd-kart){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:112px;gap:12px;margin:12px 0}
+#ikili>button,.grid:has(>#kd-kart)>.mod{position:relative;grid-column:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:112px;min-height:0;min-width:0;margin:0;padding:8px;border-radius:20px;font:800 18px/1.15 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+#ikili>button b{display:inline;font-size:inherit;font-weight:inherit;margin:0}#ikili>button i,.grid:has(>#kd-kart)>.mod .pic{margin:0;font-size:40px;line-height:1.1;font-style:normal}.grid:has(>#kd-kart)>.mod .pic svg{height:40px;width:auto}
+#ikili>#ma-giris{border:3px solid #fff3b0;color:#fff;background:linear-gradient(100deg,#ff8a3d,#e0528f 55%,#7b4fd6);box-shadow:0 4px 0 #7a2f66}
+#ikili>#ms-ac{border:3px solid #bff3ee;color:#fff;background:linear-gradient(100deg,#0a7f78,#2563b8 60%,#5b46c9);box-shadow:0 4px 0 #17406f}
+@media(max-width:350px){#ikili>button,.grid:has(>#kd-kart)>.mod{font-size:16px;padding:6px 4px}}
 </style>
 <!-- ===== AYRO TANITIM FİLMİ (giriş ekranındaki "Bilgi Adası Tanıtım" düğmesi) =====
      Yalnızca izlenir; oyuncu kayıtlarına, puanlara ve veritabanına dokunmaz. -->
@@ -6130,8 +6134,8 @@ function mekan(m){
 
 /* ---------- ana menüdeki giriş düğmesi ---------- */
 const giris=()=>{const g=A.querySelector('.grid');if(!g||!A.querySelector('.mod')||A.querySelector('#ma-giris'))return;const b=document.createElement('button');b.type='button';b.id='ma-giris';
- b.innerHTML='<i>🏘️</i><span><b>Mahallede Oyna</b><small>Gez, çöz, elmas kazan!</small></span>';b.onclick=secim;
- const w=document.createElement('div');w.id='ikili';w.append(b);w.insertAdjacentHTML('beforeend','<button type="button" id="ms-ac"><i>✉️</i><span><b>Öğretmenine Mesaj Yaz</b><small>Yaz, cevabını burada oku!</small></span><em class="ms-rozet" hidden></em></button>');g.before(w);w.lastChild.onclick=()=>window.mesaj.ac();if(window.mesaj)window.mesaj.rozet()};
+ b.innerHTML='<i>🏘️</i><b>Mahallede Oyna</b>';b.onclick=secim;
+ const w=document.createElement('div');w.id='ikili';w.append(b);w.insertAdjacentHTML('beforeend','<button type="button" id="ms-ac"><i>✉️</i><b>Öğretmenine Yaz</b><em class="ms-rozet" hidden></em></button>');g.before(w);w.lastChild.onclick=()=>window.mesaj.ac();if(window.mesaj)window.mesaj.rozet()};
 new MutationObserver(giris).observe(A,{childList:true});giris();
 window.oyunAlani={secim,harita,mekan,gorevler,BANKA,turkce,hayat,ingilizce,OZEL,MEKAN,KISI,SOZLER:[DOGRU,DOGRU_SINIRDA,HEDEF_SOZ,SONRADAN,...YANLIS,'Karakterini seç bakalım!','Mahalleye hoş geldin! Gitmek istediğin yere dokun.','Tüm görevleri tamamladın! Aferin sana!']};
 })();
