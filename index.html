@@ -214,6 +214,8 @@ button{overflow-wrap:break-word}@media(max-width:380px){.ses-y{display:none}.ma-
 .pic .pas{font-size:18px;line-height:1.5}
 .pic:has(>p){font-size:20px;line-height:1.5;margin:0}
 .l,.r{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.l,.r{padding:8px 6px;font-size:17px}}
+.insta{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;min-height:52px;margin:18px auto 6px;padding:8px 20px;box-sizing:border-box;border-radius:18px;background:linear-gradient(90deg,#7b3fc4,#b5378f,#c2452d);color:#fff;text-decoration:none;font-weight:800;line-height:1.2}
+.insta svg{width:36px;height:30px;flex:none}.insta small{display:block;font-size:14px;font-weight:600}.insta:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -2293,7 +2295,7 @@ function login(keepQ){
  if(keepQ!==true)AVIEW.q='';
  setWide(true);
  const total=gorunenler().length;
- app.innerHTML=`<header class="auth-head"><div class="auth-logo" aria-hidden="true">🏝️🦜</div><h1>Bilgi Adası</h1></header><section class="auth-card" aria-labelledby="ret-h"><h2 class="auth-title" id="ret-h">🎮 Kayıtlı Oyuncu Girişi</h2><p class="sub" id="rec-sub">Son oynayanlar · Dokun ve başla</p><div class="pgrid recent" id="recent-grid"></div><div class="srch-wrap"><span class="srch-ico" aria-hidden="true">🔍</span><input id="srch" class="srch-inp" type="search" enterkeyhint="search" spellcheck="false" placeholder="Oyuncu Ara (takma ad yaz)" autocomplete="off" value="${esc(AVIEW.q)}" aria-label="Oyuncu ara"><button type="button" class="srch-clr" id="srch-clr" aria-label="Aramayı temizle"${AVIEW.q?'':' hidden'}>✕</button></div><div id="srch-box" aria-live="polite"></div><button type="button" class="big" id="see-all">👥 Tüm Oyuncuları Gör (<span id="all-cnt">${total}</span>)</button></section><button type="button" class="btn-sec" id="new-open">➕ Yeni Oyuncu Oluştur</button><p class="st-pill" id="stt">${st()}</p><p class="st-pill">🔑 Varsayılan şifre <b>123</b>’tür. Profilinden değiştirebilirsin.</p>`;
+ app.innerHTML=`<header class="auth-head"><div class="auth-logo" aria-hidden="true">🏝️🦜</div><h1>Bilgi Adası</h1></header><section class="auth-card" aria-labelledby="ret-h"><h2 class="auth-title" id="ret-h">🎮 Kayıtlı Oyuncu Girişi</h2><p class="sub" id="rec-sub">Son oynayanlar · Dokun ve başla</p><div class="pgrid recent" id="recent-grid"></div><div class="srch-wrap"><span class="srch-ico" aria-hidden="true">🔍</span><input id="srch" class="srch-inp" type="search" enterkeyhint="search" spellcheck="false" placeholder="Oyuncu Ara (takma ad yaz)" autocomplete="off" value="${esc(AVIEW.q)}" aria-label="Oyuncu ara"><button type="button" class="srch-clr" id="srch-clr" aria-label="Aramayı temizle"${AVIEW.q?'':' hidden'}>✕</button></div><div id="srch-box" aria-live="polite"></div><button type="button" class="big" id="see-all">👥 Tüm Oyuncuları Gör (<span id="all-cnt">${total}</span>)</button></section><button type="button" class="btn-sec" id="new-open">➕ Yeni Oyuncu Oluştur</button><p class="st-pill" id="stt">${st()}</p><p class="st-pill">🔑 Varsayılan şifre <b>123</b>’tür. Profilinden değiştirebilirsin.</p><a id="insta" class="insta" href="https://www.instagram.com/robotikmuhendisligi/"${matchMedia('(pointer:coarse)').matches?'':' target="_blank"'} rel="noopener noreferrer" aria-label="Instagram: robotikmuhendisligi hesabını aç"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M15 9l3-5h12l3 5h9a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z" fill="#fff"/><circle cx="24" cy="22" r="10" fill="#b5378f"/><circle cx="24" cy="22" r="5.5" fill="#ffd9f0"/><path d="M6 14h6" stroke="#b5378f" stroke-width="3" stroke-linecap="round"/></svg><span>Instagram<small>@robotikmuhendisligi</small></span></a>`;
  const bind=el=>{if(el)el.onclick=e=>{const b=e.target.closest('[data-uid]');if(b)pwAsk(b.dataset.uid,'login')}};
  const paint=()=>{
   const grid=$('#recent-grid'),sbox=$('#srch-box'),rsub=$('#rec-sub'),cnt=$('#all-cnt'),stt=$('#stt'),clrB=$('#srch-clr');
@@ -2454,7 +2456,7 @@ function mathSet(t,l,need,carry){
   }
   const lc=carry.length?carry[carry.length-1]:null;ch=arrange(ch,x=>x.t,x=>x.s,lc?lc[0]:null,lc?lc[5]:null);
   const out=[];
-  ch.forEach((x,i)=>{const e=(l+(carry.length+i)/TQ)/5;let q=x.f(e,l);for(let n=0;n<12&&[...out,...carry].some(y=>qk(y)==qk(q));n++)q=x.f(e,l);q[4]=x.h;q[5]=x.s;out.push(q)});
+  ch.forEach((x,i)=>{const e=(l+(carry.length+i)/TQ)/5;let q=x.f(e,l);for(let n=0;n<40&&([...out,...carry].some(y=>qk(y)==qk(q))||q[0]=='m'&&new Set(q[3].map(p=>p[1])).size<q[3].length);n++)q=x.f(e,l);q[4]=x.h;q[5]=x.s;out.push(q)});
   return out}
 /* ===== KOLAYDAN ZORA YENİ SORU TÜRLERİ (Türkçe, Hayat Bilgisi) =====
    a / b: şablonun çıktığı ilk ve son seviye (0-9). Kayıt anahtarları ve soru biçimi değişmez. */
@@ -4540,7 +4542,7 @@ const _bitir=finish;finish=function(){const u=U();if(u){
  for(const [tk,w] of Object.entries(u.wrongQueue||{})){const m=/^(\w+)-t(\d+)$/.exec(tk);if(m)for(const x of w||[])if(x.qData)ekle(m[1],m[2],x.qData[1])}
  for(const x of S.wrongs||[])ekle(S.k,S.t,x[1]);u.yanlisArsiv=arsiv.slice(-200);u.gecmis=[...(u.gecmis||[]),{z:new Date().toISOString(),k:S.k,t:S.t,l:S.l,d:Math.floor(S.right)}].slice(-200)}return _bitir()};
 /* giriş ekranının en altına düğme */
-const dugme=()=>{if(!A.querySelector('.auth-head')||A.querySelector('#ogr-btn'))return;const b=document.createElement('button');b.id='ogr-btn';b.type='button';b.textContent='👩‍🏫 Öğretmen Girişi';b.onclick=()=>teacher();A.append(b)};
+const dugme=()=>{if(!A.querySelector('.auth-head')||A.querySelector('#ogr-btn'))return;const b=document.createElement('button');b.id='ogr-btn';b.type='button';b.textContent='👩‍🏫 Öğretmen Girişi';b.onclick=()=>teacher();{const g=A.querySelector('#insta');g?g.before(b):A.append(b)}};
 new MutationObserver(dugme).observe(A,{childList:true});dugme();
 })();
 </script>
