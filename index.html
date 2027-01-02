@@ -216,6 +216,28 @@ button{overflow-wrap:break-word}@media(max-width:380px){.ses-y{display:none}.ma-
 .l,.r{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.l,.r{padding:8px 6px;font-size:17px}}
 .insta{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;min-height:52px;margin:18px auto 6px;padding:8px 20px;box-sizing:border-box;border-radius:18px;background:linear-gradient(90deg,#7b3fc4,#b5378f,#c2452d);color:#fff;text-decoration:none;font-weight:800;line-height:1.2}
 .insta svg{width:36px;height:30px;flex:none}.insta small{display:block;font-size:14px;font-weight:600}.insta:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* ===== ÖĞRETMENE MESAJ ===== */
+#ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+#ikili>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;margin:0;padding:10px 8px;min-height:112px;border-radius:20px;border:3px solid #fff3b0;color:#fff;font:inherit;font-weight:800;text-align:center;box-shadow:0 5px 0 #7a2f66}
+#ikili>button b{display:block;font-size:18px;line-height:1.15;margin-bottom:3px}#ikili>button small{display:block;font-size:14px;line-height:1.25}#ikili>button i{font-size:36px;line-height:1.1;font-style:normal}
+#ikili>#ms-ac{background:linear-gradient(100deg,#0a7f78,#2563b8 60%,#5b46c9);border-color:#bff3ee;box-shadow:0 5px 0 #17406f}
+.ms-rozet{position:absolute;top:-8px;right:-6px;background:#d92d20;color:#fff;border:2px solid #fff;border-radius:99px;min-width:30px;padding:2px 7px;font-size:16px;font-style:normal;box-sizing:border-box}.ms-rozet[hidden]{display:none}
+@media(min-width:560px){#ikili>button{flex-direction:row;gap:14px;text-align:left;min-height:84px}#ikili>button b{font-size:19px}}
+.ms-akis{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;margin:0 0 12px;border-radius:18px;background:var(--card);border:2px solid var(--bd);text-align:left}
+.ms-b{max-width:86%;border-radius:16px;padding:8px 12px;overflow-wrap:anywhere}.ms-b p{margin:2px 0;font-size:18px;line-height:1.4;white-space:pre-wrap}.ms-b small{display:block;font-size:13px;line-height:1.35}
+.ms-b.ben{align-self:flex-end;background:#d5f5ee;color:#0d3b36;border-bottom-right-radius:4px}.ms-b.o{align-self:flex-start;background:#fff3c4;color:#3d2c00;border-bottom-left-radius:4px}
+.ms-b .ms-oku{width:auto;min-height:44px;margin:6px 0 2px;padding:6px 14px;font-size:16px;background:#fff;color:#3d2c00;border:2px solid #e8a400;border-radius:12px;box-shadow:none}
+.ms-bos{text-align:center}.ms-ayro img{width:76px;height:auto}.ms-ayro{font-size:48px;line-height:1}
+.ms-hazir{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.ms-hazir button{margin:0;width:100%;min-width:0;min-height:48px;font-size:15px;line-height:1.2;padding:6px 8px}
+.ms textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;line-height:1.4;padding:10px 12px;border-radius:14px;border:2.5px solid var(--main);background:#fff;color:#173a5e;resize:vertical}
+.ms-alt{display:flex;justify-content:space-between;gap:10px;margin:4px 0;font-size:16px;min-height:24px;text-align:left}.ms-alt span{font-weight:700}.ms-not{font-size:14px;margin:8px 0;color:var(--muted)}
+.ms-ov .ms-gelen{background:#fff3c4;color:#3d2c00;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:19px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left}.ms-ov h3{margin:4px 0}
+.og .ms-akis{max-height:360px;background:#0f2438;border-width:1px;margin:0 0 10px}.og .ms-b p{font-size:16px}.og textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--main);background:#fff;color:#173a5e}
+.og .ms-hazir{display:flex;flex-wrap:wrap}.og .ms-hazir button{width:auto;font-size:14px}.og-durum{min-height:22px;margin:4px 0;font-size:14px;font-weight:600}
+.og-ust-sag{display:flex;gap:6px;flex:none}.og .og-ust-sag button{font-size:14px;padding:6px 12px;min-height:48px;min-width:48px;background:var(--card);border-color:var(--bd)}.og .og-ust-sag button.sec{background:var(--main);color:#fff}
+.og-acilir summary{cursor:pointer;font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}.og-acilir summary::-webkit-details-marker{display:none}.og-acilir summary::after{content:"▾";color:var(--muted)}.og-acilir[open] summary::after{content:"▴"}.og-acilir summary:focus-visible{outline:3px solid var(--sun);border-radius:10px}
+.og div.og-kutu{display:flex;flex-direction:column;gap:2px;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;text-align:left}
+@media(max-width:480px){.og .og-ust-sag button{font-size:17px;line-height:1.15;padding:4px 8px}.og-ust-sag span{display:block;font-size:11px;font-weight:600}}
 </style>
 </head>
 <body>
@@ -230,69 +252,170 @@ try{db=JSON.parse(localStorage.getItem('bilgiAdasi'))||db}catch(e){}
 if(typeof db.voice!=='boolean')db.voice=true;
 [['Aybüke','🐱'],['Akif','🦊'],['İkra','🐼'],['Misafir','🐨']].forEach(([n,v])=>{if(!db.users[n])db.users[n]=ensureU({av:v})});
 Object.values(db.users).forEach(ensureU);
-const CFG={url:'https://bilgi-adasi-1a3c5-default-rtdb.firebaseio.com'}; /* ← Firebase Realtime Database adresinizi tırnakların içine yapıştırın. Örnek: 'https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app' */
+const CFG={url:'https://bilgi-adasi-1a3c5-default-rtdb.firebaseio.com',anahtar:'AIzaSyCoTEFDtnPbTWGDf_KIXf_G3WOXA3go0AM',ogretmen:'ogretmen@bilgiadasi.example'}; /* ← Firebase Realtime Database adresinizi tırnakların içine yapıştırın. Örnek: 'https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app' */
 let net=false;
 /* öğretmenin test öğrencisi: yalnızca bellekte; listelere, bu cihazın kaydına ve sunucuya yazılmaz */
 const TEST={k:'__test__',acik:false,kilitsiz:true,tara:false,hatalar:[]};
 addEventListener('error',e=>{if(!e.message||TEST.hatalar.length>29)return;TEST.hatalar.push([new Date().toLocaleTimeString('tr-TR'),(TEST.acik?'Test · ':'')+((document.querySelector('#app h2')||{}).textContent||'').slice(0,40),e.message])});
-const saveLocal=()=>{try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}};
+const saveLocal=()=>{try{let d=db;if(typeof ogrOturum!=='undefined'&&ogrOturum)d={...db,users:Object.fromEntries(Object.entries(db.users).map(([n,u])=>[n,db.benim[n]||db.yeni[n]?u:kartKaydi({...kartOf(u),...(bekliyor(u)?{}:{})})]))};localStorage.setItem('bilgiAdasi',JSON.stringify(d))}catch(e){}};
 const save=()=>{saveLocal();if(me)push(me)};
 const api=n=>CFG.url.replace(/\/$/,'')+'/users'+(n?'/'+encodeURIComponent(n):'')+'.json';
+/* ===== GÜVENLİK: Firebase Authentication =====
+   Her öğrenci yalnızca kendi kaydını (/users/ad) okuyup yazar; öğretmen hepsini yönetir.
+   Herkese açık olan yalnızca /kartlar (ad, avatar, puan, elmas) ve /surum (hesap sürümü). Kurallar: database.rules.json */
+const vyol=(...p)=>CFG.url.replace(/\/$/,'')+'/'+p.map(encodeURIComponent).join('/')+'.json';
+const oturumlar={};let ogrOturum=null;
+const yetki=n=>ogrOturum||(n&&oturumlar[n])||null;
+const parola=s=>'bAda-'+s; /* Firebase en az 6 karakter ister; çocuğun şifresi aynı kalır */
+async function eposta(n,v){return`o${(await sha(n.normalize('NFC'))).slice(0,30)}.${v}@bilgiadasi.example`}
+async function kimlik(islem,govde){
+ const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${islem}?key=${CFG.anahtar}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...govde,returnSecureToken:true})});
+ const j=await r.json();if(!r.ok){const e=new Error((j.error&&j.error.message)||'HATA');e.kimlik=e.message.split(' ')[0];throw e}return j}
+const oturumYap=j=>({uid:j.localId,id:j.idToken,rt:j.refreshToken,son:Date.now()+(+j.expiresIn-120)*1000});
+async function jeton(o){if(Date.now()<o.son)return o.id;
+ const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${CFG.anahtar}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(o.rt)});
+ if(!r.ok)throw new Error('oturum');const j=await r.json();
+ Object.assign(o,{id:j.id_token,rt:j.refresh_token,son:Date.now()+(+j.expires_in-120)*1000});return o.id}
+/* kimlikli veritabanı isteği */
+async function vt(url,n,secenek){const o=yetki(n);if(o)url+=(url.includes('?')?'&':'?')+'auth='+await jeton(o);return fetch(url,{cache:'no-store',...secenek})}
+async function yaz(url,n,yontem,veri){const r=await vt(url,n,{method:yontem,...(veri===undefined?{}:{body:JSON.stringify(veri)})});if(!r.ok)throw new Error('yazılamadı '+r.status);return r}
+async function surumBak(n){const r=await fetch(vyol('surum',n),{cache:'no-store'});if(!r.ok)throw new Error('sürüm');return(await r.json())||{v:1}}
 /* ===== ÖĞRETMEN ONAYI: "hemen başla, sonra onaylan" =====
-   approvalStatus alanı olmayan bütün eski kayıtlar onaylı sayılır; hiçbir eski kayda toplu yazma yapılmaz.
-   db.benim: bu cihazda kullanılan profiller · db.yeni: burada açılıp sunucuya henüz ulaşmayanlar · db.red: gösterilecek ret bildirimi */
-for(const k of ['benim','yeni','red'])if(!db[k]||typeof db[k]!=='object')db[k]={};
+   approvalStatus alanı olmayan bütün eski kayıtlar onaylı sayılır.
+   db.benim: bu cihazda kullanılan profiller · db.yeni: burada açılıp sunucuya henüz ulaşmayanlar · db.red: gösterilecek bildirim · db.sv: hesap sürümü */
+for(const k of ['benim','yeni','red','sv'])if(!db[k]||typeof db[k]!=='object')db[k]={};
 const OGR_ALAN=['approvalStatus','approvalNotice','name'];
 const bekliyor=u=>!!u&&u.approvalStatus==='pending';
 const gorunur=(n,u)=>!bekliyor(u)||n===me||!!db.benim[n];
 const gorunenler=()=>Object.entries(db.users).filter(([n,u])=>gorunur(n,u));
-/* kayıt sunucuda yoksa null döner (createdAt alanı olmayan eski kayıtlar için shallow sorgusu) */
-const sunucuKaydi=async n=>{const r=await fetch(api(n)+'?shallow=true',{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
-const sunucuTarihi=async n=>{const r=await fetch(api(n).replace(/\.json$/,'/createdAt.json'),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
-const push=(n,tam)=>{if(!CFG.url||n===TEST.k||!db.users[n])return;
- const gonder=()=>{const u=db.users[n];if(!u)return;
-  const{sureler,sureAta,/* süre alanları yalnızca süre modülünce yazılır */approvalStatus,approvalNotice,name,/* onay alanlarını öğretmen ekranı yazar */...g}=u;
-  if(db.yeni[n])g.approvalStatus='pending';
-  else if(tam){if(approvalStatus)g.approvalStatus=approvalStatus;if(name)g.name=name}
-  fetch(api(n),{method:'PATCH',body:JSON.stringify(g)}).then(r=>{net=r.ok;if(r.ok&&db.yeni[n]){delete db.yeni[n];saveLocal()}}).catch(()=>{net=false})};
- if(tam||!(db.yeni[n]||bekliyor(db.users[n])))return gonder();
- /* bekleyen kayıt: reddedilmiş bir kayıt yeniden oluşmasın, başka çocuğun aynı adlı kaydı da ezilmesin */
- sunucuTarihi(n).then(t=>{const u=db.users[n];if(!u)return;
-  if(db.yeni[n]){if(t&&t!==u.createdAt)return reddedildi(n,'ayni')}
-  else if(t===null)return reddedildi(n,'red');
-  gonder()}).catch(()=>{net=false})};
+/* herkese açık kart ↔ listelerde kullanılan küçük kayıt (kart:true; asla sunucuya kayıt olarak yazılmaz) */
+const kartOf=u=>{const k={av:u.av||'🐱',gem:u.gem||0,puan:score({best:u.best||{}})};if(u.name)k.ad=u.name;if(u.createdAt)k.olus=u.createdAt;if(u.lastPlayed)k.son=u.lastPlayed;return k};
+const kartKaydi=k=>{const u=ensureU({kart:true,av:k.av,gem:k.gem||0,best:{toplam:k.puan||0},createdAt:k.olus||'',lastPlayed:k.son||''});if(k.ad)u.name=k.ad;delete u.pass;return u};
+const push=n=>{const u=db.users[n];if(!CFG.url||n===TEST.k||!u||u.kart)return;
+ if(db.yeni[n])return void kaydol(n).then(s=>{if(s==='dolu')reddedildi(n,'ayni')});
+ if(yetki(n))gonder(n) /* oturum yoksa (çevrimdışı giriş) veri yalnızca bu cihazda durur */};
+async function gonder(n){const u=db.users[n];if(!u||u.kart)return;
+ const{sureler,sureAta,/* süre alanları yalnızca süre modülünce yazılır */approvalStatus,approvalNotice,name,/* onay alanlarını öğretmen ekranı yazar */msj,/* mesajlar tek tek yazılır, toplu kayıtla ezilmez */...g}=u;
+ try{const r=await vt(api(n),n,{method:'PATCH',body:JSON.stringify(g)});net=r.ok;
+  if(r.ok){if(approvalStatus!=='pending'&&db.users[n])await vt(vyol('kartlar',n),n,{method:'PUT',body:JSON.stringify(kartOf(db.users[n]))})}
+  else if(r.status===401||r.status===403)await hesapDurumu(n)}
+ catch(e){net=false}}
+/* yeni oyuncunun giriş hesabını ve kaydını açar: 'tamam' | 'dolu' (ad başkasında) | 'agyok' */
+const kayitSurer={};
+function kaydol(n){return kayitSurer[n]||(kayitSurer[n]=(async()=>{const u=db.users[n];if(!u||!db.yeni[n])return'tamam';
+ try{const v=(await surumBak(n)).v||1,giris={email:await eposta(n,v),password:parola(u.pass)};let j;
+  try{j=await kimlik('signUp',giris)}
+  catch(e){if(e.kimlik!=='EMAIL_EXISTS')throw e;try{j=await kimlik('signInWithPassword',giris)}catch(x){if(x.kimlik)return'dolu';throw x}}
+  const o=oturumYap(j),ek='?auth='+o.id;
+  if(!(await fetch(vyol('sahip',n)+ek,{method:'PUT',body:JSON.stringify(o.uid)})).ok){
+   const g=await fetch(vyol('sahip',n)+ek,{cache:'no-store'});if(!g.ok||await g.json()!==o.uid)return'dolu'}
+  const r=await fetch(api(n)+ek,{cache:'no-store'});if(!r.ok)throw new Error('okunamadı');const sunucuda=await r.json();
+  if(sunucuda&&sunucuda.createdAt!==u.createdAt)return'dolu';
+  oturumlar[n]=o;
+  if(!sunucuda){const{kart,sureler,sureAta,name,approvalNotice,...g}=u;g.approvalStatus='pending';await yaz(api(n),n,'PUT',g)}
+  delete db.yeni[n];db.sv[n]=v;saveLocal();net=true;await gonder(n);return'tamam'}
+ catch(e){net=false;return'agyok'}})().finally(()=>{delete kayitSurer[n]}))}
+/* 'tamam' | 'yanlis' | 'cok' | 'agyok' | 'hata' | 'yok' */
+async function girisYap(n,sifre){const yerel=db.users[n];
+ try{
+  if(db.yeni[n]){if(sifre!==yerel.pass)return'yanlis';if(await kaydol(n)==='dolu'){reddedildi(n,'ayni');return'yok'}return'tamam'}
+  const v=(await surumBak(n)).v||1;
+  const o=oturumYap(await kimlik('signInWithPassword',{email:await eposta(n,v),password:parola(sifre)}));
+  const r=await fetch(api(n)+'?auth='+o.id,{cache:'no-store'});
+  if(r.status===401||r.status===403)return'yanlis';if(!r.ok)throw new Error('okunamadı');
+  const kayit=await r.json();if(!kayit)return'hata';
+  oturumlar[n]=o;db.sv[n]=v;net=true;
+  if(me===n&&db.users[n]&&!db.users[n].kart)uygula(n,kayit);else db.users[n]=ensureU(kayit);
+  return'tamam'}
+ catch(e){
+  if(e.kimlik==='TOO_MANY_ATTEMPTS_TRY_LATER')return'cok';
+  if(['INVALID_LOGIN_CREDENTIALS','INVALID_PASSWORD','EMAIL_NOT_FOUND'].includes(e.kimlik))return'yanlis';
+  if(e.kimlik)return'hata';
+  net=false;return yerel&&!yerel.kart&&yerel.pass===sifre?'tamam':'agyok'}}
 let pullBusy=null;
 async function pull(){if(!CFG.url)return;if(pullBusy)return pullBusy;
- pullBusy=(async()=>{try{const r=await fetch(api());if(!r.ok)throw 0;const R=(await r.json())||{};net=true;
-  for(const n in db.yeni)if(db.users[n]&&R[n]){if(R[n].createdAt===db.users[n].createdAt)delete db.yeni[n];else reddedildi(n,'ayni')}
-  /* bekleyen bir kayıt listede yoksa, silindiği tek kayıt sorgusuyla doğrulanır */
-  for(const n in db.users)if(bekliyor(db.users[n])&&!db.yeni[n]&&!(n in R)&&await sunucuKaydi(n)===null&&db.users[n]&&!db.yeni[n])reddedildi(n,'red');
-  if(me&&R[me])uygula(me,R[me]);
-  for(const n in R)if(n!=me){const u=R[n],np=!u.pass||u.mv!==2;db.users[n]=ensureU(u);if(np)push(n)}
-  if(!Object.keys(R).length)Object.keys(db.users).forEach(n=>push(n,true));else{for(const n in db.users)if(n!=me&&!(n in R)&&!db.yeni[n]&&!bekliyor(db.users[n]))delete db.users[n];for(const n in db.yeni)if(n!=me&&!(n in R))push(n);if(me&&!(me in R))push(me)}
-  try{localStorage.setItem('bilgiAdasi',JSON.stringify(db))}catch(e){}setTimeout(bildir)}catch(e){net=false}finally{pullBusy=null}})();
+ pullBusy=(async()=>{const ogr=ogrOturum;
+  try{
+   const r=ogr?await vt(api()):await fetch(vyol('kartlar'),{cache:'no-store'});if(!r.ok)throw 0;const R=(await r.json())||{};
+   if(ogr!==ogrOturum)return;net=true;
+   if(ogr){ /* öğretmen: bütün kayıtlar */
+    for(const n in R){const u=R[n],np=!u.pass||u.mv!==2;db.users[n]=ensureU(u);if(np)push(n)}
+    if(Object.keys(R).length)for(const n in db.users)if(!(n in R)&&!db.yeni[n])delete db.users[n]}
+   else{ /* öğrenci: başkaları için yalnızca kartlar */
+    for(const n in db.yeni)if(n!==me&&db.users[n])push(n);
+    if(Object.keys(R).length){
+     for(const n in R)if(n!==me&&!db.yeni[n])db.users[n]=kartKaydi(R[n]);
+     for(const n in db.users){if(n in R||n===me||db.yeni[n])continue;
+      if(bekliyor(db.users[n])&&db.benim[n])await hesapDurumu(n);else delete db.users[n]}
+     /* güvenlik güncellemesinden önceki yedek, başka öğrencilerin şifrelerini de içeriyordu */
+     try{localStorage.removeItem('bilgiAdasi_yedek_v4')}catch(e){}}
+    await durumBak()}
+   saveLocal();setTimeout(bildir)}
+  catch(e){net=false}finally{pullBusy=null}})();
  return pullBusy}
 /* sunucudaki öğretmen alanlarını oynayan çocuğun yerel kaydına işler (diğer alanlara dokunmaz) */
 function uygula(n,s){const u=db.users[n];if(!u||db.yeni[n])return;
- if(bekliyor(u)&&s.approvalStatus===undefined&&s.createdAt===u.createdAt){/* silinen kaydı eski bir istek yeniden oluşturmuş: yine beklemeye al */
-  fetch(api(n),{method:'PATCH',body:JSON.stringify({approvalStatus:'pending'})}).catch(()=>{});return}
+ if(window.mesaj&&window.mesaj.al(n,s.msj))setTimeout(()=>{window.mesaj.rozet();window.mesaj.uyar()},100);
  const once=bekliyor(u)+'|'+(u.name||'');
  for(const k of OGR_ALAN)if(s[k]===undefined)delete u[k];else u[k]=s[k];
  if(once!==bekliyor(u)+'|'+(u.name||''))setTimeout(yenile)}
 function yenile(){if(!me||!db.users[me])return;
  if($('.mod'))home();else if($('.shop-card'))profile();else if($('#lb'))drawBoard();else if(!bekliyor(db.users[me]))document.querySelectorAll('.onay-etiket').forEach(e=>e.remove())}
+const cikar=n=>{delete oturumlar[n];if(n===me){clr();stopMotivationVoice();me=null;if(!$('.kr,#tlist,#tad'))login()}else if(AVIEW.screen==='pw'&&!$('.kr,#tlist,#tad'))login()};
+/* hesap silinmiş, reddedilmiş ya da şifresi öğretmence değiştirilmiş mi? */
+async function hesapDurumu(n){if(ogrOturum)return;
+ try{const s=await surumBak(n),u=db.users[n];if(!u||(s.v||1)<=(db.sv[n]||1))return;
+  if(s.ne==='sil')reddedildi(n,bekliyor(u)?'red':'silindi');
+  else{db.sv[n]=s.v;db.red[n]='sifre';db.users[n]=kartKaydi(kartOf(u));saveLocal();cikar(n);setTimeout(bildir)}}catch(e){}}
 function reddedildi(n,neden){
  const benimdi=db.benim[n]||n===me;
- delete db.users[n];delete db.benim[n];delete db.yeni[n];
+ delete db.users[n];delete db.benim[n];delete db.yeni[n];delete db.sv[n];
  if(benimdi)db.red[n]=neden;
- saveLocal();
- if(n===me){clr();stopMotivationVoice();me=null;if(!$('.kr,#tlist,#tad'))login()}
- else if(AVIEW.screen==='pw'&&!$('.kr,#tlist,#tad'))login();
- setTimeout(bildir)}
-async function durumBak(){const n=me;if(!CFG.url||!n||n===TEST.k||!db.users[n])return;
+ saveLocal();cikar(n);setTimeout(bildir)}
+async function durumBak(){const n=me;if(!CFG.url||!n||n===TEST.k||!db.users[n]||ogrOturum)return;
  if(db.yeni[n])return push(n);
- try{const r=await fetch(api(n),{cache:'no-store'});if(!r.ok)return;const s=await r.json();if(n!==me||!db.users[n])return;
-  if(s===null){if(bekliyor(db.users[n]))reddedildi(n,'red')}else uygula(n,s);saveLocal();bildir()}catch(e){}}
+ if(!oturumlar[n])return;
+ try{const r=await vt(api(n),n);if(r.status===401||r.status===403)return hesapDurumu(n);if(!r.ok)return;const s=await r.json();
+  if(n!==me||!db.users[n])return;if(s===null)return hesapDurumu(n);
+  uygula(n,s);saveLocal();setTimeout(bildir)}catch(e){}}
+/* ---------- öğretmenin hesap işlemleri ---------- */
+/* sürüm numarası artınca eski giriş hesabı geçersiz sayılır */
+async function hesabiSil(n){const v=(await surumBak(n)).v||1;
+ await yaz(vyol('surum',n),n,'PUT',{v:v+1,ne:'sil'});
+ for(const k of ['kartlar','users','sahip'])await yaz(vyol(k,n),n,'DELETE')}
+async function hesapAc(n,sifre,v){ /* v ve sonrası için ilk boş e-postayla hesap açar */
+ for(let i=0;i<20;i++,v++){const giris={email:await eposta(n,v),password:parola(sifre)};
+  try{return{v,uid:(await kimlik('signUp',giris)).localId}}
+  catch(e){if(e.kimlik!=='EMAIL_EXISTS')throw e;
+   try{return{v,uid:(await kimlik('signInWithPassword',giris)).localId}}catch(x){if(!x.kimlik||x.kimlik==='TOO_MANY_ATTEMPTS_TRY_LATER')throw x}}}
+ throw new Error('hesap açılamadı')}
+async function sifreAta(n,sifre){const v=(await surumBak(n)).v||1;
+ const h=await hesapAc(n,sifre,v+1);
+ await yaz(vyol('sahip',n),n,'PUT',h.uid);
+ await yaz(vyol('surum',n),n,'PUT',{v:h.v,ne:'sifre'});
+ await yaz(api(n),n,'PATCH',{pass:sifre});
+ if(db.users[n])db.users[n].pass=sifre;saveLocal()}
+/* onaylı öğrencinin herkese açık kartını güncel kayıttan yazar */
+async function kartYaz(n,k){if(k&&k.approvalStatus!=='pending')await yaz(vyol('kartlar',n),n,'PUT',kartOf(k))}
+/* silinen öğrenciyi yedeğinden geri yükler: yeni giriş hesabı, aynı kayıt ve aynı şifre */
+async function geriYukle(n,k){const v=(await surumBak(n)).v||1,h=await hesapAc(n,k.pass||'123',v);
+ await yaz(vyol('surum',n),n,'PUT',{v:h.v,ne:'sifre'});await yaz(api(n),n,'PUT',k);await yaz(vyol('sahip',n),n,'PUT',h.uid);await kartYaz(n,k)}
+/* güvenlik geçişi: giriş hesabı olmayan öğrencilere mevcut şifreleriyle hesap açar, kartlarını yazar */
+let hesapsiz=[],gecisDurumu='';
+async function gecisBak(){const r=await vt(vyol('sahip'));if(!r.ok)return;const S=(await r.json())||{};
+ hesapsiz=Object.keys(db.users).filter(n=>!db.users[n].kart&&!db.yeni[n]&&!S[n])}
+async function gecisYap(){let tamam=0;const hatalar=[],liste=[...hesapsiz];
+ for(const n of liste){const u=db.users[n];if(!u)continue;gecisDurumu=`Hesaplar açılıyor… ${tamam+hatalar.length+1}/${liste.length}`;gecisBolumu();
+  try{const s=await surumBak(n),h=await hesapAc(n,u.pass,s.v||1);
+   if(h.v!==(s.v||1))await yaz(vyol('surum',n),n,'PUT',{v:h.v,ne:'sifre'});
+   await yaz(vyol('sahip',n),n,'PUT',h.uid);
+   if(!bekliyor(u))await yaz(vyol('kartlar',n),n,'PUT',kartOf(u));
+   tamam++}catch(e){hatalar.push(`${n} (${e.kimlik||e.message})`)}}
+ await gecisBak().catch(()=>{});
+ gecisDurumu=`${tamam} hesap hazır.`+(hatalar.length?` Açılamayan: ${hatalar.join(', ')}`:'');gecisBolumu()}
+function gecisBolumu(){const h=$('#gecis');if(!h)return;
+ h.innerHTML=(gecisDurumu?`<p class="ob-mesaj" role="status">${esc(gecisDurumu)}</p>`:'')+(hesapsiz.length?`<section class="ob-kart"><h3>🔐 Güvenlik geçişi <span class="ob-rozet">${hesapsiz.length}</span></h3><p>Bu öğrencilerin giriş hesabı henüz yok; hesap açılana kadar giriş yapamazlar. Şifreleri aynı kalır.</p><div class="ob-islem"><button type="button" id="gecis-yap">Hesapları oluştur</button></div></section>`:'');
+ const b=h.querySelector('#gecis-yap');if(b)b.onclick=()=>{b.disabled=true;gecisYap()}}
 function kutu(icerik,dugmeler){
  const o=document.createElement('div');o.className='ob-ov';
  o.innerHTML=`<div class="ob-box" role="dialog" aria-modal="true">${icerik}<div class="ob-btns"></div></div>`;
@@ -303,14 +426,14 @@ const gorulenBildirim={};
 function bildir(){
  if(TEST.acik||$('.ob-ov')||$('.kr,#tlist,#tad,#z,.kd-oyun,.ma-gorev'))return;
  const r=Object.keys(db.red)[0];
- if(r)return void kutu(`<div class="pic">🙂</div><p><small>“${esc(r)}”</small></p><p><b>${db.red[r]==='ayni'?'Bu kullanıcı adı başka bir oyuncuda var. Lütfen yeni bir isimle kayıt ol.':'Bu kullanıcı adı öğretmen tarafından onaylanmadı. Lütfen yeni bir isimle kayıt ol.'}</b></p>`,
+ if(r)return void kutu(`<div class="pic">🙂</div><p><small>“${esc(r)}”</small></p><p><b>${{ayni:'Bu kullanıcı adı başka bir oyuncuda var. Lütfen yeni bir isimle kayıt ol.',silindi:'Bu hesap öğretmen tarafından silindi.',sifre:'Şifren öğretmenin tarafından değiştirildi. Yeni şifrenle tekrar giriş yap.'}[db.red[r]]||'Bu kullanıcı adı öğretmen tarafından onaylanmadı. Lütfen yeni bir isimle kayıt ol.'}</b></p>`,
   [['Tamam','big',o=>{delete db.red[r];saveLocal();o.remove();bildir()}]]);
  const n=me,u=n&&db.users[n];
  if(!u||!u.approvalNotice||$('.auth-head,#in,#np-back,#all-back'))return;
  const iz=u.approvalNotice+'|'+(u.name||'');if(gorulenBildirim[n]===iz)return;
  kutu(`<div class="pic">🎉</div><p><b>${u.approvalNotice==='renamed'?`Öğretmenin kullanıcı adını <u>${esc(uName(n,u))}</u> olarak güncelledi ve onayladı!`:'Tebrikler! Öğretmenin profilini onayladı. Artık liderlik tablosunda görünebilirsin!'}</b></p>`,
   [['Tamam','big',o=>{gorulenBildirim[n]=iz;if(db.users[n])delete db.users[n].approvalNotice;saveLocal();o.remove();
-    fetch(api(n),{method:'PATCH',body:JSON.stringify({approvalNotice:null})}).catch(()=>{delete gorulenBildirim[n]})}]]);
+    vt(api(n),n,{method:'PATCH',body:JSON.stringify({approvalNotice:null})}).then(r=>{if(!r.ok)delete gorulenBildirim[n]}).catch(()=>{delete gorulenBildirim[n]})}]]);
  party()}
 const onayEtiketi=()=>bekliyor(U())?'<p class="onay-etiket">⏳ Profilin öğretmen onayı bekliyor; onaylanınca sıralamada görüneceksin.</p>':'';
 /* ---------- öğretmen: onay bekleyenler ---------- */
@@ -326,8 +449,9 @@ function onaySonu(mesaj){onayMesaji=mesaj;saveLocal();if($('#ob-liste'))window.o
 /* yalnızca onay alanları yazılır; puan ve ilerlemeye dokunulmaz */
 async function onayla(n,yeniAd){
  const ek={approvalStatus:'approved',approvalNotice:yeniAd?'renamed':'approved'};if(yeniAd)ek.name=yeniAd;
- try{if(await sunucuKaydi(n)===null)return onaySonu(`⚠️ ${n}: kayıt henüz sunucuda yok ya da silinmiş. Biraz sonra yeniden deneyin.`);
-  const r=await fetch(api(n),{method:'PATCH',body:JSON.stringify(ek)});if(!r.ok)throw 0;
+ try{const r=await vt(api(n),n);if(!r.ok)throw 0;const s=await r.json();
+  if(!s)return onaySonu(`⚠️ ${n}: kayıt henüz sunucuda yok ya da silinmiş. Biraz sonra yeniden deneyin.`);
+  await yaz(api(n),n,'PATCH',ek);await yaz(vyol('kartlar',n),n,'PUT',kartOf({...s,...ek}));
   if(db.users[n])Object.assign(db.users[n],ek);delete db.yeni[n];
   onaySonu(yeniAd?`✅ ${n} → ${yeniAd} olarak onaylandı.`:`✅ ${n} onaylandı.`)}
  catch(e){onaySonu('⚠️ İşlem yapılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.')}}
@@ -343,16 +467,16 @@ function adDuzenle(n){
 function reddet(n){
  kutu(`<div class="pic">🗑️</div><p><b>“${esc(uName(n,db.users[n]))}” reddedilip silinsin mi?</b></p><p>Bu yeni kaydın puan ve ilerlemesi de silinir. Geri alınamaz.</p>`,
   [['Evet, sil','big',async o=>{o.remove();
-     try{const r=await fetch(api(n),{cache:'no-store'});if(!r.ok)throw 0;const s=await r.json();
+     try{const r=await vt(api(n),n);if(!r.ok)throw 0;const s=await r.json();
       if(s&&s.approvalStatus!=='pending'){db.users[n]=ensureU(s);return onaySonu(`⚠️ ${n} zaten onaylanmış; silinmedi.`)}
-      if(s&&!(await fetch(api(n),{method:'DELETE'})).ok)throw 0;
-      if(db.benim[n])db.red[n]='red';delete db.users[n];delete db.benim[n];delete db.yeni[n];if(n===me)me=null;
+      await hesabiSil(n);
+      if(db.benim[n])db.red[n]='red';delete db.users[n];delete db.benim[n];delete db.yeni[n];delete db.sv[n];delete oturumlar[n];if(n===me)me=null;
       onaySonu(`🗑️ ${n} silindi.`)}
      catch(e){onaySonu('⚠️ Silinemedi. İnternet bağlantısını kontrol edip yeniden deneyin.')}}],
    ['Vazgeç','btn-sec',o=>o.remove()]])}
 setInterval(bildir,2000);
 setInterval(()=>{if(document.visibilityState==='visible'&&me&&bekliyor(db.users[me]))durumBak()},12000);
-setInterval(()=>{if($('.og')&&!$('.ob-ov'))pull().then(()=>{onayBolumu();window.ogretmenRapor.rozet()})},10000);
+setInterval(()=>{if($('.og')&&!$('.ob-ov'))pull().then(()=>{onayBolumu();window.ogretmenRapor.mesajlar();window.ogretmenRapor.rozet()})},10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&me&&bekliyor(db.users[me]))durumBak()});
 const st=()=>CFG.url?(net?'🌐 Ortak sıralama açık':'📴 İnternet bağlantısı yok'):'📱 Yalnızca bu cihaz';
 let me,S;
@@ -2398,13 +2522,20 @@ function newPlayer(prefill=''){
    $('#use-ex').onclick=()=>pwAsk(exKey,'new');
    const us=$('#use-sug');if(us)us.onclick=()=>{$('#n').value=sug;msg.innerHTML='';$('#n').focus()};
    return}
-  const now=new Date().toISOString(),obj={av,createdAt:now,lastPlayed:now,sureYeni:1,approvalStatus:'pending'};
-  db.users[n]=ensureU(obj);db.benim[n]=1;db.yeni[n]=1;delete db.red[n];me=n;window.ayroLogin={n,isNew:true,done:0};setWide(false);save();home()};
+const now=new Date().toISOString(),obj={av,createdAt:now,lastPlayed:now,sureYeni:1,approvalStatus:'pending'};
+  db.users[n]=ensureU(obj);db.yeni[n]=1;
+  /* ad, başka cihazdaki onay bekleyen bir oyuncuda da olabilir: giriş hesabı açılırken anlaşılır */
+  btn.disabled=true;const sonuc=await Promise.race([kaydol(n),new Promise(ok=>setTimeout(ok,8000))]);btn.disabled=false;
+  if(sonuc==='dolu'){delete db.users[n];delete db.yeni[n];if(AVIEW.screen==='new'&&btn.isConnected){
+    msg.innerHTML=`“<b>${esc(n)}</b>” adıyla kayıtlı bir oyuncu var.<div class="chips" style="margin-top:8px"><button type="button" class="chip-btn sel" id="use-ex">${esc(n)} olarak gir</button></div>`;
+    $('#use-ex').onclick=()=>pwAsk(n,'new')}return}
+  if(AVIEW.screen!=='new'||!btn.isConnected)return;
+  db.benim[n]=1;delete db.red[n];me=n;window.ayroLogin={n,isNew:true,done:0};setWide(false);save();home()};
  $('#go').onclick=submit;
  $('#n').onkeydown=e=>{if(e.key==='Enter')submit()};
  if(!pf)$('#n').focus()}
 function pwAsk(n,from){
- const u=db.users[n];if(!u)return login();
+ const u=db.users[n]||{av:'🐱',best:{},done:{}};
  AVIEW.screen='pw';
  if(from&&from!=='new')AVIEW.back=from;
  setWide(false);
@@ -2412,7 +2543,11 @@ function pwAsk(n,from){
  app.innerHTML=`<section class="auth-card" style="margin-top:16px"><div class="pic">${esc(u.av||'🐱')}</div><h2 style="margin:4px 0">${esc(nm)}</h2><div class="pmeta" style="margin-bottom:12px">${isDup?`<span class="badge dup">${esc(n!==nm&&!u.name?n:'#'+dup[n].idx)}</span>`:''}<span class="badge pts">⭐ ${score(u)} puan</span></div><div style="display:flex;gap:8px;align-items:center"><input id="pw" type="password" placeholder="Şifre" style="flex:1;min-width:0;margin:0" autocomplete="current-password"><button type="button" id="eye" aria-label="Göster veya gizle" style="min-width:56px;padding:8px">👁️</button></div><p id="msg" class="msg-err" aria-live="polite"></p><button type="button" class="big" id="in">Giriş</button><p class="st-pill" style="margin-top:12px">Şifreni unuttuysan öğretmeninden hatırlatmasını veya <b>123</b>’e sıfırlamasını iste.</p><button type="button" class="btn-sec" id="back" style="min-height:50px;margin-top:10px">← Geri</button></section>`;
  $('#eye').onclick=()=>{const p=$('#pw');p.type=p.type=='password'?'text':'password'};
  $('#back').onclick=()=>AVIEW.back==='all'?allPlayers():login(true);
- const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn)return;btn.disabled=true;await pull();if(AVIEW.screen!=='pw')return;btn.disabled=false;if(!db.users[n])return login();if(v===db.users[n].pass){me=n;db.benim[n]=1;window.ayroLogin={n:uName(n,db.users[n]),prev:db.users[n].lastPlayed,done:Object.keys(db.users[n].done||{}).length};db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home();durumBak()}else if($('#msg'))$('#msg').textContent='Şifre yanlış. Tekrar dene.'};
+ const go=async()=>{const btn=$('#in'),v=$('#pw').value;if(!btn||btn.disabled)return;btn.disabled=true;
+  const sonuc=await girisYap(n,v);if(AVIEW.screen!=='pw'||!btn.isConnected)return;btn.disabled=false;
+  if(sonuc==='tamam'&&db.users[n]){me=n;db.benim[n]=1;delete db.red[n];window.ayroLogin={n:uName(n,db.users[n]),prev:db.users[n].lastPlayed,done:Object.keys(db.users[n].done||{}).length};db.users[n].lastPlayed=new Date().toISOString();setWide(false);save();home();window.sure&&window.sure.cek();setTimeout(bildir)}
+  else if(sonuc==='yok')login();
+  else if($('#msg'))$('#msg').textContent={yanlis:'Şifre yanlış. Tekrar dene.',cok:'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.',agyok:'İnternet bağlantısı yok. Bağlanıp tekrar dene.'}[sonuc]||'Giriş şu an yapılamıyor. Öğretmenine söyle.'};
  $('#in').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#pw').focus()}
 const bar=()=>`<nav><button id="h">🏠</button><button id="p">${U().av} Profil</button><button id="s">🏆 Sıralama</button><button id="m">${db.mute?'🔇':'🔊'}</button></nav>`;
 /* her ekranda aynı ses anahtarı: ses kapanınca bütün konuşma ve efektler durur */
@@ -3788,16 +3923,27 @@ function profile(sMsg='',sKind=''){
   if($('#p0').value!==u.pass)return m.textContent='Mevcut şifre yanlış.';
   if($('#p1').value.length<3)return m.textContent='Yeni şifre en az 3 karakter olmalı.';
   if($('#p1').value!==$('#p2').value)return m.textContent='Yeni şifreler aynı değil.';
-  u.pass=$('#p1').value;save();m.textContent='✅ Şifren değiştirildi.'};
+  const yeni=$('#p1').value,tamam=()=>{u.pass=yeni;save();m.textContent='✅ Şifren değiştirildi.'};
+  if(db.yeni[me])return tamam();
+  const o=oturumlar[me];if(!o)return m.textContent='Şifre değiştirmek için internet gerekli. Çıkıp yeniden giriş yap.';
+  jeton(o).then(id=>kimlik('update',{idToken:id,password:parola(yeni)})).then(j=>{Object.assign(o,oturumYap(j));tamam()}).catch(()=>{m.textContent='Şifre değiştirilemedi. Çıkıp yeniden giriş yap ve tekrar dene.'})};
  $('#out').onclick=()=>login(false)}
-const PH='baa466510e992cf9dc583fd02edce5a254c06c1c99280da4e84240732bffde12';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function leave(){closeShopModal();history.replaceState(null,'',location.pathname);me?profile():login()}
+function leave(){closeShopModal();history.replaceState(null,'',location.pathname);
+ if(ogrOturum){ogrOturum=null; /* öğretmen çıkınca başka öğrencilerin ayrıntıları bu cihazdan silinir */
+  for(const [n,u] of Object.entries(db.users))if(!db.benim[n]&&!db.yeni[n]&&!u.kart)db.users[n]=kartKaydi(kartOf(u));saveLocal()}
+ me&&db.users[me]?profile():login()}
 function teacher(){
  setWide(false);
  app.innerHTML=`<h2>Öğretmen girişi</h2><input id="tad" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="none" style="width:100%"><input id="pw" type="password" placeholder="Şifre" style="width:100%"><p id="msg" class="msg-err"></p><button class="big" id="in">Gir</button><button class="big" id="back">Geri</button>`;
  $('#back').onclick=leave;
- $('#in').onclick=async()=>{let ok=false;try{ok=['ogretmen','öğretmen'].includes($('#tad').value.trim().toLocaleLowerCase('tr'))&&await sha($('#pw').value)==PH}catch(e){}if(!ok)return $('#msg').textContent='Kullanıcı adı veya şifre yanlış.';await pull();window.ogretmenRapor.ac()}}
+ $('#in').onclick=async()=>{const b=$('#in'),hata=t=>{if($('#msg'))$('#msg').textContent=t;if(b)b.disabled=false};
+  if(!['ogretmen','öğretmen'].includes($('#tad').value.trim().toLocaleLowerCase('tr')))return hata('Kullanıcı adı veya şifre yanlış.');
+  b.disabled=true;
+  try{const o=oturumYap(await kimlik('signInWithPassword',{email:CFG.ogretmen,password:$('#pw').value}));if(pullBusy)await pullBusy;ogrOturum=o}
+  catch(e){return hata(ogretmenHatasi(e))}
+  await pull();await gecisBak().catch(()=>{});gecisDurumu='';window.ogretmenRapor.ac()}}
+const ogretmenHatasi=e=>e.kimlik==='TOO_MANY_ATTEMPTS_TRY_LATER'?'Çok fazla yanlış deneme yapıldı. Biraz bekleyip yeniden deneyin.':['INVALID_LOGIN_CREDENTIALS','INVALID_PASSWORD','EMAIL_NOT_FOUND'].includes(e.kimlik)?'Kullanıcı adı veya şifre yanlış.':e.kimlik?`Giriş yapılamadı (${e.kimlik}).`:'İnternet bağlantısı yok.';
 function board(){drawBoard();pull().then(()=>{if($('#lb'))drawBoard()})}
 function drawBoard(){
  setWide(false);
@@ -3907,7 +4053,7 @@ const pick=k=>{const a=P[k];let c=a.filter(x=>!recent.includes(x)&&x!==lastMsg);
 
 const host=document.createElement('div');
 host.className='ay';
-host.innerHTML=`<button type="button" class="ay-btn" aria-label="AYRO ile konuş">${PIC}</button><div class="ay-say" role="status"><b>AYRO</b><span></span></div>`;
+window.AYRO_PIC=PIC;host.innerHTML=`<button type="button" class="ay-btn" aria-label="AYRO ile konuş">${PIC}</button><div class="ay-say" role="status"><b>AYRO</b><span></span></div>`;
 const txt=host.querySelector('.ay-say span');
 let screen='',subject='',calm=0,rotor=0,idle=0,finishInfo=null;
 
@@ -4090,22 +4236,22 @@ function say(){
 const varlik={};
 async function kayitVar(n,taze){
  if(!taze&&varlik[n]&&Date.now()-varlik[n]<120000)return true;
- const r=await fetch(api(n)+'?shallow=true');if(!r.ok)return false;
+ if(!yetki(n))return false;const r=await vt(api(n)+'?shallow=true',n);if(!r.ok)return false;
  const v=await r.json();if(v&&(v.pass||v.av)){varlik[n]=Date.now();return true}delete varlik[n];return false}
 async function gonder(taze=true){
  if(!CFG.url)return;const L=oku(LS)||{};
  for(const k of Object.keys(bekleyen)){const i=k.lastIndexOf('|'),n=k.slice(0,i),g=k.slice(i+1),d=L[n]&&L[n][g];if(!d){delete bekleyen[k];continue}
   const govde=JSON.stringify(d);
   try{if(!await kayitVar(n,taze))continue;
-   const r=await fetch(yol(n,`sureler/${cihaz}/${g}`),{method:'PUT',body:govde,keepalive:true});
+   const r=await vt(yol(n,`sureler/${cihaz}/${g}`),n,{method:'PUT',body:govde,keepalive:true});
    if(r.ok&&JSON.stringify((oku(LS)||{})[n]?.[g])===govde){delete bekleyen[k];yaz(LS+'Bekleyen',bekleyen)}}catch(e){}}}
 /* Kayıtlı öğrencilere bir kerelik başlangıç süresi: puan/4 dakika. Değer buluttaki puandan hesaplanır ve bir daha değişmez. */
 async function ata(){
  for(const [n,u] of Object.entries(bulut)){
   if(!u||u.sureAta||u.sureYeni||!(u.pass||u.best))continue;
   const a={dk:Math.floor(score({best:u.best||{}})/4),z:Math.floor(Date.now()/1000)+TZ};
-  try{const var_=await fetch(yol(n,'sureAta'));if(!var_.ok)continue;const eski=await var_.json();
-   if(eski){u.sureAta=eski}else{const r=await fetch(yol(n,'sureAta'),{method:'PUT',body:JSON.stringify(a)});if(!r.ok)continue;u.sureAta=a}
+  try{if(!yetki(n))continue;const var_=await vt(yol(n,'sureAta'),n);if(!var_.ok)continue;const eski=await var_.json();
+   if(eski){u.sureAta=eski}else{const r=await vt(yol(n,'sureAta'),n,{method:'PUT',body:JSON.stringify(a)});if(!r.ok)continue;u.sureAta=a}
    if(db.users[n])db.users[n].sureAta=u.sureAta}catch(e){}}
  try{saveLocal()}catch(e){}}
 /* başka bir cihazdaki eski sürüm kaydın üzerine yazdıysa bu cihazın süreleri yeniden gönderilir */
@@ -4118,11 +4264,12 @@ let suren=null;
 function cek(){
  if(!CFG.url)return Promise.resolve();
  return suren||(suren=(async()=>{
-  try{const r=await fetch(taban()+'/users.json');if(!r.ok)throw 0;bulut=await r.json()||{};
+  try{if(ogrOturum){const r=await vt(taban()+'/users.json');if(!r.ok)throw 0;bulut=await r.json()||{}}
+   else{const n=me;bulut={};if(n&&oturumlar[n]){const r=await vt(api(n),n);if(!r.ok)throw 0;const k=await r.json();if(k)bulut={[n]:k}}}
    for(const n in bulut)if(db.users[n]&&bulut[n]){if(bulut[n].sureler)db.users[n].sureler=bulut[n].sureler;if(bulut[n].sureAta)db.users[n].sureAta=bulut[n].sureAta}
    await ata();onar();await gonder()}catch(e){}
   /* önceki sürümün /sure altına yazdığı süreler okunabiliyorsa onlar da katılır */
-  try{const r=await fetch(taban()+'/sure.json');if(r.ok)uzak=await r.json()||{}}catch(e){}
+  try{if(ogrOturum){const r=await vt(taban()+'/sure.json');if(r.ok)uzak=await r.json()||{}}}catch(e){}
   suren=null})())}
 setInterval(say,5000);setInterval(()=>gonder(),60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(onceki){son=Date.now();}say();onceki=null;gonder(false)}else{son=Date.now();onceki=null;say()}});
@@ -4166,7 +4313,7 @@ setTimeout(cek,1500);
 main:has(.og){max-width:1080px}
 .og{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
 .og-ust{position:sticky;top:0;z-index:20;margin:-16px -16px 14px;padding:12px 16px 10px;background:#0c1d2f;border-bottom:1px solid var(--bd)}
-.og-bas{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}.og-bas b{font-size:19px}.og-bas small{color:var(--muted);font-size:13px;text-align:right}
+.og-bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.og-bas b{font-size:19px}.og-bas small{color:var(--muted);font-size:13px}
 .og-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
 .og button{font-size:15px;border-width:1.5px;border-radius:12px;box-shadow:none;padding:8px 14px;width:auto;margin:0;min-height:48px}
 .og .og-nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:58px;padding:5px 3px;font-size:12px;font-weight:600;line-height:1.15;background:var(--card);border-color:transparent;text-align:center}
@@ -4199,7 +4346,6 @@ main:has(.og){max-width:1080px}
 #og-test button{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:10px;box-shadow:none;padding:6px 10px;background:#fff;color:#123;width:100%;margin:5px 0 0;text-align:left}
 #og-test .og-tt{order:2;width:auto;margin:0;background:#ffc933;color:#3d2c00;border-radius:12px 0 0 12px;writing-mode:vertical-rl;padding:12px 6px;opacity:.92;min-width:40px}
 .og-tp{width:min(240px,72vw);max-height:60vh;overflow:auto;background:#123b57;color:#fff;border:2px solid #ffc933;border-radius:14px 0 0 14px;padding:10px}.og-tp[hidden]{display:none}.og-tp small{display:block;color:#cfe6f1}.og-tp p:empty{display:none}.og-tp p{margin:8px 0 0;background:#0c2a40;border-radius:8px;padding:8px;font-weight:700;overflow-wrap:anywhere}.og-tp p b{display:inline-block;padding:3px}#og-test .og-bit{background:#ffc933}
-@media(min-width:900px){.og-nav{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:380px){.og .og-nav button{font-size:11px}.og-bas b{font-size:17px}}
 @media(max-width:899px),(max-height:480px){.og-ust{position:static}}
 .og #yedek{margin:0 0 12px!important}
@@ -4331,36 +4477,36 @@ function pdfYap(S){
  const x=len,n=of.length;yaz(`xref\n0 ${n}\n0000000000 65535 f \n${of.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
  return new Blob(P,{type:'application/pdf'})}
 /* ---------- ekranlar ---------- */
-let giris=false,sira='basari',aktifSekme='genel',secilen=null,arama='',yonArama='',acikKart=null;
-const SEKMELER=[['genel','📊','Genel Bakış'],['ogrenci','👥','Öğrenci Listesi'],['karne','📄','Karne'],['onay','🔔','Onay Bekleyen'],['oyun','🎮','Oyun Alanı'],['test','🧪','Test Alanı'],['yonetim','⚙️','Öğrenci Yönetimi'],['cikis','🚪','Çıkış']];
+let giris=false,sira='basari',aktifSekme='karne',secilen=null,arama='',yonArama='',acikKart=null;
+const SEKMELER=[['karne','📄','Karne'],['mesaj','💬','Gelen Mesaj'],['onay','🔔','Onay Bekleyen'],['yonetim','⚙️','Şifre ve Ayarlar']],SAYAC={onay:()=>bekleyenSay(),mesaj:()=>mesajSay()};
 const bekleyenSay=()=>Object.values(db.users).filter(bekliyor).length;
 /* bütün öğretmen ekranları aynı çerçevede: üstte sekmeler, altta seçilen alan */
-const ciz=html=>{setWide(true);const n=bekleyenSay();
- A.innerHTML=`<div class="kr og"><header class="og-ust"><div class="og-bas"><b>🏝️ Öğretmen Paneli</b><small>${Object.keys(db.users).length} öğrenci · ${tarih(Date.now())}</small></div><nav class="og-nav" aria-label="Öğretmen paneli bölümleri">${SEKMELER.map(([k,i,a])=>`<button type="button" data-sek="${k}"${k===aktifSekme?' class="sec" aria-current="page"':''}><span aria-hidden="true">${i}</span>${a}${k==='onay'?`<em class="og-rozet"${n?'':' hidden'}>${n}</em>`:''}</button>`).join('')}</nav></header><div class="og-ic">${html}</div></div>`;
- A.querySelector('.og-nav').onclick=e=>{const b=e.target.closest('[data-sek]');if(b)sekmeAc(b.dataset.sek)};scrollTo(0,0)};
+const ciz=html=>{setWide(true);
+ A.innerHTML=`<div class="kr og"><header class="og-ust"><div class="og-bas"><div><b>🏝️ Öğretmen Paneli</b><br><small>${Object.keys(db.users).length} öğrenci · ${tarih(Date.now())}</small></div><div class="og-ust-sag">${[['test','🧪','Test Alanı'],['cikis','🚪','Çıkış']].map(([k,i,a])=>`<button type="button" data-sek="${k}" aria-label="${a}"${k===aktifSekme?' class="sec"':''}>${i} <span>${a}</span></button>`).join('')}</div></div><nav class="og-nav" aria-label="Öğretmen paneli bölümleri">${SEKMELER.map(([k,i,a])=>{const n=SAYAC[k]?SAYAC[k]():0;return`<button type="button" data-sek="${k}"${k===aktifSekme?' class="sec" aria-current="page"':''}><span aria-hidden="true">${i}</span>${a}${SAYAC[k]?`<em class="og-rozet" data-r="${k}"${n?'':' hidden'}>${n}</em>`:''}</button>`}).join('')}</nav></header><div class="og-ic">${html}</div></div>`;
+ A.querySelector('.og-ust').onclick=e=>{const b=e.target.closest('[data-sek]');if(b)sekmeAc(b.dataset.sek)};scrollTo(0,0)};
 const tablo=(bas,sat,w)=>{const tw=w&&w.reduce((a,x)=>a+x,0),O=ortaSut(bas,sat);return`<div class="x"><table${bas.length>4?' class="genis"':''}>${w?`<colgroup>${w.map(x=>`<col style="width:${(100*x/tw).toFixed(1)}%">`).join('')}</colgroup>`:''}<thead><tr>${bas.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${sat.map(r=>`<tr>${r.map((x,j)=>`<td${O[j]?' class="o"':''}>${E(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
-const EKRAN={genel:genelBakis,ogrenci:liste,karne:()=>karne(secilen),onay:onayEkrani,oyun:oyunEkrani,test:testEkrani,yonetim:()=>yonetim(),cikis(){giris=false;aktifSekme='genel';leave()}};
+const EKRAN={karne:liste,mesaj:()=>{msjDurum='';mesajEkrani()},onay:onayEkrani,test:testEkrani,yonetim:()=>yonetim(),cikis(){giris=false;aktifSekme='karne';leave()}};
 function sekmeAc(k){if(!giris)return teacher();aktifSekme=k;EKRAN[k]()}
 const hepsi=()=>Object.keys(db.users).map(analiz),sureSay=(n,k)=>window.sure.ozet(n)[k],bosYazi=m=>`<p class="og-bos">${m}</p>`;
 const bagla=()=>A.querySelectorAll('[data-karne]').forEach(b=>b.onclick=()=>{aktifSekme='karne';karne(b.dataset.karne)});
-/* ---------- genel bakış ---------- */
-function genelBakis(){
- const R=hepsi(),gunBas=new Date();gunBas.setHours(0,0,0,0);
- const oynayan=R.filter(r=>new Date(r.u.lastPlayed||0)>=gunBas||sureSay(r.n,'gun')>0),bas=R.filter(r=>r.basari!==null),ort=bas.length?Math.round(bas.reduce((a,r)=>a+r.basari,0)/bas.length):null,hafta=R.reduce((a,r)=>a+sureSay(r.n,'hafta'),0),n=bekleyenSay();
+/* ---------- karne sayfasının özetleri ---------- */
+function ozetler(R){
+ const gunBas=new Date();gunBas.setHours(0,0,0,0);
+ const oynayan=R.filter(r=>new Date(r.u.lastPlayed||0)>=gunBas||sureSay(r.n,'gun')>0),bas=R.filter(r=>r.basari!==null),ort=bas.length?Math.round(bas.reduce((a,r)=>a+r.basari,0)/bas.length):null,hafta=R.reduce((a,r)=>a+sureSay(r.n,'hafta'),0);
  const zayif=R.map(r=>({r,k:r.dersler.flatMap(d=>d.temalar.filter(x=>x.c&&x.y<70).map(x=>({ad:`${d.ad}: ${x.ad}`,y:x.y}))).sort((a,b)=>a.y-b.y)})).filter(x=>x.k.length).sort((a,b)=>(a.r.basari??101)-(b.r.basari??101)).slice(0,8);
  const uzak=R.filter(r=>!oynayan.includes(r)&&(!r.u.lastPlayed||Date.now()-new Date(r.u.lastPlayed)>7*864e5));
- const kutu_=(i,a,v,s)=>`<button type="button" class="og-kutu" data-git="${s}"><span aria-hidden="true">${i}</span><b>${v}</b><small>${a}</small></button>`;
- ciz(`<h2>Genel Bakış</h2><div class="og-kutular">${kutu_('👥','Kayıtlı öğrenci',R.length,'ogrenci')}${kutu_('🟢','Bugün oynayan',oynayan.length,'ogrenci')}${kutu_('🔔','Onay bekleyen',n,'onay')}${kutu_('🎯','Ortalama başarı',ort===null?'–':'%'+ort,'ogrenci')}${kutu_('⏱️','Bu haftaki toplam süre',window.sure.yazi(hafta),'ogrenci')}</div>
- <section class="og-blok"><h3>Desteğe ihtiyaç duyulan konular</h3><p class="og-not">Başarısı %70’in altında kalan konular. Ada dokununca karne açılır.</p>${zayif.length?zayif.map(({r,k})=>`<button type="button" class="og-satir" data-karne="${E(r.n)}"><b>${E(r.u.av)} ${E(r.ad)}</b><span>${k.slice(0,2).map(x=>`${E(x.ad)} <i class="kotu">%${x.y}</i>`).join('<br>')}${k.length>2?`<br><small>ve ${k.length-2} konu daha</small>`:''}</span></button>`).join(''):bosYazi('Şu anda %70’in altında kalan konu yok.')}</section>
- <section class="og-blok"><h3>Bir haftadır oynamayanlar</h3>${uzak.length?`<p>${uzak.map(r=>E(r.ad)).join(', ')}</p>`:bosYazi('Herkes son bir haftada oynamış.')}</section>`);
- A.querySelectorAll('[data-git]').forEach(b=>b.onclick=()=>sekmeAc(b.dataset.git));bagla()}
+ const kutu_=(i,a,v)=>`<div class="og-kutu"><span aria-hidden="true">${i}</span><b>${v}</b><small>${a}</small></div>`;
+ return{ust:`<div class="og-kutular">${kutu_('👥','Kayıtlı öğrenci',R.length)}${kutu_('🟢','Bugün oynayan',oynayan.length)}${kutu_('🎯','Ortalama başarı',ort===null?'–':'%'+ort)}${kutu_('⏱️','Bu haftaki toplam süre',window.sure.yazi(hafta))}</div>`,
+ alt:`<details class="og-blok og-acilir"><summary>Desteğe ihtiyaç duyulan konular</summary><p class="og-not">Başarısı %70’in altında kalan konular. Ada dokununca karne açılır.</p>${zayif.length?zayif.map(({r,k})=>`<button type="button" class="og-satir" data-karne="${E(r.n)}"><b>${E(r.u.av)} ${E(r.ad)}</b><span>${k.slice(0,2).map(x=>`${E(x.ad)} <i class="kotu">%${x.y}</i>`).join('<br>')}${k.length>2?`<br><small>ve ${k.length-2} konu daha</small>`:''}</span></button>`).join(''):bosYazi('Şu anda %70’in altında kalan konu yok.')}</details>
+ <details class="og-blok og-acilir"><summary>Bir haftadır oynamayanlar</summary>${uzak.length?`<p>${uzak.map(r=>E(r.ad)).join(', ')}</p>`:bosYazi('Herkes son bir haftada oynamış.')}</details>`}}
 /* ---------- öğrenci listesi ---------- */
 function liste(){
- if(!giris)return teacher();aktifSekme='ogrenci';
+ if(!giris)return teacher();aktifSekme='karne';
  const R=hepsi().sort((a,b)=>sira==='ad'?a.ad.localeCompare(b.ad,'tr'):sira==='puan'?b.puan-a.puan:sira==='son'?String(b.u.lastPlayed||'').localeCompare(String(a.u.lastPlayed||'')):(b.basari??-1)-(a.basari??-1));
- ciz(`<h2>Öğrenci Listesi</h2><div class="og-arac"><input id="og-ara" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(arama)}"><select id="kr-s" aria-label="Sıralama">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre'],['son','Son oynayana göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select></div>
+ const O_=ozetler(R);
+ ciz(`<div id="gecis"></div><h2>Karne</h2><p class="og-not">Karnesini açmak için öğrenciye dokunun.</p>${O_.ust}<div class="og-arac"><input id="og-ara" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(arama)}"><select id="kr-s" aria-label="Sıralama">${[['basari','Başarı oranına göre'],['puan','Puana göre'],['ad','Ada göre'],['son','Son oynayana göre']].map(([v,a])=>`<option value="${v}"${v===sira?' selected':''}>${a}</option>`).join('')}</select></div>
  <div class="og-liste">${R.map((r,i)=>`<button type="button" class="og-ogr" data-i="${i}" data-ad="${E(trFold(r.ad+' '+r.n))}"><span class="og-ad"><span class="av">${E(r.u.av)}</span><b>${E(r.ad)}</b>${bekliyor(r.u)?'<em>⏳ onay bekliyor</em>':''}<strong>${r.basari===null?'–':'%'+r.basari}</strong></span><span class="cubuk"><i style="width:${r.basari||0}%"></i></span><small>⭐ ${r.puan} · 💎 ${r.elmas} · ${r.gec} seviye · Son: ${tarih(r.u.lastPlayed)}</small><small>⏱ Bugün: ${window.sure.yazi(sureSay(r.n,'gun'))} · Hafta: ${window.sure.yazi(sureSay(r.n,'hafta'))} · Toplam: ${window.sure.yazi(sureSay(r.n,'toplam'))}</small><small>Tamamlanan ders: ${E(r.dersler.filter(d=>d.p===d.top).map(d=>d.ad).join(', ')||'yok')} · Kalan konu: ${r.dersler.flatMap(d=>d.temalar).filter(x=>x.p<x.lv).length}</small></button>`).join('')}</div><p class="og-bos" id="og-yok" hidden>Eşleşen öğrenci yok.</p>
- <section class="og-blok"><h3>Derslere göre karşılaştırma</h3>${tablo(['Öğrenci',...Object.keys(D).map(k=>D[k].ad),'Mahalle Oyunu'],R.map(r=>[r.ad,...[...r.dersler.map(d=>d.y),r.mahalle.toplam.b].map(y=>y===null?'–':(y<70?'⚠️ ':'')+'%'+y)]))}</section>`);
+ ${O_.alt}<details class="og-blok og-acilir"><summary>Derslere göre sınıf karşılaştırması</summary>${tablo(['Öğrenci',...Object.keys(D).map(k=>D[k].ad),'Mahalle Oyunu'],R.map(r=>[r.ad,...[...r.dersler.map(d=>d.y),r.mahalle.toplam.b].map(y=>y===null?'–':(y<70?'⚠️ ':'')+'%'+y)]))}</details>${oyunOzeti(R)}`);bagla();gecisBolumu();
  A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{aktifSekme='karne';karne(R[b.dataset.i].n)});
  const suz=()=>{const q=trFold(arama);let n=0;A.querySelectorAll('.og-ogr').forEach(b=>{b.hidden=!b.dataset.ad.includes(q);n+=!b.hidden});A.querySelector('#og-yok').hidden=!!n};suz();
  A.querySelector('#og-ara').oninput=e=>{arama=e.target.value;suz()};
@@ -4368,12 +4514,30 @@ function liste(){
 /* ---------- onay bekleyenler ---------- */
 function onayEkrani(){ciz(`<h2>Onay Bekleyenler</h2><p class="og-not">Yeni kayıt olan öğrenciler burada görünür. Onaylanana kadar oynayabilirler ama sıralamada görünmezler. Liste 10 saniyede bir yenilenir.</p><div id="ob-liste"></div>`);onayBolumu()}
 /* ---------- oyun alanı: Mahalle ve Kodlama ---------- */
-function oyunEkrani(){
- const R=hepsi().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')),M=R.filter(r=>r.mahalle.toplam.n||r.mahalle.puan),K=R.map(r=>[r,window.kodOzet(r.u)]).filter(x=>x[1]);
+function oyunOzeti(R0){
+ const R=[...R0].sort((a,b)=>a.ad.localeCompare(b.ad,'tr')),M=R.filter(r=>r.mahalle.toplam.n||r.mahalle.puan),K=R.map(r=>[r,window.kodOzet(r.u)]).filter(x=>x[1]);
  const yer={};for(const r of M)for(const y of r.mahalle.yerler){const t=yer[y.ad]??=[0,0];t[0]+=y.d;t[1]+=y.y}
  const Y=Object.entries(yer).map(([a,[d,y]])=>[a,d+y,d,y,yuzde(pct(d,d+y))]);
- ciz(`<h2>Oyun Alanı</h2><section class="og-blok"><h3>🏘️ Mahallede Macera</h3>${M.length?tablo(['Öğrenci','Puan','Elmas','Bugün (hedef 100)','Doğru','Yanlış','Başarı'],M.map(({ad,mahalle:m})=>[ad,m.puan,m.elmas,`${Math.min(m.bugunP,m.bugunE)} / 100`,m.toplam.d,m.toplam.y,m.toplam.n?yuzde(m.toplam.b):'–']),[2.4,1,1,1.5,1,1,1.1]):bosYazi('Henüz Mahallede Macera oynayan öğrenci yok.')}${Y.length?`<h3>İstasyonlara göre sınıf başarısı</h3>${tablo(['İstasyon','Soru','Doğru','Yanlış','Başarı'],Y,[2.4,1,1,1,1.1])}`:''}</section>
- <section class="og-blok"><h3>🤖 Kodlama Atölyesi</h3>${K.length?tablo(['Öğrenci','Tamamlanan','Yıldız','Doğru','Yanlış','Başarı'],K.map(([r,k])=>[r.ad,`${k.gecilen} / 60`,`${k.yildiz} / 180`,k.dogru,k.yanlis,yuzde(pct(k.dogru,k.denenen))]),[2.4,1.3,1.2,1,1,1.1]):bosYazi('Henüz Kodlama Atölyesi oynayan öğrenci yok.')}</section>`)}
+ return`<details class="og-blok og-acilir"><summary>🏘️ Mahalle oyunu sonuçları</summary>${M.length?tablo(['Öğrenci','Puan','Elmas','Bugün (hedef 100)','Doğru','Yanlış','Başarı'],M.map(({ad,mahalle:m})=>[ad,m.puan,m.elmas,`${Math.min(m.bugunP,m.bugunE)} / 100`,m.toplam.d,m.toplam.y,m.toplam.n?yuzde(m.toplam.b):'–']),[2.4,1,1,1.5,1,1,1.1]):bosYazi('Henüz Mahallede Macera oynayan öğrenci yok.')}${Y.length?`<h3>İstasyonlara göre sınıf başarısı</h3>${tablo(['İstasyon','Soru','Doğru','Yanlış','Başarı'],Y,[2.4,1,1,1,1.1])}`:''}</details>
+ <details class="og-blok og-acilir"><summary>🤖 Kodlama Atölyesi sonuçları</summary>${K.length?tablo(['Öğrenci','Tamamlanan','Yıldız','Doğru','Yanlış','Başarı'],K.map(([r,k])=>[r.ad,`${k.gecilen} / 60`,`${k.yildiz} / 180`,k.dogru,k.yanlis,yuzde(pct(k.dogru,k.denenen))]),[2.4,1.3,1.2,1,1,1.1]):bosYazi('Henüz Kodlama Atölyesi oynayan öğrenci yok.')}</details>`}
+/* ---------- gelen mesajlar ---------- */
+const acikMsj=new Set();let msjDurum='';
+const mesajSay=()=>Object.values(db.users).reduce((a,u)=>a+window.mesaj.yeni(u,'o').length,0);
+const CEVAP=['Rica ederim, kolay gelsin! 💙','Teşekkür ederim, soruyu kontrol edeceğim.','Harikasın, böyle devam et!'];
+function mesajEkrani(){ciz(`<h2>Gelen Mesajlar</h2><p class="og-not">Bir öğrenciye dokununca konuşma açılır. Cevabınızı öğrencinin ekranında AYRO haber verir ve okur. Liste 10 saniyede bir yenilenir.</p><p class="og-mesaj" id="og-md" role="status" hidden></p><div id="og-msj"></div>`);mesajBolumu(true)}
+function mesajBolumu(zorla){
+ const h=A.querySelector('#og-msj');if(!h)return;if(!zorla&&[...h.querySelectorAll('textarea')].some(t=>t.value.trim()||t===document.activeElement))return;
+ const d=A.querySelector('#og-md');d.hidden=!msjDurum;d.textContent=msjDurum;
+ const L=Object.entries(db.users).map(([n,u])=>({n,u,L:window.mesaj.liste(u),y:window.mesaj.yeni(u,'o').length})).filter(x=>x.L.length).sort((a,b)=>!!b.y-!!a.y||b.L.at(-1).z-a.L.at(-1).z);
+ const ic=L.length?L.map(({n,u,L,y})=>`<details class="og-kart" data-m="${E(n)}"${acikMsj.has(n)?' open':''}><summary><span class="av">${E(u.av)}</span><b>${E(uName(n,u))}</b>${y?`<em>${y} yeni</em>`:''}<small>${E(window.mesaj.saat(L.at(-1).z))}</small></summary><div class="og-islem"><div class="ms-akis" tabindex="0" role="log" aria-label="Konuşma">${L.map(m=>window.mesaj.balon(m,true)).join('')}</div><div class="ms-hazir">${CEVAP.map(c=>`<button type="button" data-c="${E(c)}">${E(c)}</button>`).join('')}</div><textarea rows="3" maxlength="${window.mesaj.UZUN_T}" placeholder="Cevabınızı yazın" aria-label="${E(uName(n,u))} için cevap"></textarea><p class="og-durum" role="status"></p><div class="og-sira"><button type="button" class="big" data-gon>📨 Cevabı gönder</button><button type="button" class="del" data-msil>🗑 Konuşmayı sil</button></div></div></details>`).join(''):bosYazi('Henüz mesaj gelmedi. Öğrenciler ana ekrandaki “Öğretmenine Mesaj Yaz” düğmesinden yazabilir.');
+ if(!zorla&&h.dataset.ic===ic)return;h.innerHTML=ic;h.dataset.ic=ic;
+ const gor=c=>{const n=c.dataset.m;window.mesaj.okundu(n,'o');window.ogretmenRapor.rozet();const a=c.querySelector('.ms-akis');a.scrollTop=a.scrollHeight};
+ h.querySelectorAll('details').forEach(c=>{if(c.open)gor(c);c.ontoggle=()=>{if(c.open){acikMsj.add(c.dataset.m);gor(c)}else acikMsj.delete(c.dataset.m)}});
+ h.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('[data-m]'),n=c.dataset.m,t=c.querySelector('textarea'),p=c.querySelector('.og-durum'),ad=uName(n,db.users[n]||{});
+  if(b.dataset.c){t.value=b.dataset.c;t.focus()}
+  else if('gon' in b.dataset){const m=t.value.trim();if(!m)return p.textContent='Önce cevabınızı yazın.';b.disabled=true;p.textContent='Gönderiliyor…';
+   try{await window.mesaj.yaz(n,m,'t');msjDurum=`✅ Cevabınız gönderildi: ${ad}`;mesajBolumu(true);window.ogretmenRapor.rozet()}catch(x){b.disabled=false;p.textContent='Cevap gönderilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'}}
+  else if('msil' in b.dataset)kutu(`<div class="pic">🗑️</div><h3>${E(ad)} ile konuşma silinecek</h3><p>Bütün mesajlar hem sizden hem öğrenciden silinir, geri alınamaz. Puan ve ilerleme değişmez.</p><p><b>Emin misiniz?</b></p><p class="msg-err" role="alert"></p>`,[['Evet, konuşmayı sil','big og-tehlike',async(o,k)=>{k.disabled=true;try{await window.mesaj.sil(n);o.remove();acikMsj.delete(n);msjDurum=`🗑️ Konuşma silindi: ${ad}`;mesajBolumu(true);window.ogretmenRapor.rozet()}catch(x){k.disabled=false;o.querySelector('.msg-err').textContent='Silinemedi. İnternet bağlantısını kontrol edin.'}}],['Vazgeç','btn-sec',o=>o.remove()]])}}
 /* ---------- güvenli işlem: önce "Emin misiniz?", sonra öğretmen şifresi ---------- */
 let yanlisSifre=0,kilitBitis=0;
 function guvenli({ikon='⚠️',baslik,metin,dugme},is){
@@ -4381,40 +4545,41 @@ function guvenli({ikon='⚠️',baslik,metin,dugme},is){
   [[dugme,'big og-tehlike',async(o,b)=>{const h=o.querySelector('#og-hata'),i=o.querySelector('#og-sifre'),kalan=Math.ceil((kilitBitis-Date.now())/1000);
     if(kalan>0)return h.textContent=`Çok fazla yanlış deneme yapıldı. ${kalan} saniye sonra yeniden deneyin.`;
     if(!i.value)return h.textContent='Şifre yazılmadan işlem yapılmaz.';
-    b.disabled=true;let ok=false;try{ok=await sha(i.value)===PH}catch(e){}
+    b.disabled=true;let ok=false;try{await kimlik('signInWithPassword',{email:CFG.ogretmen,password:i.value});ok=true}catch(e){if(!e.kimlik||e.kimlik==='TOO_MANY_ATTEMPTS_TRY_LATER'){b.disabled=false;return h.textContent=ogretmenHatasi(e)+' İşlem yapılmadı.'}}
     if(!ok){b.disabled=false;i.value='';i.focus();if(++yanlisSifre>=5){yanlisSifre=0;kilitBitis=Date.now()+30000}return h.textContent='Öğretmen şifresi yanlış. İşlem yapılmadı.'}
     yanlisSifre=0;h.textContent='İşlem yapılıyor…';try{await is();o.remove()}catch(e){b.disabled=false;i.value='';h.textContent='İşlem yapılamadı, hiçbir kayıt değişmedi. İnternet bağlantısını kontrol edip yeniden deneyin.'}}],
    ['Vazgeç','btn-sec',o=>o.remove()]]);
  o.querySelector('#og-sifre').onkeydown=e=>{if(e.key==='Enter')o.querySelector('.og-tehlike').click()};o.querySelector('#og-sifre').focus()}
 /* sunucuya yalnızca değişen alan yazılır; öğrencinin başka verisi üzerine yazılmaz */
-const yama=async(n,alan)=>{if(!CFG.url)return;const r=await fetch(api(n),{method:'PATCH',body:JSON.stringify(alan)});if(!r.ok)throw 0};
-const taze=async n=>{const r=await fetch(api(n),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+const yama=async(n,alan)=>{if(!CFG.url)return;const r=await vt(api(n),n,{method:'PATCH',body:JSON.stringify(alan)});if(!r.ok)throw 0};
+const taze=async n=>{const r=await vt(api(n),n);if(!r.ok)throw 0;return r.json()};
 /* son işlemler: yanlışlıkla yapılan sıfırlama ve silme bu cihazdan geri alınabilir */
 const GK='bilgiAdasiGeriAl',gecmisIs=()=>{try{return JSON.parse(localStorage.getItem(GK))||[]}catch(e){return[]}},isYaz=L=>{for(;;){try{localStorage.setItem(GK,JSON.stringify(L));return true}catch(e){if(!L.length)return false;L=L.slice(0,-1)}}};
 const sakla=(tip,ad,veri)=>isYaz([{z:Date.now(),tip,ad,veri},...gecmisIs()].slice(0,6));
 async function puanSifirla(adlar,etiket){
  const veri={};for(const n of adlar){const u=await taze(n);if(u)veri[n]={best:u.best||{},gb:u.gb||{},st:(u.oyun||{}).st||null}}
  if(!sakla('puan',etiket,veri))throw 0;
- for(const n in veri){await yama(n,{best:null,gb:null,...(veri[n].st?{'oyun/st':null}:{})});const u=db.users[n];if(u){u.best={};u.gb={};if(u.oyun)delete u.oyun.st}}
- saveLocal()}
+ let tamam=0;const olmadi=[];
+ for(const n in veri)try{await yama(n,{best:null,gb:null,...(veri[n].st?{'oyun/st':null}:{})});const u=db.users[n];if(u){u.best={};u.gb={};if(u.oyun)delete u.oyun.st}await kartYaz(n,await taze(n));tamam++}catch(e){olmadi.push(n)}
+ saveLocal();if(!tamam){isYaz(gecmisIs().slice(1));throw 0}return olmadi.length?` Sıfırlanamayan: ${olmadi.map(n=>uName(n,db.users[n]||{})).join(', ')}. Yeniden deneyin.`:''}
 const enBuyuk=(a={},b={})=>{const o={...a};for(const k in b)o[k]=Math.max(Number(o[k])||0,Number(b[k])||0);return o};
 const stTopla=(a,b)=>{if(!a||!b)return a||b;const v=JSON.parse(JSON.stringify(a.v||{}));for(const m in b.v||{})for(const d in b.v[m]){const c=((v[m]??={})[d]??=[0,0]);c[0]+=+b.v[m][d][0]||0;c[1]+=+b.v[m][d][1]||0}return{e:(+a.e||0)+(+b.e||0),p:(+a.p||0)+(+b.p||0),v,w:[...Object.values(a.w||{}),...Object.values(b.w||{})].slice(-30)}};
 async function geriAl(i){
  const L=gecmisIs(),x=L[i];if(!x)return'';let n=0;
  for(const [id,v] of Object.entries(x.veri)){const u=await taze(id);
-  if(x.tip==='sil'){if(u)throw 0;const r=await fetch(api(id),{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw 0;db.users[id]=ensureU(v);n++;continue}
+  if(x.tip==='sil'){if(u)throw 0;await geriYukle(id,v);db.users[id]=ensureU(v);n++;continue}
   if(!u)continue;
-  if(x.tip==='sifre'){await yama(id,{pass:v.pass});if(db.users[id])db.users[id].pass=v.pass;n++;continue}
+  if(x.tip==='sifre'){await sifreAta(id,v.pass);n++;continue}
   /* sıfırlamadan sonra kazanılanlar da korunur; mahalle puanı toplanır */
   const best=enBuyuk(u.best,v.best),gb=enBuyuk(u.gb,v.gb),st=stTopla(v.st,(u.oyun||{}).st);if(v.best.mahalle&&(u.best||{}).mahalle)best.mahalle=v.best.mahalle+u.best.mahalle;
-  await yama(id,{best,gb,...(st?{'oyun/st':st}:{})});const y=db.users[id];if(y){y.best=best;y.gb=gb;if(st)y.oyun={...(y.oyun||{}),st}}n++}
+  await yama(id,{best,gb,...(st?{'oyun/st':st}:{})});await kartYaz(id,await taze(id));const y=db.users[id];if(y){y.best=best;y.gb=gb;if(st)y.oyun={...(y.oyun||{}),st}}n++}
  isYaz(L.filter((_,j)=>j!==i));saveLocal();return`✅ Geri alındı: ${x.ad} (${n} öğrenci).`}
 /* ---------- öğrenci yönetimi ---------- */
 const ISAD={puan:'Puan sıfırlama',sil:'Öğrenci silme',sifre:'Şifre değişikliği'};
 function yonetim(msg=''){
  if(!giris)return teacher();aktifSekme='yonetim';
  const L=Object.entries(db.users).sort(([ia,a],[ib,b])=>uName(ia,a).localeCompare(uName(ib,b),'tr')||ia.localeCompare(ib,'tr')),G=gecmisIs();
- ciz(`<h2>Öğrenci Yönetimi</h2>${msg?`<p class="og-mesaj" role="status">${E(msg)}</p>`:''}<p class="og-not">🔒 Şifre değiştirme, sıfırlama ve silme işlemleri onay ve öğretmen şifresi ister.</p><div class="og-arac"><input id="tsrch" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(yonArama)}"></div><p class="og-not" id="tmeta"></p>
+ ciz(`<div id="gecis"></div><h2>Öğrenci Şifre ve Ayar İşlemleri</h2>${msg?`<p class="og-mesaj" role="status">${E(msg)}</p>`:''}<p class="og-not">🔒 Şifre değiştirme, sıfırlama ve silme işlemleri onay ve öğretmen şifresi ister.</p><div class="og-arac"><input id="tsrch" type="search" placeholder="🔍 Öğrenci ara" aria-label="Öğrenci ara" autocomplete="off" value="${E(yonArama)}"></div><p class="og-not" id="tmeta"></p>
  <div id="tlist">${L.map(([id,u])=>`<details class="og-kart" data-card="${E(id)}" data-ad="${E(trFold(uName(id,u)+' '+id))}"${id===acikKart?' open':''}><summary><span class="av">${E(u.av)}</span><b>${E(uName(id,u))}</b>${bekliyor(u)?'<em>⏳ onay bekliyor</em>':''}${id!==uName(id,u)?`<em>${E(id)}</em>`:''}<small>⭐ ${score(u)} · 💎 ${u.gem}</small></summary>
   <div class="og-islem"><p><small>Tamamlanan seviye: ${Object.keys(u.done).length} / ${TOT} · Tekrar bekleyen soru: ${wqn(u)} · Son: ${E(fmtDate(u.lastPlayed)||'kayıt yok')}</small></p>
   <div class="og-sira"><span>Şifre: <b class="pv">••••</b></span><button type="button" class="eye" aria-label="Şifreyi göster ya da gizle">👁️ Göster</button><button type="button" class="cp">📋 Kopyala</button></div>
@@ -4423,26 +4588,26 @@ function yonetim(msg=''){
  ${G.length?`<section class="og-blok"><h3>↩️ Son işlemler</h3><p class="og-not">Yanlışlıkla yapılan bir işlemi buradan geri alabilirsiniz. Liste yalnızca bu cihazda tutulur.</p>${G.map((x,i)=>`<div class="og-satir"><b>${ISAD[x.tip]}</b><span>${E(x.ad)}<br><small>${E(new Date(x.z).toLocaleString('tr-TR'))}</small></span><button type="button" data-geri="${i}">↩️ Geri al</button></div>`).join('')}</section>`:''}
  <section class="og-blok og-tehlikeli"><h3>⚠️ Bütün sınıf</h3><p class="og-not">Bütün öğrencilerin puanlarını ve seviye sonuçlarını sıfırlar. Elmas, avatar, açılmış seviyeler ve şifreler değişmez.</p><button type="button" id="rs">⭐ Bütün puanları sıfırla</button></section>`);
  const suz=()=>{const q=trFold(yonArama);let n=0;A.querySelectorAll('.og-kart').forEach(b=>{b.hidden=!b.dataset.ad.includes(q);n+=!b.hidden});A.querySelector('#tmeta').textContent=`${n} öğrenci gösteriliyor (toplam ${L.length})`};suz();
- A.querySelector('#tsrch').oninput=e=>{yonArama=e.target.value;suz()};
+ A.querySelector('#tsrch').oninput=e=>{yonArama=e.target.value;suz()};gecisBolumu();
  const acikUyari='<p><small>Öğrenci şu anda oyundaysa önce çıkış yapsın; açık kalan oyun eski bilgiyi geri yazabilir.</small></p>';
  A.querySelector('#tlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('[data-card]'),id=c.dataset.card,u=db.users[id];if(!u)return yonetim('Bu öğrenci artık kayıtlı değil.');const ad=uName(id,u),hata=c.querySelector('.og-hata');acikKart=id;hata.textContent='';
   if(b.matches('.eye')){const s=c.querySelector('.pv'),g=s.textContent==='••••';s.textContent=g?u.pass:'••••';b.textContent=g?'🙈 Gizle':'👁️ Göster'}
   else if(b.matches('.cp')){try{navigator.clipboard.writeText(u.pass).then(()=>{b.textContent='✅ Kopyalandı'}).catch(()=>{hata.textContent='Kopyalanamadı.'})}catch(x){hata.textContent='Kopyalanamadı.'}}
   else if(b.matches('.sv,.r1')){const v=b.matches('.r1')?'123':c.querySelector('.np').value.trim();if(v.length<3)return hata.textContent='Yeni şifre en az 3 karakter olmalı.';
-   guvenli({ikon:'🔑',baslik:`${E(ad)} için şifre değiştirilecek`,metin:`<p>Yeni şifre: <b>${E(v)}</b><br>Eski şifresiyle artık giremez.</p>${acikUyari}`,dugme:'Evet, şifreyi değiştir'},async()=>{const eski=(await taze(id)||u).pass||u.pass;await yama(id,{pass:v});sakla('sifre',ad,{[id]:{pass:eski}});if(db.users[id])db.users[id].pass=v;saveLocal();yonetim(`✅ ${ad} için şifre ${v==='123'?'123 yapıldı':'değiştirildi'}.`)})}
+   guvenli({ikon:'🔑',baslik:`${E(ad)} için şifre değiştirilecek`,metin:`<p>Yeni şifre: <b>${E(v)}</b><br>Eski şifresiyle artık giremez.</p>${acikUyari}`,dugme:'Evet, şifreyi değiştir'},async()=>{const eski=(await taze(id)||u).pass||u.pass;await sifreAta(id,v);sakla('sifre',ad,{[id]:{pass:eski}});if(db.users[id])db.users[id].pass=v;saveLocal();yonetim(`✅ ${ad} için şifre ${v==='123'?'123 yapıldı':'değiştirildi'}.`)})}
   else if(b.matches('.ps'))guvenli({ikon:'⭐',baslik:`${E(ad)}: puanlar sıfırlanacak`,metin:`<p><b>${score(u)} puan</b> ve karnedeki başarı yüzdeleri sıfırlanır. Elmas, avatar, açılmış seviyeler ve şifre değişmez.</p>${acikUyari}`,dugme:'Evet, puanlarını sıfırla'},async()=>{await puanSifirla([id],ad);yonetim(`✅ ${ad} için puanlar sıfırlandı. Aşağıdaki “Son işlemler” bölümünden geri alabilirsiniz.`)});
   else if(b.matches('.del'))guvenli({ikon:'🗑️',baslik:`${E(ad)} silinecek`,metin:'<p>Öğrencinin <b>bütün kaydı</b> silinir: puan, elmas, avatar, ilerleme, karne ve süreler.</p>',dugme:'Evet, öğrenciyi sil'},async()=>{
-   const kayit=await taze(id);if(kayit&&!sakla('sil',ad,{[id]:kayit}))throw 0;const r=await fetch(api(id),{method:'DELETE'});if(!r.ok)throw 0;
+   const kayit=await taze(id);if(kayit&&!sakla('sil',ad,{[id]:kayit}))throw 0;await hesabiSil(id);delete db.sv[id];
    if(bekliyor(db.users[id])&&db.benim[id])db.red[id]='red';delete db.users[id];delete db.yeni[id];delete db.benim[id];if(id==me)me=null;saveLocal();acikKart=null;yonetim(`🗑️ ${ad} silindi. Aşağıdaki “Son işlemler” bölümünden geri alabilirsiniz.`)})};
  A.querySelectorAll('[data-geri]').forEach(b=>b.onclick=()=>{const x=gecmisIs()[b.dataset.geri];guvenli({ikon:'↩️',baslik:'İşlem geri alınacak',metin:`<p>${ISAD[x.tip]}: <b>${E(x.ad)}</b></p>`,dugme:'Evet, geri al'},async()=>yonetim(await geriAl(+b.dataset.geri)))});
- A.querySelector('#rs').onclick=()=>{const A_=Object.keys(db.users);guvenli({ikon:'🚨',baslik:'Bütün sınıfın puanları sıfırlanacak',metin:`<p><b>${A_.length} öğrencinin</b> puanları ve karnedeki başarı yüzdeleri sıfırlanır. Elmas, avatar, açılmış seviyeler ve şifreler değişmez.</p>${acikUyari}`,dugme:`Evet, ${A_.length} öğrenciyi sıfırla`},async()=>{await puanSifirla(A_,'Bütün sınıf');yonetim('✅ Bütün puanlar sıfırlandı. “Son işlemler” bölümünden geri alabilirsiniz.')})}}
+ A.querySelector('#rs').onclick=()=>{const A_=Object.keys(db.users);guvenli({ikon:'🚨',baslik:'Bütün sınıfın puanları sıfırlanacak',metin:`<p><b>${A_.length} öğrencinin</b> puanları ve karnedeki başarı yüzdeleri sıfırlanır. Elmas, avatar, açılmış seviyeler ve şifreler değişmez.</p>${acikUyari}`,dugme:`Evet, ${A_.length} öğrenciyi sıfırla`},async()=>{const k=await puanSifirla(A_,'Bütün sınıf');yonetim(`${k?'⚠️ Puanların bir kısmı sıfırlandı.'+k:'✅ Bütün puanlar sıfırlandı.'} “Son işlemler” bölümünden geri alabilirsiniz.`)})}}
 /* ---------- TEST ALANI: öğretmen, oyunu bir öğrenci gibi dener ----------
    Test öğrencisi yalnızca bellekte yaşar: listelere, sıralamaya, bu cihazın kaydına ve sunucuya yazılmaz. */
 function testBasla(kaynak){
  if(!TEST.acik){TEST.onceki=me;TEST.mute=db.mute}
  if(!TEST.u||kaynak!==undefined){
   const k=kaynak&&db.users[kaynak],u=k?JSON.parse(JSON.stringify(k)):{av:'🐱',mv:2,createdAt:new Date().toISOString()};
-  for(const a of ['sureler','sureAta','approvalStatus','approvalNotice'])delete u[a];
+  for(const a of ['sureler','sureAta','approvalStatus','approvalNotice','msj'])delete u[a];
   u.pass='test';u.name=k?`Test: ${uName(kaynak,k)}`:'Test Öğrencisi';TEST.u=ensureU(u)}
  Object.defineProperty(db.users,TEST.k,{value:TEST.u,enumerable:false,configurable:true,writable:true});
  me=TEST.k;TEST.acik=true;testCubugu()}
@@ -4456,7 +4621,7 @@ const yanit=x=>{const[t,,,a]=x;return t==='t'?(a?'👍 Doğru':'👎 Yanlış'):
 const soruda=()=>S&&A.querySelector('#z')&&S.q[S.i]||null;
 function testCubugu(){
  document.getElementById('og-test')?.remove();const o=document.createElement('aside');o.id='og-test';o.setAttribute('aria-label','Test araçları');
- o.innerHTML=`<button type="button" class="og-tt" data-t="ac" aria-expanded="false">🧪 Test</button><div class="og-tp" hidden><b>Test modu</b><small>Buradaki hiçbir şey kaydedilmez.</small><p role="status"></p><button type="button" data-t="cevap">💡 Doğru yanıtı göster</button><button type="button" data-t="dogru">✅ Doğru yapılmış say</button><button type="button" data-t="yanlis">❌ Yanlış yapılmış say</button><button type="button" data-t="kilit"></button><button type="button" data-t="elmas">💎 100 elmas ekle</button><button type="button" data-t="gun">🏘️ Mahalle günlük hedefini sıfırla</button><button type="button" data-t="ev">🏠 Ana ekran</button><button type="button" data-t="bit" class="og-bit">← Test alanına dön</button></div>`;
+ o.innerHTML=`<button type="button" class="og-tt" data-t="ac" aria-expanded="false">🧪 Test</button><div class="og-tp" hidden><b>Test modu</b><small>Buradaki hiçbir şey kaydedilmez.</small><p role="status"></p><button type="button" data-t="cevap">💡 Doğru yanıtı göster</button><button type="button" data-t="dogru">✅ Doğru yapılmış say</button><button type="button" data-t="yanlis">❌ Yanlış yapılmış say</button><button type="button" data-t="kilit"></button><button type="button" data-t="elmas">💎 100 elmas ekle</button><button type="button" data-t="gun">🏘️ Mahalle günlük hedefini sıfırla</button><button type="button" data-t="msj">✉️ Öğretmenden örnek mesaj getir</button><button type="button" data-t="ev">🏠 Ana ekran</button><button type="button" data-t="bit" class="og-bit">← Test alanına dön</button></div>`;
  document.body.append(o);const p=o.querySelector('p'),pan=o.querySelector('.og-tp'),kl=()=>o.querySelector('[data-t=kilit]').textContent=TEST.kilitsiz?'🔓 Bütün seviyeler açık':'🔒 Kilitler öğrencideki gibi';kl();
  const kapa=()=>{pan.hidden=true;o.querySelector('.og-tt').setAttribute('aria-expanded','false');p.innerHTML=''};
  o.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,it=soruda(),u=U();p.innerHTML='';
@@ -4466,6 +4631,7 @@ function testCubugu(){
   else if(t==='kilit'){TEST.kilitsiz=!TEST.kilitsiz;kl();p.textContent='Seviye listesi yeniden açılınca geçerli olur.';if(A.querySelector('.kd-gorevler'))window.kodAtolye.harita();else if(A.querySelector('.lv')){const i=[...A.querySelectorAll('.mt')].findIndex(m=>m.classList.contains('sel'));TEST.yol&&path(TEST.yol,i)}}
   else if(t==='elmas'){u.gem+=100;p.textContent=`Test öğrencisinin ${u.gem} elması var.`;if(A.querySelector('.shop-card'))profile();else if(A.querySelector('.mod'))home()}
   else if(t==='gun'){if(u.oyun)Object.assign(u.oyun,{e:0,p:0,z:[]});p.textContent='Günlük hedef sıfırlandı.';if(A.querySelector('.ma'))window.oyunAlani.harita()}
+  else if(t==='msj'){window.mesaj.yaz(TEST.k,'Harika çalışıyorsun! Seninle gurur duyuyorum.','t').then(()=>{window.mesaj.rozet();p.textContent='Mesaj geldi. Soru ekranındaysanız ana ekrana dönünce görünür.';if(!soruda())window.mesaj.uyar()})}
   else if(t==='ev'){clr();stopMotivationVoice();setWide(false);home();kapa()}
   else if(t==='bit')testBitir()}}
 /* üretilen bir sorunun oynanabilir olup olmadığını denetler */
@@ -4533,8 +4699,8 @@ function karne(n){
    kutu.insertAdjacentHTML('beforeend','<style>@page{size:A4;margin:0}</style>');document.body.append(kutu);await Promise.all([...kutu.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
    document.body.classList.add('kr-bas');addEventListener('afterprint',()=>{document.body.classList.remove('kr-bas');kutu.remove()},{once:true});window.print()}
   catch(e){q('#kr-m').textContent='Yazdırılamadı: '+e.message}}}
-window.ogretmenRapor={ac(){giris=true;onayMesaji='';sekmeAc('genel');window.sure.cek().then(()=>{if(giris&&!TEST.acik&&A.querySelector('.og')&&['genel','ogrenci'].includes(aktifSekme)&&!arama)EKRAN[aktifSekme]()})},liste,analiz,yonetim,sekme:sekmeAc,
- rozet(){const r=A.querySelector('.og-rozet'),n=bekleyenSay();if(r){r.textContent=n;r.hidden=!n}},yenile(){if(giris&&A.querySelector('.og'))EKRAN[aktifSekme]()}};
+window.ogretmenRapor={ac(){giris=true;onayMesaji='';sekmeAc('karne');window.sure.cek().then(()=>{if(giris&&!TEST.acik&&A.querySelector('.og')&&A.querySelector('#kr-s')&&!arama)liste()})},liste,analiz,yonetim,sekme:sekmeAc,
+ rozet(){A.querySelectorAll('.og-rozet').forEach(r=>{const n=SAYAC[r.dataset.r]();r.textContent=n;r.hidden=!n})},mesajlar:()=>mesajBolumu(),yenile(){if(giris&&A.querySelector('.og'))EKRAN[aktifSekme]()}};
 /* her tamamlanan denemeyi tarihle sakla (eski kayıtlara dokunmayan yeni, isteğe bağlı alan) */
 const _bitir=finish;finish=function(){const u=U();if(u){
  /* yanlış sorular ayrıca arşivlenir; oyunun yanlış listesi aynen çalışır */
@@ -5911,10 +6077,76 @@ function mekan(m){
 
 /* ---------- ana menüdeki giriş düğmesi ---------- */
 const giris=()=>{const g=A.querySelector('.grid');if(!g||!A.querySelector('.mod')||A.querySelector('#ma-giris'))return;const b=document.createElement('button');b.type='button';b.id='ma-giris';
- b.innerHTML='<i>🏘️</i><span><b>Oyun Alanı</b><small>Mahallede Macera: gez, çöz, puan ve elmas kazan!</small></span>';b.onclick=secim;g.before(b)};
+ b.innerHTML='<i>🏘️</i><span><b>Mahallede Oyna</b><small>Gez, çöz, elmas kazan!</small></span>';b.onclick=secim;
+ const w=document.createElement('div');w.id='ikili';w.append(b);w.insertAdjacentHTML('beforeend','<button type="button" id="ms-ac"><i>✉️</i><span><b>Öğretmenine Mesaj Yaz</b><small>Yaz, cevabını burada oku!</small></span><em class="ms-rozet" hidden></em></button>');g.before(w);w.lastChild.onclick=()=>window.mesaj.ac();if(window.mesaj)window.mesaj.rozet()};
 new MutationObserver(giris).observe(A,{childList:true});giris();
 window.oyunAlani={secim,harita,mekan,gorevler,BANKA,turkce,hayat,ingilizce,OZEL,MEKAN,KISI,SOZLER:[DOGRU,DOGRU_SINIRDA,HEDEF_SOZ,SONRADAN,...YANLIS,'Karakterini seç bakalım!','Mahalleye hoş geldin! Gitmek istediğin yere dokun.','Tüm görevleri tamamladın! Aferin sana!']};
 })();
+</script>
+<script>
+/* ===== ÖĞRETMENE MESAJ =====
+   Mesajlar öğrenci kaydının "msj" alanında tek tek durur: {g:'o'|'t' (öğrenci/öğretmen), y:yazı, z:zaman, o:okunma zamanı, b:bilgi}.
+   Yalnızca bu dosya ve öğretmen paneli yazar; puan, elmas ve ilerleme kaydı bu alana, mesajlar da onlara dokunmaz. */
+(()=>{
+const A=document.getElementById('app'),q=s=>A.querySelector(s),UZUN=200,UZUN_T=300,SAKLA=60,GUNLUK=20;
+const liste=u=>Object.entries((u&&u.msj)||{}).filter(([,m])=>m&&typeof m==='object'&&typeof m.y==='string'&&(m.g==='o'||m.g==='t')).map(([i,m])=>({i,g:m.g,y:m.y,z:+m.z||0,o:+m.o||0,b:typeof m.b==='string'?m.b:''})).sort((a,b)=>a.z-b.z||(a.i<b.i?-1:1));
+const yeni=(u,g)=>liste(u).filter(m=>m.g===g&&!m.o);
+const gonder=async(n,alan)=>{if(n===TEST.k)return;if(!yetki(n))throw 0;const r=await vt(api(n),n,{method:'PATCH',body:JSON.stringify(alan)});if(!r.ok)throw 0};
+const no=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* önce sunucuya yazılır; yazılamazsa yerelde de görünmez, yazı kutuda kalır */
+async function yaz(n,yazi,g,b){
+ const u=db.users[n];if(!u)throw 0;const m={g,y:String(yazi).trim().slice(0,g==='t'?UZUN_T:UZUN),z:Date.now()};if(b)m.b=b;const i=no(),alan={['msj/'+i]:m},L=liste(u),eski=L.slice(0,Math.max(0,L.length+1-SAKLA));
+ for(const x of eski)alan['msj/'+x.i]=null;
+ if(g==='t')for(const x of L)if(x.g==='o'&&!x.o&&!eski.includes(x))alan['msj/'+x.i+'/o']=m.z;
+ await gonder(n,alan);const v=db.users[n];if(!v)return;v.msj={...(v.msj||{}),[i]:m};for(const x of eski)delete v.msj[x.i];
+ if(g==='t')for(const k in v.msj)if(v.msj[k].g==='o'&&!v.msj[k].o)v.msj[k].o=m.z;saveLocal()}
+function okundu(n,g){const u=db.users[n],L=yeni(u,g);if(!L.length)return;const z=Date.now(),alan={};for(const m of L){u.msj[m.i].o=z;alan['msj/'+m.i+'/o']=z}saveLocal();gonder(n,alan).catch(()=>{})}
+async function sil(n){await gonder(n,{msj:null});if(db.users[n])delete db.users[n].msj;saveLocal()}
+/* sunucudan gelen mesajları oynayan çocuğun kaydına işler */
+function al(n,s){const u=db.users[n];if(!u)return false;const once=JSON.stringify(u.msj||{}),y={...(s&&typeof s==='object'?s:{})},tekrar={};
+ for(const [i,m] of Object.entries(u.msj||{})){if(!y[i]){if(m.z>Date.now()-60000)y[i]=m}else if(m.o&&!y[i].o&&m.g==='t'){y[i]={...y[i],o:m.o};tekrar['msj/'+i+'/o']=m.o}}
+ if(Object.keys(y).length)u.msj=y;else delete u.msj;
+ if(Object.keys(tekrar).length)gonder(n,tekrar).catch(()=>{});return JSON.stringify(u.msj||{})!==once}
+const bos='.kr,#tlist,#tad,.auth-head,#in,#np-back,#all-back';
+async function yokla(sessiz){const n=me;if(!CFG.url||!n||n===TEST.k||!oturumlar[n]||!db.users[n]||db.yeni[n]||document.visibilityState!=='visible'||document.querySelector(bos+',#z,.kd-oyun,.ma-gorev'))return;
+ try{const r=await vt(api(n).replace(/\.json$/,'/msj.json'),n);if(!r.ok)return;const s=await r.json();if(n!==me)return;if(al(n,s)){saveLocal();guncelle()}if(sessiz!==true)uyar()}catch(e){}}
+setInterval(()=>yokla(),20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')yokla()});
+/* AYRO mesajı cümle cümle okur (uzun yazıda bazı tarayıcılar sesi kesiyor) */
+function oku(t){if(db.mute||db.voice===false)return;stopMotivationVoice();const P=String(t).match(/[^.!?…\n]+[.!?…]*/g)||[];if(!P.length)return;say(P[0]);
+ if(window.speechSynthesis)for(const p of P.slice(1)){const c=p.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu,' ').trim();if(!/[\p{L}\d]/u.test(c))continue;const u=new SpeechSynthesisUtterance(c);u.lang='tr-TR';ayroSes(u,'okuma',0);speechSynthesis.speak(u)}}
+const sozu=L=>`Öğretmeninden sana mesaj var! ${L.map(m=>m.y+(/[.!?…]\s*$/.test(m.y)?'':'.')).join(' ')}`;
+/* çocuğa uyarı: soru çözerken çıkmaz, çözüm bitince gösterilir */
+function uyar(){
+ if(!me||!db.users[me]||document.querySelector('.ob-ov,#tanitim-katman,.shop-ov')||document.querySelector(bos+',#z,.kd-oyun,.ma-gorev'))return;
+ const L=yeni(db.users[me],'t');if(!L.length)return;
+ if(q('.ms'))return ac();
+ const n=me,s=sozu(L),o=kutu(`<div class="ms-ayro">${window.AYRO_PIC||'🤖'}</div><h3>Öğretmeninden sana mesaj var!</h3>${L.map(m=>`<p class="ms-gelen">${esc(m.y)}</p>`).join('')}`,
+  [['🔊 Yeniden dinle','btn-sec',()=>oku(s)],['✏️ Cevap yaz','big',o=>{o.remove();okundu(n,'t');if(me===n)ac()}],['Tamam','big',o=>{o.remove();stopMotivationVoice();okundu(n,'t');rozet()}]]);
+ o.classList.add('ms-ov');oku(s)}
+const rozet=()=>{const r=q('#ms-ac .ms-rozet');if(!r||!me)return;const n=yeni(db.users[me],'t').length;r.textContent=n;r.hidden=!n};
+const saat=z=>z?new Date(z).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+const balon=(m,ogretmen)=>`<div class="ms-b ${(m.g==='t')===!!ogretmen?'ben':'o'}"><small>${ogretmen?(m.g==='t'?'Siz':'Öğrenci'):(m.g==='t'?'👩‍🏫 Öğretmenin':'Sen')} · ${esc(saat(m.z))}</small><p>${esc(m.y)}</p>${m.b&&ogretmen?`<small>📍 ${esc(m.b)}</small>`:''}${ogretmen&&m.g==='t'?`<small>${m.o?'✓ Öğrenci okudu':'Henüz okunmadı'}</small>`:''}${!ogretmen&&m.g==='t'?`<button type="button" class="ms-oku" data-oku="${esc(m.i)}" aria-label="Mesajı AYRO okusun">🔊 Dinle</button>`:''}</div>`;
+const akis=()=>{const L=liste(U());return L.length?L.map(m=>balon(m)).join(''):`<div class="ms-bos"><div class="ms-ayro">${window.AYRO_PIC||'🤖'}</div><p>Öğretmenine ne söylemek istersin? Mesajını yaz, ben ona ulaştırayım!</p></div>`};
+function guncelle(){rozet();const a=q('.ms-akis');if(a){a.innerHTML=akis();a.scrollTop=a.scrollHeight}}
+/* "soru hatalı" gibi mesajlarda öğretmen hangi soru olduğunu bulabilsin */
+const yer=()=>{const g=(U().gecmis||[]).slice(-1)[0];return g&&D[g.k]&&D[g.k].T[g.t]?`Son oynadığı: ${D[g.k].ad} · ${D[g.k].T[g.t].n} · ${g.l+1}. seviye`:''};
+const HAZIR=['Teşekkür ederim öğretmenim! 💙','Bu soru hatalı olabilir: ','Bu konuyu anlamadım: ','Bir önerim var: '];
+function ac(){
+ clr();stopMotivationVoice();setWide(false);const L=yeni(U(),'t');
+ A.innerHTML=bar()+`<section class="ms"><h2>✉️ Öğretmenime Mesaj</h2><div class="ms-akis" role="log" aria-label="Mesajlar" tabindex="0">${akis()}</div><div class="ms-hazir">${HAZIR.map((h,i)=>`<button type="button" data-h="${i}">${h.replace(/: $/,'')}</button>`).join('')}</div><textarea id="ms-y" rows="3" maxlength="${UZUN}" placeholder="Mesajını buraya yaz" aria-label="Mesajın"></textarea><p class="ms-alt"><span id="ms-d" role="status"></span><small id="ms-s">0 / ${UZUN}</small></p><button type="button" class="big" id="ms-g">📨 Gönder</button><p class="ms-not">🔒 Telefon, adres ve şifre gibi özel bilgilerini yazma.</p></section>`;
+ wire();const y=q('#ms-y'),d=q('#ms-d'),say_=()=>q('#ms-s').textContent=`${y.value.length} / ${UZUN}`,a=q('.ms-akis');a.scrollTop=a.scrollHeight;y.oninput=say_;
+ q('.ms-hazir').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;y.value=HAZIR[b.dataset.h];say_();y.focus()};
+ a.onclick=e=>{const b=e.target.closest('[data-oku]');if(!b)return;const m=liste(U()).find(m=>m.i===b.dataset.oku);if(db.mute||db.voice===false)d.textContent='Ses kapalı. Yukarıdan sesi açabilirsin.';else if(m)oku(m.y)};
+ q('#ms-g').onclick=async e=>{const b=e.target,n=me,t=y.value.trim(),bugun=new Date().toDateString();
+  if(t.length<2)return d.textContent='Önce mesajını yaz.';
+  if(liste(U()).filter(m=>m.g==='o'&&new Date(m.z).toDateString()===bugun).length>=GUNLUK)return d.textContent='Bugünlük çok mesaj yazdın. Yarın yine yazabilirsin.';
+  b.disabled=true;d.textContent='Gönderiliyor…';
+  try{await yaz(n,t,'o',/soru|hata|yanlış|anlamad/i.test(t)?yer():'');if(me!==n||!q('#ms-y'))return;y.value='';say_();d.textContent=TEST.acik?'Test modu: mesaj gönderilmiş gibi gösterildi.':'✅ Mesajın öğretmenine ulaştı!';guncelle();beep(true)}
+  catch(x){if(q('#ms-d'))d.textContent='Mesaj gönderilemedi. İnternetini kontrol edip yeniden dene.'}
+  b.disabled=false};
+ if(L.length){okundu(me,'t');oku(sozu(L))}}
+const _home=home;home=function(...a){const r=_home.apply(this,a);setTimeout(()=>{if(q('.mod'))uyar()},2200);/* önce karşılama görünsün */setTimeout(()=>yokla(true),200);return r};
+window.mesaj={liste,yeni,yaz,okundu,sil,al,uyar,ac,balon,rozet,yokla,saat,UZUN_T}})();
 </script>
 </body>
 </html>
